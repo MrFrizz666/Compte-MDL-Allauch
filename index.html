@@ -18,14 +18,17 @@
       --green-soft: #eaf1e8;
       --orange: #e47742;
       --orange-soft: #fff0e7;
+      --red: #b9443d;
+      --red-soft: #fbe9e7;
       --shadow: 0 12px 30px rgba(47, 55, 42, .07);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 132px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 178px; }
     body { margin: 0; color: var(--ink); background: var(--paper); }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button { cursor: pointer; }
+    [hidden] { display: none !important; }
     .topbar {
       position: sticky; top: 0; z-index: 10;
       background: rgba(246, 243, 235, .96); backdrop-filter: blur(12px);
@@ -40,7 +43,19 @@
     }
     .brand small { display: block; color: var(--muted); font-weight: 600; letter-spacing: .02em; font-size: 11px; margin-top: 1px; }
     .today-label { color: var(--muted); font-size: 13px; font-weight: 600; }
-    .nav { display: flex; gap: 8px; overflow-x: auto; padding: 13px 0 12px; scrollbar-width: none; }
+
+    /* Menu principal */
+    .menu { display: flex; gap: 4px; margin-top: 12px; padding: 3px; background: #ebe8df; border-radius: 13px; width: fit-content; }
+    .menu button {
+      border: 0; background: transparent; color: #5d665d; border-radius: 10px;
+      padding: 8px 14px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px;
+    }
+    .menu button .ti { font-size: 17px; }
+    .menu button[aria-current="page"] { background: var(--card); color: var(--green); box-shadow: 0 2px 8px rgba(33, 65, 48, .12); }
+    .menu button:focus-visible { outline: 3px solid #f4b994; outline-offset: 1px; }
+    .lock-dot { font-size: 13px !important; opacity: .7; }
+
+    .nav { display: flex; gap: 8px; overflow-x: auto; padding: 11px 0 12px; scrollbar-width: none; }
     .nav::-webkit-scrollbar { display: none; }
     .nav-icon { font-size: 16px; margin-right: 4px; vertical-align: -2px; }
     .category-icon { color: var(--green); font-size: 22px; margin-right: 8px; vertical-align: -3px; }
@@ -50,6 +65,7 @@
       transition: background .15s, color .15s;
     }
     .nav a:hover, .nav a:focus-visible { background: var(--green); color: white; outline: none; }
+    .spacer { height: 12px; }
     main { max-width: 1100px; padding: 30px 24px 70px; margin: 0 auto; }
     .intro { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: end; margin-bottom: 20px; }
     .eyebrow { color: var(--orange); font-weight: 800; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; margin: 0 0 8px; }
@@ -62,11 +78,14 @@
     }
     .field { display: grid; gap: 6px; }
     .field label, .field-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
-    input[type="date"] { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--ink); background: white; min-height: 40px; }
-    .shift-toggle { display: flex; padding: 3px; background: #f0eee7; border-radius: 11px; }
-    .shift-toggle button { border: 0; background: transparent; padding: 8px 11px; border-radius: 8px; color: #5d665d; font-size: 12px; font-weight: 750; }
-    .shift-toggle button[aria-pressed="true"] { color: white; background: var(--green); box-shadow: 0 2px 6px rgba(33, 65, 48, .18); }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 31px; }
+    input[type="date"], .input, select {
+      border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--ink); background: white; min-height: 40px; width: 100%;
+    }
+    .input:focus, select:focus, input[type="date"]:focus { outline: 3px solid #f4b99466; border-color: #e9a47f; }
+    .shift-toggle, .seg { display: flex; padding: 3px; background: #f0eee7; border-radius: 11px; }
+    .shift-toggle button, .seg button { border: 0; background: transparent; padding: 8px 11px; border-radius: 8px; color: #5d665d; font-size: 12px; font-weight: 750; display: flex; align-items: center; gap: 5px; }
+    .shift-toggle button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: white; background: var(--green); box-shadow: 0 2px 6px rgba(33, 65, 48, .18); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     .stat {
       background: var(--green); color: white; border-radius: 17px; padding: 17px 19px;
       display: flex; align-items: center; justify-content: space-between; gap: 15px;
@@ -77,7 +96,31 @@
     .stat strong { display: block; font-size: 27px; letter-spacing: -.04em; margin-top: 2px; }
     .stat-icon { font-size: 25px; opacity: .9; display: inline-flex; align-items: center; }
     .stat-icon .ti { font-size: 25px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 31px 2px 12px; }
+
+    /* Cartes génériques */
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); padding: 17px 19px; }
+    .panel + .panel { margin-top: 14px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; flex-wrap: wrap; }
+    .panel-head h2, .panel-head h3 { margin: 0; font-size: 17px; letter-spacing: -.02em; display: flex; align-items: center; gap: 7px; }
+    .panel-head h2 .ti, .panel-head h3 .ti { color: var(--green); font-size: 20px; }
+    .panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+    /* Contrôle de caisse */
+    .cash-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: end; }
+    .cash-value { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; min-height: 40px; display: flex; align-items: center; }
+    .money-input { position: relative; }
+    .money-input .input { padding-right: 28px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .money-input::after { content: "€"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; font-size: 13px; }
+    .gap-badge { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 10px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .gap-ok { background: var(--green-soft); color: var(--green); }
+    .gap-bad { background: var(--red-soft); color: var(--red); }
+    .gap-plus { background: var(--orange-soft); color: #b5571f; }
+    .gap-none { background: #f0eee7; color: var(--muted); }
+    .link-button { border: 0; background: none; color: var(--green); font-weight: 750; font-size: 12px; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 26px 2px 0; flex-wrap: wrap; }
+    .toolbar .field-label { margin-right: 8px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 26px 2px 12px; }
     .section-heading h2 { font-size: 22px; letter-spacing: -.035em; margin: 0; }
     .section-heading p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
     .category-total { color: var(--green); font-size: 12px; font-weight: 800; text-align: right; }
@@ -93,20 +136,45 @@
     .product:last-child { border-bottom: 0; }
     .product-name { font-size: 14px; font-weight: 750; }
     .unit-price { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .stock-low { color: #b5571f; font-weight: 700; }
+    .stock-out { color: var(--red); font-weight: 800; }
     .counter { display: flex; align-items: center; gap: 10px; }
-    .counter button {
+    .counter button, .icon-button {
       width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--line);
       color: var(--green); background: white; font-size: 20px; line-height: 1;
-      display: grid; place-items: center; font-weight: 600;
+      display: grid; place-items: center; font-weight: 600; flex: 0 0 auto;
     }
-    .counter button:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
-    .counter button:focus-visible, .send-button:focus-visible, .copy-button:focus-visible { outline: 3px solid #f4b994; outline-offset: 2px; }
+    .counter button:hover:not(:disabled), .icon-button:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
+    .counter button:focus-visible, .send-button:focus-visible, .copy-button:focus-visible, .icon-button:focus-visible, .tile-add:focus-visible, .chip:focus-visible { outline: 3px solid #f4b994; outline-offset: 2px; }
     .counter button:disabled { color: #c4c7c0; cursor: default; }
+    .icon-button.danger { color: var(--red); }
+    .icon-button.danger:hover { border-color: var(--red); background: var(--red-soft); }
     .quantity { min-width: 26px; text-align: center; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .counter-label { color: var(--muted); font-size: 11px; }
     .product-total { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .product-total span { color: var(--muted); font-size: 11px; }
     .product-total strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+    /* Affichage en tableau (grille de tuiles) */
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; padding: 14px; }
+    .tile {
+      border: 1px solid var(--line); border-radius: 14px; background: white; overflow: hidden;
+      display: flex; flex-direction: column; transition: border-color .15s, background .15s;
+    }
+    .tile.active { border-color: #b9d2bd; background: #f7fbf6; }
+    .tile-add {
+      border: 0; background: transparent; text-align: left; padding: 12px 12px 8px; color: var(--ink);
+      display: flex; flex-direction: column; gap: 3px; flex: 1;
+    }
+    .tile-add:hover { background: var(--green-soft); }
+    .tile-name { font-weight: 750; font-size: 14px; line-height: 1.2; }
+    .tile-qty { font-size: 28px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .tile-qty small { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0; margin-left: 4px; }
+    .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 10px 12px; border-top: 1px solid #efede6; }
+    .tile-foot strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+    .tile-foot .counter { gap: 6px; }
+    .tile-foot .counter button { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
+
     .send-card {
       margin-top: 34px; padding: 21px; background: #eaf1e8; border: 1px solid #dce8db;
       border-radius: 18px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
@@ -116,13 +184,105 @@
     .send-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
     .send-button, .copy-button {
       border: 0; border-radius: 11px; padding: 12px 16px; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .send-button { background: var(--green); color: white; }
+    .send-button:hover { background: var(--green-dark); }
+    .send-button:disabled { background: #a7b5aa; cursor: default; }
     .copy-button { color: var(--green); background: white; border: 1px solid #d4e1d3; }
     .copy-button:hover { background: #f7fbf6; }
+    .copy-button.danger { color: var(--red); border-color: #efcfcb; }
+    .copy-button.danger:hover { background: var(--red-soft); }
     .footnote { color: var(--muted); text-align: center; font-size: 11px; margin: 20px 0 0; }
+
+    /* Outils : rendu de monnaie */
+    .tool-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: start; }
+    .chip-group + .chip-group { margin-top: 12px; }
+    .chip-group h4 { margin: 0 0 7px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--line); background: white; border-radius: 999px; padding: 7px 12px;
+      font-size: 13px; font-weight: 700; color: var(--ink);
+    }
+    .chip span { color: var(--muted); font-weight: 600; margin-left: 4px; font-size: 11px; }
+    .chip:hover { border-color: var(--green); background: var(--green-soft); }
+    .chip.solid { background: var(--green-soft); border-color: #cfe0cf; color: var(--green); }
+    .basket { list-style: none; margin: 0; padding: 0; }
+    .basket li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #efede6; font-size: 14px; }
+    .basket li:last-child { border-bottom: 0; }
+    .basket .b-name { font-weight: 700; }
+    .basket .b-right { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+    .basket .icon-button { width: 30px; height: 30px; font-size: 15px; border-radius: 9px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+    .due-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 2px; border-top: 1px dashed var(--line); margin-top: 6px; }
+    .due-row strong { font-size: 24px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .change-box { border-radius: 15px; padding: 16px; margin-top: 14px; text-align: center; }
+    .change-box .label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .change-box .value { font-size: 38px; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .change-ok { background: var(--green); color: white; }
+    .change-missing { background: var(--red-soft); color: var(--red); }
+    .change-wait { background: #f0eee7; color: var(--muted); }
+    .breakdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .breakdown span { background: rgba(255,255,255,.18); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
+    .stack { display: grid; gap: 12px; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .row-actions > * { flex: 1; }
+
+    /* Compte (admin) */
+    .login-card { max-width: 400px; margin: 10px auto 0; }
+    .login-card .stack { margin-top: 6px; }
+    .error { color: var(--red); font-size: 13px; font-weight: 700; min-height: 18px; }
+    .subnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+    .subnav button {
+      border: 1px solid var(--line); background: white; color: #465047; border-radius: 999px; padding: 9px 14px;
+      font-size: 13px; font-weight: 750; display: flex; align-items: center; gap: 6px;
+    }
+    .subnav button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #efede6; white-space: nowrap; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #faf8f2; font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tfoot td { font-weight: 800; background: #faf8f2; }
+    .badge { display: inline-block; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; }
+    .badge.ok { background: var(--green-soft); color: var(--green); }
+    .badge.low { background: var(--orange-soft); color: #b5571f; }
+    .badge.out { background: var(--red-soft); color: var(--red); }
+    .badge.none { background: #f0eee7; color: var(--muted); }
+    .edit-table .input { min-height: 34px; padding: 6px 8px; font-size: 13px; }
+    .edit-table td { padding: 6px 8px; }
+    .w-name { min-width: 150px; }
+    .w-num { width: 82px; text-align: right; }
+    .restock { display: flex; gap: 6px; align-items: center; }
+    .restock .input { width: 70px; min-height: 32px; padding: 5px 7px; text-align: right; }
+    .restock .icon-button { width: 32px; height: 32px; font-size: 16px; }
+    .add-grid { display: grid; grid-template-columns: 1.2fr 1.6fr .8fr .7fr .8fr auto; gap: 10px; align-items: end; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
+    .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: var(--ink); color: white; border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 700;
+      transition: opacity .2s, transform .2s; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 860px) {
+      .cash-grid { grid-template-columns: 1fr 1fr; }
+      .cash-grid .wide { grid-column: 1 / -1; }
+      .tool-layout { grid-template-columns: 1fr; }
+      .add-grid { grid-template-columns: 1fr 1fr; }
+      .add-grid .wide { grid-column: 1 / -1; }
+    }
     @media (max-width: 760px) {
+      html { scroll-padding-top: 170px; }
       .top-inner { padding-left: 16px; padding-right: 16px; }
       main { padding: 24px 16px 55px; }
+      .menu { width: 100%; }
+      .menu button { flex: 1; justify-content: center; padding: 8px 6px; }
       .intro { grid-template-columns: 1fr; align-items: start; gap: 17px; }
       .settings { min-width: 0; width: 100%; justify-content: space-between; }
       .stats { gap: 9px; }
@@ -132,20 +292,23 @@
       .product-name-wrap { grid-column: 1 / -1; }
       .counter { grid-column: 1; }
       .product-total { grid-column: 2; min-width: 120px; }
+      .tile-grid { grid-template-columns: repeat(2, 1fr); padding: 10px; gap: 8px; }
       .send-card { align-items: flex-start; flex-direction: column; }
       .send-actions { width: 100%; justify-content: stretch; }
       .send-actions button { flex: 1; }
+      .filters { grid-template-columns: 1fr; }
     }
     @media (max-width: 420px) {
       .today-label { display: none; }
       .settings { align-items: stretch; flex-direction: column; }
       .settings .field { width: 100%; }
       .shift-toggle { width: 100%; }
-      .shift-toggle button { flex: 1; }
+      .shift-toggle button { flex: 1; justify-content: center; }
       .stat-icon { display: none; }
       .stat-label { font-size: 10px; }
       .stat strong { font-size: 20px; }
       .category-total { max-width: 145px; line-height: 1.45; }
+      .add-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -156,315 +319,1312 @@
         <div class="brand"><span class="brand-mark">MDL</span><span>Café MDL<small>COMPTES DES VENTES</small></span></div>
         <div class="today-label" id="header-date"></div>
       </div>
-      <nav class="nav" aria-label="Aller à une catégorie">
-        <a href="#boissons"><i class="ti ti-glass-full nav-icon" aria-hidden="true"></i>Boissons</a>
-        <a href="#chocolat"><i class="ti ti-chocolate nav-icon" aria-hidden="true"></i>Barres de chocolat</a>
-        <a href="#chips"><i class="ti ti-cookie nav-icon" aria-hidden="true"></i>Chips</a>
-        <a href="#bonbons"><i class="ti ti-candy nav-icon" aria-hidden="true"></i>Bonbons</a>
-      </nav>
+      <div class="menu" role="tablist" aria-label="Menu principal">
+        <button type="button" data-view="caisse" aria-current="page"><i class="ti ti-cash-register" aria-hidden="true"></i>Caisse</button>
+        <button type="button" data-view="outils"><i class="ti ti-tool" aria-hidden="true"></i>Outils</button>
+        <button type="button" data-view="compte"><i class="ti ti-user-shield" aria-hidden="true"></i>Compte<i class="ti ti-lock lock-dot" id="lock-icon" aria-hidden="true"></i></button>
+      </div>
+      <nav class="nav" id="category-nav" aria-label="Aller à une catégorie"></nav>
+      <div class="spacer" id="nav-spacer" hidden></div>
     </div>
   </header>
 
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">La caisse de la cafétéria</p>
-        <h1 id="page-title">Compte des ventes</h1>
-        <p class="intro-copy">Compte les articles vendus au fil du service. Les quantités et montants sont gardés sur cet appareil, séparément pour le matin et l’après-midi.</p>
-      </div>
-      <div class="settings">
-        <div class="field">
-          <label for="sale-date">Date du compte</label>
-          <input id="sale-date" type="date">
+    <!-- ================= CAISSE ================= -->
+    <div id="view-caisse">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">La caisse de la cafétéria</p>
+          <h1 id="page-title">Compte des ventes</h1>
+          <p class="intro-copy">Compte les articles vendus au fil du service. Les quantités et montants sont gardés sur cet appareil, séparément pour le matin et l’après-midi.</p>
         </div>
-        <div class="field">
-          <span class="field-label">Service en cours</span>
-          <div class="shift-toggle" role="group" aria-label="Choisir le service">
-            <button type="button" data-shift="matin" aria-pressed="true">Matin</button>
-            <button type="button" data-shift="apres-midi" aria-pressed="false">Après-midi</button>
+        <div class="settings">
+          <div class="field">
+            <label for="sale-date">Date du compte</label>
+            <input id="sale-date" type="date">
+          </div>
+          <div class="field">
+            <span class="field-label">Service en cours</span>
+            <div class="shift-toggle" role="group" aria-label="Choisir le service">
+              <button type="button" data-shift="matin" aria-pressed="true">Matin</button>
+              <button type="button" data-shift="apres-midi" aria-pressed="false">Après-midi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Totaux de la journée">
+        <div class="stat"><div><div class="stat-label">Total encaissé aujourd’hui</div><strong id="day-total">0,00 €</strong></div><span class="stat-icon" aria-hidden="true"><i class="ti ti-cash-register"></i></span></div>
+        <div class="stat secondary"><div><div class="stat-label">Articles du service sélectionné</div><strong id="shift-total">0 article</strong></div><span class="stat-icon" aria-hidden="true"><i class="ti ti-package"></i></span></div>
+      </section>
+
+      <section class="panel" aria-labelledby="cash-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="cash-title"><i class="ti ti-coins" aria-hidden="true"></i>Contrôle de caisse · <span id="cash-shift-name">Matin</span></h2>
+            <p>Saisis le fond de caisse au début du service, puis l’argent compté à la fin.</p>
+          </div>
+          <button type="button" class="link-button" id="reuse-morning" hidden>Reprendre l’argent compté du matin comme fond</button>
+        </div>
+        <div class="cash-grid">
+          <div class="field">
+            <label for="cash-fond">Fond de caisse</label>
+            <div class="money-input"><input class="input" id="cash-fond" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="field">
+            <span class="field-label">Ventes du service</span>
+            <div class="cash-value" id="cash-sales">0,00 €</div>
+          </div>
+          <div class="field">
+            <span class="field-label">Attendu en caisse</span>
+            <div class="cash-value" id="cash-expected">0,00 €</div>
+          </div>
+          <div class="field">
+            <label for="cash-counted">Argent compté</label>
+            <div class="money-input"><input class="input" id="cash-counted" inputmode="decimal" placeholder="0,00"></div>
+          </div>
+          <div class="field wide">
+            <span class="field-label">Écart</span>
+            <div><span class="gap-badge gap-none" id="cash-gap">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">
+          <span class="field-label">Affichage</span>
+          <div class="seg" role="group" aria-label="Choisir l’affichage">
+            <button type="button" data-layout="lignes" aria-pressed="true"><i class="ti ti-list" aria-hidden="true"></i>Lignes</button>
+            <button type="button" data-layout="tableau" aria-pressed="false"><i class="ti ti-layout-grid" aria-hidden="true"></i>Tableau</button>
           </div>
         </div>
       </div>
-    </section>
 
-    <section class="stats" aria-label="Totaux de la journée">
-      <div class="stat"><div><div class="stat-label">Total encaissé aujourd’hui</div><strong id="day-total">0,00 €</strong></div><span class="stat-icon" aria-hidden="true"><i class="ti ti-cash-register"></i></span></div>
-      <div class="stat secondary"><div><div class="stat-label">Articles du service sélectionné</div><strong id="shift-total">0 article</strong></div><span class="stat-icon" aria-hidden="true"><i class="ti ti-package"></i></span></div>
-    </section>
+      <div id="categories"></div>
 
-    <div id="categories"></div>
+      <section class="send-card" aria-labelledby="send-title">
+        <div>
+          <h2 id="send-title">Terminé pour aujourd’hui ?</h2>
+          <p>Copie le récapitulatif de la journée (ventes et contrôle de caisse) pour l’envoyer.</p>
+        </div>
+        <div class="send-actions">
+          <button type="button" class="copy-button" id="copy-summary"><i class="ti ti-copy" aria-hidden="true"></i>Copier le récapitulatif</button>
+        </div>
+      </section>
+      <p class="footnote">Les comptes sont conservés dans le navigateur de cet appareil. Copie le récapitulatif ou exporte vers Excel avant de changer d’appareil.</p>
+    </div>
 
-    <section class="send-card" aria-labelledby="send-title">
-      <div>
-        <h2 id="send-title">Terminé pour aujourd’hui ?</h2>
+    <!-- ================= OUTILS ================= -->
+    <div id="view-outils" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Outils</p>
+          <h1>Rendu de monnaie</h1>
+          <p class="intro-copy">Ajoute les articles (ou un montant libre), indique ce que le client donne : le site calcule ce qu’il faut rendre et avec quelles pièces.</p>
+        </div>
+      </section>
+      <div class="tool-layout">
+        <section class="panel">
+          <div class="panel-head"><h2><i class="ti ti-shopping-bag" aria-hidden="true"></i>Articles</h2></div>
+          <div id="tool-products"></div>
+        </section>
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2><i class="ti ti-receipt" aria-hidden="true"></i>À payer</h2>
+              <button type="button" class="link-button" id="basket-clear">Vider</button>
+            </div>
+            <ul class="basket" id="basket"></ul>
+            <div class="field" style="margin-top:10px">
+              <label for="free-amount">Montant libre (en plus)</label>
+              <div class="money-input"><input class="input" id="free-amount" inputmode="decimal" placeholder="0,00"></div>
+            </div>
+            <div class="due-row"><span class="field-label">Total à payer</span><strong id="due-total">0,00 €</strong></div>
+          </section>
+          <section class="panel">
+            <div class="field">
+              <label for="given">Le client donne</label>
+              <div class="money-input"><input class="input" id="given" inputmode="decimal" placeholder="0,00"></div>
+            </div>
+            <div class="chips" style="margin-top:9px" id="quick-given"></div>
+            <div class="change-box change-wait" id="change-box">
+              <div class="label" id="change-label">À rendre</div>
+              <div class="value" id="change-value">—</div>
+              <div class="breakdown" id="change-breakdown"></div>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="send-button" id="basket-record"><i class="ti ti-check" aria-hidden="true"></i><span id="basket-record-label">Enregistrer la vente</span></button>
+            </div>
+            <p class="hint">« Enregistrer la vente » ajoute les articles au compte du jour, dans le service sélectionné.</p>
+          </section>
+        </div>
       </div>
-      <div class="send-actions">
-        <button type="button" class="copy-button" id="copy-summary">Copier le récapitulatif</button>
+    </div>
+
+    <!-- ================= COMPTE ================= -->
+    <div id="view-compte" hidden>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Compte</p>
+          <h1>Espace administrateur</h1>
+          <p class="intro-copy">Rapports Excel, gestion des produits et des stocks.</p>
+        </div>
+      </section>
+
+      <section class="panel login-card" id="login-card">
+        <div class="panel-head"><h2><i class="ti ti-lock" aria-hidden="true"></i>Connexion admin</h2></div>
+        <form class="stack" id="login-form" autocomplete="off">
+          <div class="field">
+            <label for="login-user">Utilisateur</label>
+            <input class="input" id="login-user" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="login-pass">Mot de passe</label>
+            <input class="input" id="login-pass" type="password">
+          </div>
+          <div class="error" id="login-error" role="alert"></div>
+          <button type="submit" class="send-button"><i class="ti ti-login-2" aria-hidden="true"></i>Se connecter</button>
+        </form>
+      </section>
+
+      <div id="admin-area" hidden>
+        <div class="admin-bar">
+          <span class="admin-pill"><i class="ti ti-shield-check" aria-hidden="true"></i>Connecté : admin_1</span>
+          <button type="button" class="copy-button" id="logout"><i class="ti ti-logout" aria-hidden="true"></i>Déconnexion</button>
+        </div>
+        <div class="subnav" role="group" aria-label="Sections du compte">
+          <button type="button" data-sub="rapports" aria-pressed="true"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Rapports Excel</button>
+          <button type="button" data-sub="produits" aria-pressed="false"><i class="ti ti-tags" aria-hidden="true"></i>Produits</button>
+          <button type="button" data-sub="stocks" aria-pressed="false"><i class="ti ti-building-warehouse" aria-hidden="true"></i>Affichage des stocks</button>
+        </div>
+
+        <!-- Rapports -->
+        <section class="panel" id="sub-rapports">
+          <div class="panel-head">
+            <div>
+              <h2><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Envoyer les derniers rapports vers Excel</h2>
+              <p>Crée un fichier Excel (.xlsx) avec le récap par jour, le détail des ventes et les stocks.</p>
+            </div>
+          </div>
+          <div class="filters">
+            <div class="field">
+              <label for="report-period">Période</label>
+              <select id="report-period">
+                <option value="7">7 derniers jours</option>
+                <option value="30">30 derniers jours</option>
+                <option value="all">Tout l’historique</option>
+                <option value="custom">Personnalisée</option>
+              </select>
+            </div>
+            <div class="field"><label for="report-from">Du</label><input type="date" id="report-from"></div>
+            <div class="field"><label for="report-to">Au</label><input type="date" id="report-to"></div>
+          </div>
+          <div class="table-wrap"><table id="report-table"></table></div>
+          <div class="row-actions">
+            <button type="button" class="send-button" id="export-xlsx"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Exporter vers Excel (.xlsx)</button>
+            <button type="button" class="copy-button" id="export-csv"><i class="ti ti-file-text" aria-hidden="true"></i>Exporter en CSV</button>
+          </div>
+          <p class="hint">Le fichier se télécharge sur l’appareil. Tu peux ensuite l’ouvrir dans Excel ou le déposer sur OneDrive / Teams.</p>
+        </section>
+
+        <!-- Produits -->
+        <section id="sub-produits" hidden>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2><i class="ti ti-circle-plus" aria-hidden="true"></i>Ajouter un produit</h2>
+                <p>Laisse « Stock » vide si tu ne veux pas suivre le stock de ce produit.</p>
+              </div>
+            </div>
+            <form class="add-grid" id="add-form">
+              <div class="field">
+                <label for="add-cat">Catégorie</label>
+                <select id="add-cat"></select>
+              </div>
+              <div class="field wide">
+                <label for="add-name">Nom</label>
+                <input class="input" id="add-name" required placeholder="ex. Ice Tea pêche">
+              </div>
+              <div class="field">
+                <label for="add-price">Prix</label>
+                <div class="money-input"><input class="input" id="add-price" inputmode="decimal" required placeholder="1,00"></div>
+              </div>
+              <div class="field">
+                <label for="add-pack">Lot de</label>
+                <input class="input" id="add-pack" inputmode="numeric" placeholder="1">
+              </div>
+              <div class="field">
+                <label for="add-stock">Stock</label>
+                <input class="input" id="add-stock" inputmode="numeric" placeholder="—">
+              </div>
+              <button type="submit" class="send-button"><i class="ti ti-plus" aria-hidden="true"></i>Ajouter</button>
+            </form>
+          </section>
+          <div id="product-editor"></div>
+          <div class="row-actions" style="justify-content:flex-start">
+            <button type="button" class="copy-button danger" id="reset-catalog" style="flex:0 0 auto"><i class="ti ti-restore" aria-hidden="true"></i>Remettre les produits par défaut</button>
+          </div>
+          <p class="hint">Les modifications sont enregistrées automatiquement. Les ventes déjà faites gardent le nom et le prix du moment de la vente.</p>
+        </section>
+
+        <!-- Stocks -->
+        <section class="panel" id="sub-stocks" hidden>
+          <div class="panel-head">
+            <div>
+              <h2><i class="ti ti-building-warehouse" aria-hidden="true"></i>Affichage des stocks</h2>
+              <p>Le stock baisse automatiquement à chaque vente. Utilise « Réappro » quand tu remplis le stock.</p>
+            </div>
+            <div class="seg" role="group" aria-label="Filtrer les stocks">
+              <button type="button" data-stockfilter="all" aria-pressed="true">Tous</button>
+              <button type="button" data-stockfilter="alert" aria-pressed="false">À recommander</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table id="stock-table"></table></div>
+        </section>
       </div>
-    </section>
-    <p class="footnote">Les comptes sont conservés dans le navigateur de cet appareil. Copie le récapitulatif avant de changer d’appareil.</p>
+    </div>
   </main>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const categories = [
-      {
-        id: "boissons", title: "Boissons", icon: "glass-full", className: "drinks",
-        description: "Toutes les boissons — 1 € l’unité.",
-        products: [
-          { name: "Oasis", cents: 100 }, { name: "Oasis cassis", cents: 100 },
-          { name: "Lipton", cents: 100 }, { name: "Schweppes", cents: 100 },
-          { name: "Coca", cents: 100 }, { name: "Orangina", cents: 100 },
-          { name: "Coca-cherry", cents: 100 }, { name: "Fanta citron", cents: 100 },
-          { name: "Fanta fruit du dragon", cents: 100 }, { name: "7up", cents: 100 },
-          { name: "Fanta cassis", cents: 100 }, { name: "Fanta", cents: 100 },
-          { name: "Capri-sun", cents: 100 }
-        ]
-      },
-      {
-        id: "chocolat", title: "Barres de chocolat", icon: "chocolate", className: "chocolate",
-        description: "1 € l’unité.",
-        products: [
-          { name: "Bueno", cents: 100 }, { name: "Bueno white", cents: 100 },
-          { name: "Lion", cents: 100 }, { name: "Mars", cents: 100 },
-          { name: "Kitkat", cents: 100 }, { name: "M&m’s", cents: 100 },
-          { name: "Bounty", cents: 100 }, { name: "Twix", cents: 100 }
-        ]
-      },
-      {
-        id: "chips", title: "Chips", icon: "cookie", className: "chips",
-        description: "1,50 € le paquet.",
-        products: [
-          { name: "Chips", cents: 150 }, { name: "Chips poulet", cents: 150 },
-          { name: "Chips bbq", cents: 150 }
-        ]
-      },
-      {
-        id: "bonbons", title: "Bonbons", icon: "candy", className: "candy",
-        description: "1 € l’unité, sauf les tarifs indiqués.",
-        products: [
-          { name: "Chuppa chups", cents: 50 },
-          { name: "Tête Brûlées", cents: 50, packSize: 3 },
-          { name: "Dragibus", cents: 100 }, { name: "Orangina", cents: 100 },
-          { name: "Coca", cents: 100 }
-        ]
-      }
+    /* ------------------------------------------------------------------
+       Catalogue par défaut
+    ------------------------------------------------------------------ */
+    const CATEGORIES = [
+      { id: "boissons", title: "Boissons", icon: "glass-full", className: "drinks" },
+      { id: "chocolat", title: "Barres de chocolat", icon: "chocolate", className: "chocolate" },
+      { id: "chips", title: "Chips", icon: "cookie", className: "chips" },
+      { id: "bonbons", title: "Bonbons", icon: "candy", className: "candy" }
+    ];
+    function p(id, categoryId, name, cents, packSize) {
+      return { id: id, categoryId: categoryId, name: name, cents: cents, packSize: packSize || 1, stock: null, lowAt: 5 };
+    }
+    const DEFAULT_PRODUCTS = [
+      p("bo-oasis", "boissons", "Oasis", 100), p("bo-oasis-cassis", "boissons", "Oasis cassis", 100),
+      p("bo-lipton", "boissons", "Lipton", 100), p("bo-schweppes", "boissons", "Schweppes", 100),
+      p("bo-coca", "boissons", "Coca", 100), p("bo-orangina", "boissons", "Orangina", 100),
+      p("bo-coca-cherry", "boissons", "Coca-cherry", 100), p("bo-fanta-citron", "boissons", "Fanta citron", 100),
+      p("bo-fanta-dragon", "boissons", "Fanta fruit du dragon", 100), p("bo-7up", "boissons", "7up", 100),
+      p("bo-fanta-cassis", "boissons", "Fanta cassis", 100), p("bo-fanta", "boissons", "Fanta", 100),
+      p("bo-capri-sun", "boissons", "Capri-sun", 100),
+      p("ch-bueno", "chocolat", "Bueno", 100), p("ch-bueno-white", "chocolat", "Bueno white", 100),
+      p("ch-lion", "chocolat", "Lion", 100), p("ch-mars", "chocolat", "Mars", 100),
+      p("ch-kitkat", "chocolat", "Kitkat", 100), p("ch-mms", "chocolat", "M&m’s", 100),
+      p("ch-bounty", "chocolat", "Bounty", 100), p("ch-twix", "chocolat", "Twix", 100),
+      p("cp-nature", "chips", "Chips", 150), p("cp-poulet", "chips", "Chips poulet", 150),
+      p("cp-bbq", "chips", "Chips bbq", 150),
+      p("bon-chupa", "bonbons", "Chuppa chups", 50), p("bon-tetes-brulees", "bonbons", "Tête Brûlées", 50, 3),
+      p("bon-dragibus", "bonbons", "Dragibus", 100), p("bon-orangina", "bonbons", "Orangina", 100),
+      p("bon-coca", "bonbons", "Coca", 100)
     ];
 
-    const storagePrefix = "mdl-cafeteria-sales-v1-";
-    const currency = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
-    const dateInput = document.getElementById("sale-date");
-    let activeShift = "matin";
+    /* ------------------------------------------------------------------
+       Stockage
+    ------------------------------------------------------------------ */
+    const CATALOG_KEY = "mdl-catalog-v2";
+    const DAY_PREFIX = "mdl-cafeteria-sales-v2-";
+    const OLD_PREFIX = "mdl-cafeteria-sales-v1-";
+    const PREFS_KEY = "mdl-prefs-v2";
+    const ADMIN_KEY = "mdl-admin-session";
+    const SHIFTS = ["matin", "apres-midi"];
+    const SHIFT_LABEL = { matin: "Matin", "apres-midi": "Après-midi" };
 
-    function localDateValue() {
-      const d = new Date();
+    // Identifiants admin. Le mot de passe est stocké sous forme d'empreinte SHA-256, pas en clair.
+    const ADMIN_USER = "admin_1";
+    const ADMIN_PASS_SHA256 = "2213a3a49d65a0405f4c9de9487c522cbaf87041631e0da5f2a99c65e46a9072";
+
+    function readJSON(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
+    }
+    function writeJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { toast("Impossible d’enregistrer sur cet appareil"); }
+    }
+    function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+    let catalog = loadCatalog();
+    function loadCatalog() {
+      const saved = readJSON(CATALOG_KEY, null);
+      if (saved && Array.isArray(saved.products)) {
+        saved.products = saved.products.filter(function(x) { return x && x.id && x.name && CATEGORIES.some(function(c) { return c.id === x.categoryId; }); });
+        return saved;
+      }
+      return { products: clone(DEFAULT_PRODUCTS) };
+    }
+    function saveCatalog() { writeJSON(CATALOG_KEY, catalog); }
+    function productById(id) { return catalog.products.find(function(x) { return x.id === id; }) || null; }
+    function productsOf(categoryId) { return catalog.products.filter(function(x) { return x.categoryId === categoryId; }); }
+
+    function emptyDay() {
+      return { matin: {}, "apres-midi": {}, snap: {}, cash: { matin: {}, "apres-midi": {} } };
+    }
+    function loadDay(date) {
+      const d = readJSON(DAY_PREFIX + date, null);
+      const day = emptyDay();
+      if (!d || typeof d !== "object") return day;
+      SHIFTS.forEach(function(s) {
+        if (d[s] && typeof d[s] === "object") day[s] = d[s];
+        if (d.cash && d.cash[s] && typeof d.cash[s] === "object") day.cash[s] = d.cash[s];
+      });
+      if (d.snap && typeof d.snap === "object") day.snap = d.snap;
+      return day;
+    }
+    function saveDay(date, day) { writeJSON(DAY_PREFIX + date, day); }
+    function allDates() {
+      const dates = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf(DAY_PREFIX) === 0) dates.push(k.slice(DAY_PREFIX.length));
+        }
+      } catch (_) {}
+      return dates.filter(function(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d); }).sort();
+    }
+
+    // Reprise des anciens comptes (version 1, enregistrés par nom de produit)
+    (function migrateV1() {
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf(OLD_PREFIX) === 0) keys.push(k);
+        }
+        keys.forEach(function(k) {
+          const date = k.slice(OLD_PREFIX.length);
+          if (localStorage.getItem(DAY_PREFIX + date)) return;
+          const old = JSON.parse(localStorage.getItem(k) || "{}");
+          const day = emptyDay();
+          SHIFTS.forEach(function(s) {
+            const src = old[s] || {};
+            Object.keys(src).forEach(function(name) {
+              const prod = DEFAULT_PRODUCTS.find(function(x) { return x.name === name; });
+              const q = Math.floor(Number(src[name]));
+              if (!prod || !(q > 0)) return;
+              day[s][prod.id] = (day[s][prod.id] || 0) + q;
+              day.snap[prod.id] = snapshot(prod);
+            });
+          });
+          saveDay(date, day);
+        });
+      } catch (_) {}
+    })();
+
+    /* ------------------------------------------------------------------
+       Calculs
+    ------------------------------------------------------------------ */
+    const currency = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+    function money(cents) { return currency.format((cents || 0) / 100); }
+    function parseMoney(text) {
+      if (text === null || text === undefined) return null;
+      const t = String(text).replace(/\s|€/g, "").replace(",", ".");
+      if (t === "") return null;
+      const n = Number(t);
+      return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : null;
+    }
+    function moneyInputValue(cents) { return cents === null || cents === undefined ? "" : (cents / 100).toFixed(2).replace(".", ","); }
+    function localDateValue(d) {
+      d = d || new Date();
       return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
-    function money(cents) { return currency.format(cents / 100); }
     function longDate(value) {
       if (!value) return "";
       const parts = value.split("-").map(Number);
       return new Intl.DateTimeFormat("fr-FR", { dateStyle: "long" }).format(new Date(parts[0], parts[1] - 1, parts[2]));
     }
-    function loadDay(date) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(storagePrefix + date) || "{}");
-        return {
-          matin: parsed.matin && typeof parsed.matin === "object" ? parsed.matin : {},
-          "apres-midi": parsed["apres-midi"] && typeof parsed["apres-midi"] === "object" ? parsed["apres-midi"] : {}
-        };
-      } catch (_) {
-        return { matin: {}, "apres-midi": {} };
+    function shortDate(value) {
+      const parts = value.split("-").map(Number);
+      return new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(parts[0], parts[1] - 1, parts[2]));
+    }
+    function snapshot(prod) { return { name: prod.name, cents: prod.cents, packSize: prod.packSize || 1, categoryId: prod.categoryId }; }
+    function infoFor(day, id) { return day.snap[id] || productById(id); }
+    function amountFor(info, quantity) {
+      const pack = info.packSize || 1;
+      return pack === 1 ? quantity * info.cents : Math.round(quantity * info.cents / pack);
+    }
+    function qtyOf(day, shift, id) {
+      const v = Number(day[shift][id]);
+      return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+    }
+    function shiftItems(day, shift) {
+      return Object.keys(day[shift]).map(function(id) {
+        const info = infoFor(day, id);
+        const q = qtyOf(day, shift, id);
+        return info && q > 0 ? { id: id, info: info, qty: q, cents: amountFor(info, q) } : null;
+      }).filter(Boolean);
+    }
+    function summarize(day, shift) {
+      return shiftItems(day, shift).reduce(function(acc, it) { acc.units += it.qty; acc.cents += it.cents; return acc; }, { units: 0, cents: 0 });
+    }
+    function cashCheck(day, shift) {
+      const c = day.cash[shift] || {};
+      const fond = Number.isFinite(c.fond) ? c.fond : null;
+      const counted = Number.isFinite(c.counted) ? c.counted : null;
+      const sales = summarize(day, shift).cents;
+      const expected = (fond || 0) + sales;
+      return { fond: fond, counted: counted, sales: sales, expected: expected, gap: counted === null ? null : counted - expected };
+    }
+    function stockStatus(prod) {
+      if (prod.stock === null || prod.stock === undefined || prod.stock === "") return "none";
+      if (prod.stock <= 0) return "out";
+      if (prod.stock <= (prod.lowAt || 0)) return "low";
+      return "ok";
+    }
+    function plural(n, word) { return n + " " + word + (n > 1 ? "s" : ""); }
+    function categoryDescription(catId) {
+      const list = productsOf(catId);
+      if (!list.length) return "Aucun produit.";
+      const prices = list.map(function(x) { return x.cents + "/" + (x.packSize || 1); });
+      const same = prices.every(function(v) { return v === prices[0]; });
+      if (same) return list[0].packSize > 1 ? money(list[0].cents) + " le lot de " + list[0].packSize + "." : money(list[0].cents) + " l’unité.";
+      return "Tarifs indiqués par produit.";
+    }
+
+    /* ------------------------------------------------------------------
+       Petits utilitaires d'affichage
+    ------------------------------------------------------------------ */
+    function el(tag, className, text) {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined && text !== null) e.textContent = text;
+      return e;
+    }
+    function icon(name) { const i = el("i", "ti ti-" + name); i.setAttribute("aria-hidden", "true"); return i; }
+    let toastTimer;
+    function toast(message) {
+      const t = document.getElementById("toast");
+      t.textContent = message;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.classList.remove("show"); }, 2200);
+    }
+
+    /* ------------------------------------------------------------------
+       État
+    ------------------------------------------------------------------ */
+    const prefs = Object.assign({ layout: "lignes" }, readJSON(PREFS_KEY, {}));
+    const dateInput = document.getElementById("sale-date");
+    // Service choisi automatiquement selon l'heure du téléphone : avant 12h = matin, à partir de 12h = après-midi
+    function shiftForNow() { return new Date().getHours() < 12 ? "matin" : "apres-midi"; }
+    let activeShift = shiftForNow();
+    let activeView = "caisse";
+    let activeSub = "rapports";
+    let stockFilter = "all";
+    let basket = {}; // id -> pièces
+
+    /* ------------------------------------------------------------------
+       Ventes
+    ------------------------------------------------------------------ */
+    function applySale(date, shift, id, deltaPieces) {
+      const prod = productById(id);
+      if (!prod || !date) return;
+      const day = loadDay(date);
+      const current = qtyOf(day, shift, id);
+      const next = Math.max(0, current + deltaPieces);
+      const real = next - current;
+      if (real === 0) return;
+      day[shift][id] = next;
+      day.snap[id] = snapshot(prod);
+      saveDay(date, day);
+      if (stockStatus(prod) !== "none") {
+        prod.stock = prod.stock - real;
+        saveCatalog();
       }
     }
-    function saveDay(date, data) {
-      localStorage.setItem(storagePrefix + date, JSON.stringify(data));
+    function updateCount(id, direction) {
+      const prod = productById(id);
+      if (!prod) return;
+      applySale(dateInput.value, activeShift, id, direction * (prod.packSize || 1));
+      renderCaisse();
     }
-    function amountFor(product, quantity) {
-      if (!product.packSize) return quantity * product.cents;
-      return Math.round(quantity * product.cents / product.packSize);
-    }
-    function quantityFor(data, shift, product) {
-      const value = Number(data[shift][product.name]);
-      return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
-    }
-    function summarizeShift(data, shift) {
-      let units = 0;
-      let cents = 0;
-      categories.forEach(function(category) {
-        category.products.forEach(function(product) {
-          const quantity = quantityFor(data, shift, product);
-          units += quantity;
-          cents += amountFor(product, quantity);
-        });
+
+    /* ------------------------------------------------------------------
+       Vue CAISSE
+    ------------------------------------------------------------------ */
+    function renderNav() {
+      const nav = document.getElementById("category-nav");
+      nav.replaceChildren();
+      CATEGORIES.forEach(function(c) {
+        const a = el("a");
+        a.href = "#" + c.id;
+        const i = icon(c.icon); i.classList.add("nav-icon");
+        a.appendChild(i);
+        a.appendChild(document.createTextNode(c.title));
+        nav.appendChild(a);
       });
-      return { units: units, cents: cents };
     }
-    function makeElement(tag, className, text) {
-      const element = document.createElement(tag);
-      if (className) element.className = className;
-      if (text !== undefined) element.textContent = text;
-      return element;
+
+    function stockLine(prod) {
+      const st = stockStatus(prod);
+      if (st === "none") return null;
+      const span = el("span", st === "out" ? "stock-out" : st === "low" ? "stock-low" : "", " · Stock : " + prod.stock);
+      return span;
     }
-    function updateCount(product, difference) {
+
+    function renderCaisse() {
       const date = dateInput.value;
       if (!date) return;
       const day = loadDay(date);
-      const current = quantityFor(day, activeShift, product);
-      const step = product.packSize || 1;
-      day[activeShift][product.name] = Math.max(0, current + difference * step);
-      saveDay(date, day);
-      render();
-    }
-    function render() {
-      const date = dateInput.value;
-      if (!date) return;
-      const data = loadDay(date);
       document.getElementById("header-date").textContent = longDate(date);
-      document.getElementById("day-total").textContent =
-        money(summarizeShift(data, "matin").cents + summarizeShift(data, "apres-midi").cents);
-      const currentSummary = summarizeShift(data, activeShift);
-      document.getElementById("shift-total").textContent =
-        currentSummary.units + (currentSummary.units > 1 ? " articles" : " article") + " · " + money(currentSummary.cents);
+      const m = summarize(day, "matin"), a = summarize(day, "apres-midi");
+      document.getElementById("day-total").textContent = money(m.cents + a.cents);
+      const cur = activeShift === "matin" ? m : a;
+      document.getElementById("shift-total").textContent = plural(cur.units, "article") + " · " + money(cur.cents);
+
+      document.querySelectorAll("[data-shift]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.shift === activeShift)); });
+      document.querySelectorAll("[data-layout]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.layout === prefs.layout)); });
+
+      renderCash(day, true);
 
       const root = document.getElementById("categories");
       root.replaceChildren();
-      categories.forEach(function(category) {
-        let categoryUnits = 0;
-        let categoryCents = 0;
-        let dayUnits = 0;
-        let dayCents = 0;
-        const section = makeElement("section");
+      CATEGORIES.forEach(function(category) {
+        const products = productsOf(category.id);
+        let cUnits = 0, cCents = 0, dUnits = 0, dCents = 0;
+        products.forEach(function(prod) {
+          const q = qtyOf(day, activeShift, prod.id);
+          const info = infoFor(day, prod.id);
+          cUnits += q; cCents += amountFor(info, q);
+          SHIFTS.forEach(function(s) { const qq = qtyOf(day, s, prod.id); dUnits += qq; dCents += amountFor(info, qq); });
+        });
+
+        const section = el("section");
         section.id = category.id;
         section.setAttribute("aria-labelledby", category.id + "-title");
-        const heading = makeElement("div", "section-heading");
-        const titleWrap = document.createElement("div");
-        const title = makeElement("h2", "");
-        const titleIcon = makeElement("i", "ti ti-" + category.icon + " category-icon");
-        titleIcon.setAttribute("aria-hidden", "true");
-        title.appendChild(titleIcon);
-        title.appendChild(document.createTextNode(" " + category.title));
-        title.id = category.id + "-title";
-        titleWrap.appendChild(title);
-        titleWrap.appendChild(makeElement("p", "", category.description));
-        heading.appendChild(titleWrap);
-        const totalLabel = makeElement("div", "category-total");
-        heading.appendChild(totalLabel);
-        const card = makeElement("div", "category-card " + category.className);
-        card.appendChild(makeElement("div", "category-top"));
-        category.products.forEach(function(product) {
-          const shiftQty = quantityFor(data, activeShift, product);
-          const morningQty = quantityFor(data, "matin", product);
-          const afternoonQty = quantityFor(data, "apres-midi", product);
-          const shiftCents = amountFor(product, shiftQty);
-          categoryUnits += shiftQty;
-          categoryCents += shiftCents;
-          dayUnits += morningQty + afternoonQty;
-          dayCents += amountFor(product, morningQty) + amountFor(product, afternoonQty);
+        const heading = el("div", "section-heading");
+        const tw = el("div");
+        const h = el("h2");
+        h.id = category.id + "-title";
+        const ci = icon(category.icon); ci.classList.add("category-icon");
+        h.appendChild(ci);
+        h.appendChild(document.createTextNode(" " + category.title));
+        tw.appendChild(h);
+        tw.appendChild(el("p", "", categoryDescription(category.id)));
+        heading.appendChild(tw);
+        heading.appendChild(el("div", "category-total", "Service : " + cUnits + " · " + money(cCents) + "  |  Journée : " + dUnits + " · " + money(dCents)));
 
-          const row = makeElement("div", "product");
-          const nameWrap = makeElement("div", "product-name-wrap");
-          nameWrap.appendChild(makeElement("div", "product-name", product.name));
-          const unitText = product.packSize ? money(product.cents) + " le lot de " + product.packSize : money(product.cents) + " l’unité";
-          nameWrap.appendChild(makeElement("div", "unit-price", unitText + (product.packSize ? " · +/− par " + product.packSize : "")));
-          row.appendChild(nameWrap);
+        const card = el("div", "category-card " + category.className);
+        card.appendChild(el("div", "category-top"));
+        if (!products.length) card.appendChild(el("div", "empty", "  Aucun produit dans cette catégorie."));
 
-          const counter = makeElement("div", "counter");
-          const minus = makeElement("button", "");
-          minus.appendChild(makeElement("i", "ti ti-minus"));
-          minus.type = "button";
-          minus.disabled = shiftQty === 0;
-          minus.setAttribute("aria-label", product.packSize ? "Retirer un lot de " + product.packSize + " de " + product.name : "Retirer une vente de " + product.name);
-          minus.addEventListener("click", function() { updateCount(product, -1); });
-          counter.appendChild(minus);
-          counter.appendChild(makeElement("span", "quantity", String(shiftQty)));
-          counter.appendChild(makeElement("span", "counter-label", product.packSize ? "pièces" : "vendu"));
-          const plus = makeElement("button", "");
-          plus.appendChild(makeElement("i", "ti ti-plus"));
-          plus.type = "button";
-          plus.setAttribute("aria-label", product.packSize ? "Ajouter un lot de " + product.packSize + " de " + product.name : "Ajouter une vente de " + product.name);
-          plus.addEventListener("click", function() { updateCount(product, 1); });
-          counter.appendChild(plus);
-          row.appendChild(counter);
-
-          const total = makeElement("div", "product-total");
-          total.appendChild(makeElement("span", "amount-label", "Montant du service"));
-          total.appendChild(makeElement("strong", "", money(shiftCents)));
-          row.appendChild(total);
-          card.appendChild(row);
+        const container = prefs.layout === "tableau" ? el("div", "tile-grid") : card;
+        products.forEach(function(prod) {
+          const q = qtyOf(day, activeShift, prod.id);
+          const info = infoFor(day, prod.id);
+          const pack = prod.packSize || 1;
+          const priceText = pack > 1 ? money(prod.cents) + " le lot de " + pack : money(prod.cents) + " l’unité";
+          container.appendChild(prefs.layout === "tableau"
+            ? buildTile(prod, q, amountFor(info, q), priceText)
+            : buildRow(prod, q, amountFor(info, q), priceText));
         });
-        totalLabel.textContent =
-          "Service : " + categoryUnits + " · " + money(categoryCents) +
-          "  |  Journée : " + dayUnits + " · " + money(dayCents);
+        if (prefs.layout === "tableau") card.appendChild(container);
+
         section.appendChild(heading);
         section.appendChild(card);
         root.appendChild(section);
       });
-      document.querySelectorAll("[data-shift]").forEach(function(button) {
-        button.setAttribute("aria-pressed", String(button.dataset.shift === activeShift));
-      });
     }
 
+    function buildCounter(prod, q, compact) {
+      const pack = prod.packSize || 1;
+      const counter = el("div", "counter");
+      const minus = el("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      minus.disabled = q === 0;
+      minus.setAttribute("aria-label", pack > 1 ? "Retirer un lot de " + pack + " de " + prod.name : "Retirer une vente de " + prod.name);
+      minus.addEventListener("click", function(e) { e.stopPropagation(); updateCount(prod.id, -1); });
+      counter.appendChild(minus);
+      if (!compact) {
+        counter.appendChild(el("span", "quantity", String(q)));
+        counter.appendChild(el("span", "counter-label", pack > 1 ? "pièces" : "vendu"));
+      }
+      const plus = el("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.setAttribute("aria-label", pack > 1 ? "Ajouter un lot de " + pack + " de " + prod.name : "Ajouter une vente de " + prod.name);
+      plus.addEventListener("click", function(e) { e.stopPropagation(); updateCount(prod.id, 1); });
+      counter.appendChild(plus);
+      return counter;
+    }
+
+    function buildRow(prod, q, cents, priceText) {
+      const pack = prod.packSize || 1;
+      const row = el("div", "product");
+      const nw = el("div", "product-name-wrap");
+      nw.appendChild(el("div", "product-name", prod.name));
+      const up = el("div", "unit-price", priceText + (pack > 1 ? " · +/− par " + pack : ""));
+      const sl = stockLine(prod); if (sl) up.appendChild(sl);
+      nw.appendChild(up);
+      row.appendChild(nw);
+      row.appendChild(buildCounter(prod, q, false));
+      const total = el("div", "product-total");
+      total.appendChild(el("span", "amount-label", "Montant du service"));
+      total.appendChild(el("strong", "", money(cents)));
+      row.appendChild(total);
+      return row;
+    }
+
+    function buildTile(prod, q, cents, priceText) {
+      const pack = prod.packSize || 1;
+      const tile = el("div", "tile" + (q > 0 ? " active" : ""));
+      const add = el("button", "tile-add");
+      add.type = "button";
+      add.setAttribute("aria-label", "Ajouter " + (pack > 1 ? "un lot de " + pack + " " : "") + prod.name);
+      add.appendChild(el("span", "tile-name", prod.name));
+      const up = el("span", "unit-price", priceText);
+      const sl = stockLine(prod); if (sl) up.appendChild(sl);
+      add.appendChild(up);
+      const qty = el("span", "tile-qty", String(q));
+      qty.appendChild(el("small", "", pack > 1 ? "pièces" : "vendu"));
+      add.appendChild(qty);
+      add.addEventListener("click", function() { updateCount(prod.id, 1); });
+      tile.appendChild(add);
+      const foot = el("div", "tile-foot");
+      foot.appendChild(el("strong", "", money(cents)));
+      foot.appendChild(buildCounter(prod, q, true));
+      tile.appendChild(foot);
+      return tile;
+    }
+
+    // Contrôle de caisse
+    const fondInput = document.getElementById("cash-fond");
+    const countedInput = document.getElementById("cash-counted");
+    function renderCash(day, refreshInputs) {
+      day = day || loadDay(dateInput.value);
+      const c = cashCheck(day, activeShift);
+      document.getElementById("cash-shift-name").textContent = SHIFT_LABEL[activeShift];
+      if (refreshInputs) {
+        fondInput.value = moneyInputValue(c.fond);
+        countedInput.value = moneyInputValue(c.counted);
+      }
+      document.getElementById("cash-sales").textContent = money(c.sales);
+      document.getElementById("cash-expected").textContent = money(c.expected);
+      const gap = document.getElementById("cash-gap");
+      if (c.gap === null) { gap.className = "gap-badge gap-none"; gap.textContent = "—"; }
+      else if (c.gap === 0) { gap.className = "gap-badge gap-ok"; gap.textContent = "✓ Caisse juste"; }
+      else if (c.gap < 0) { gap.className = "gap-badge gap-bad"; gap.textContent = "Il manque " + money(-c.gap); }
+      else { gap.className = "gap-badge gap-plus"; gap.textContent = "En trop : " + money(c.gap); }
+      const reuse = document.getElementById("reuse-morning");
+      const morning = day.cash.matin || {};
+      reuse.hidden = !(activeShift === "apres-midi" && Number.isFinite(morning.counted));
+    }
+    function onCashInput(field, input) {
+      const date = dateInput.value;
+      if (!date) return;
+      const day = loadDay(date);
+      const v = parseMoney(input.value);
+      day.cash[activeShift] = day.cash[activeShift] || {};
+      if (v === null) delete day.cash[activeShift][field]; else day.cash[activeShift][field] = v;
+      saveDay(date, day);
+      renderCash(day, false);
+    }
+    fondInput.addEventListener("input", function() { onCashInput("fond", fondInput); });
+    countedInput.addEventListener("input", function() { onCashInput("counted", countedInput); });
+    [fondInput, countedInput].forEach(function(inp) {
+      inp.addEventListener("blur", function() { const v = parseMoney(inp.value); if (v !== null) inp.value = moneyInputValue(v); });
+    });
+    document.getElementById("reuse-morning").addEventListener("click", function() {
+      const date = dateInput.value;
+      const day = loadDay(date);
+      day.cash["apres-midi"] = day.cash["apres-midi"] || {};
+      day.cash["apres-midi"].fond = day.cash.matin.counted;
+      saveDay(date, day);
+      renderCash(day, true);
+      toast("Fond de l’après-midi repris du matin");
+    });
+
+    // Récapitulatif texte
     function summaryText() {
       const date = dateInput.value;
-      const data = loadDay(date);
-      const morning = summarizeShift(data, "matin");
-      const afternoon = summarizeShift(data, "apres-midi");
-      const lines = [
-        "COMPTE CAFÉTÉRIA MDL",
-        "Date : " + longDate(date),
-        "Service sélectionné dans le site : " + (activeShift === "matin" ? "Matin" : "Après-midi"),
-        "",
-        "RÉCAPITULATIF DES VENTES"
-      ];
-      categories.forEach(function(category) {
-        lines.push("");
-        lines.push(category.title.toUpperCase());
-        category.products.forEach(function(product) {
-          const m = quantityFor(data, "matin", product);
-          const a = quantityFor(data, "apres-midi", product);
-          const price = product.packSize
-            ? money(product.cents) + " les " + product.packSize
-            : money(product.cents) + " l’unité";
-          lines.push(
-            product.name + " (" + price + ") — matin : " + m + " / " + money(amountFor(product, m)) +
-            " ; après-midi : " + a + " / " + money(amountFor(product, a)) +
-            " ; journée : " + (m + a) + " vendu(s) / " + money(amountFor(product, m) + amountFor(product, a))
-          );
+      const day = loadDay(date);
+      const lines = ["COMPTE CAFÉTÉRIA MDL", "Date : " + longDate(date), "", "RÉCAPITULATIF DES VENTES"];
+      const ids = {};
+      SHIFTS.forEach(function(s) { Object.keys(day[s]).forEach(function(id) { ids[id] = true; }); });
+      CATEGORIES.forEach(function(category) {
+        const list = Object.keys(ids).filter(function(id) { const i = infoFor(day, id); return i && i.categoryId === category.id; });
+        if (!list.length) return;
+        lines.push("", category.title.toUpperCase());
+        let tm = 0, ta = 0, um = 0, ua = 0;
+        list.forEach(function(id) {
+          const info = infoFor(day, id);
+          const mq = qtyOf(day, "matin", id), aq = qtyOf(day, "apres-midi", id);
+          if (!mq && !aq) return;
+          const mc = amountFor(info, mq), ac = amountFor(info, aq);
+          tm += mc; ta += ac; um += mq; ua += aq;
+          const pack = info.packSize || 1;
+          const price = pack > 1 ? money(info.cents) + " les " + pack : money(info.cents) + " l’unité";
+          lines.push(info.name + " (" + price + ") — matin : " + mq + " / " + money(mc) + " ; après-midi : " + aq + " / " + money(ac) + " ; journée : " + (mq + aq) + " / " + money(mc + ac));
         });
-        const categoryMorningUnits = category.products.reduce(function(sum, p) { return sum + quantityFor(data, "matin", p); }, 0);
-        const categoryAfternoonUnits = category.products.reduce(function(sum, p) { return sum + quantityFor(data, "apres-midi", p); }, 0);
-        const categoryMorningCents = category.products.reduce(function(sum, p) { return sum + amountFor(p, quantityFor(data, "matin", p)); }, 0);
-        const categoryAfternoonCents = category.products.reduce(function(sum, p) { return sum + amountFor(p, quantityFor(data, "apres-midi", p)); }, 0);
-        lines.push("Total " + category.title.toLowerCase() + " — matin : " + categoryMorningUnits + " / " + money(categoryMorningCents) +
-          " ; après-midi : " + categoryAfternoonUnits + " / " + money(categoryAfternoonCents) +
-          " ; journée : " + money(categoryMorningCents + categoryAfternoonCents));
+        lines.push("Total " + category.title.toLowerCase() + " — matin : " + um + " / " + money(tm) + " ; après-midi : " + ua + " / " + money(ta) + " ; journée : " + money(tm + ta));
       });
-      lines.push("");
-      lines.push("TOTAL MATIN : " + morning.units + " article(s) — " + money(morning.cents));
-      lines.push("TOTAL APRÈS-MIDI : " + afternoon.units + " article(s) — " + money(afternoon.cents));
-      lines.push("TOTAL JOURNÉE : " + (morning.units + afternoon.units) + " article(s) — " + money(morning.cents + afternoon.cents));
+      const m = summarize(day, "matin"), a = summarize(day, "apres-midi");
+      lines.push("", "TOTAL MATIN : " + m.units + " article(s) — " + money(m.cents));
+      lines.push("TOTAL APRÈS-MIDI : " + a.units + " article(s) — " + money(a.cents));
+      lines.push("TOTAL JOURNÉE : " + (m.units + a.units) + " article(s) — " + money(m.cents + a.cents));
+      lines.push("", "CONTRÔLE DE CAISSE");
+      SHIFTS.forEach(function(s) {
+        const c = cashCheck(day, s);
+        lines.push(SHIFT_LABEL[s] + " — fond : " + (c.fond === null ? "non saisi" : money(c.fond)) +
+          " ; attendu : " + money(c.expected) +
+          " ; compté : " + (c.counted === null ? "non saisi" : money(c.counted)) +
+          " ; écart : " + (c.gap === null ? "—" : (c.gap > 0 ? "+" : "") + money(c.gap)));
+      });
       return lines.join("\n");
     }
-
-    dateInput.value = localDateValue();
-    dateInput.addEventListener("change", render);
-    document.querySelectorAll("[data-shift]").forEach(function(button) {
-      button.addEventListener("click", function() {
-        activeShift = button.dataset.shift;
-        render();
-      });
+    document.getElementById("copy-summary").addEventListener("click", async function() {
+      const text = summaryText();
+      try { await navigator.clipboard.writeText(text); toast("Récapitulatif copié ✓"); }
+      catch (_) { window.prompt("Copie le récapitulatif ci-dessous :", text); }
     });
-    document.getElementById("copy-summary").addEventListener("click", async function(event) {
-      const button = event.currentTarget;
-      try {
-        await navigator.clipboard.writeText(summaryText());
-        button.textContent = "Récapitulatif copié ✓";
-        setTimeout(function() { button.textContent = "Copier le récapitulatif"; }, 2200);
-      } catch (_) {
-        window.prompt("Copie le récapitulatif ci-dessous :", summaryText());
+
+    /* ------------------------------------------------------------------
+       Vue OUTILS : rendu de monnaie
+    ------------------------------------------------------------------ */
+    const DENOMS = [5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+    function denomLabel(c) { return c >= 500 ? "billet " + money(c) : money(c); }
+    function renderTools() {
+      const root = document.getElementById("tool-products");
+      root.replaceChildren();
+      CATEGORIES.forEach(function(c) {
+        const list = productsOf(c.id);
+        if (!list.length) return;
+        const g = el("div", "chip-group");
+        g.appendChild(el("h4", "", c.title));
+        const chips = el("div", "chips");
+        list.forEach(function(prod) {
+          const b = el("button", "chip", prod.name);
+          b.type = "button";
+          const pack = prod.packSize || 1;
+          b.appendChild(el("span", "", pack > 1 ? money(prod.cents) + "/" + pack : money(prod.cents)));
+          b.addEventListener("click", function() { basket[prod.id] = (basket[prod.id] || 0) + pack; renderBasket(); });
+          chips.appendChild(b);
+        });
+        g.appendChild(chips);
+        root.appendChild(g);
+      });
+      const quick = document.getElementById("quick-given");
+      quick.replaceChildren();
+      const exact = el("button", "chip solid", "Compte juste");
+      exact.type = "button";
+      exact.addEventListener("click", function() { givenInput.value = moneyInputValue(dueCents()); renderChange(); });
+      quick.appendChild(exact);
+      [200, 500, 1000, 2000, 5000].forEach(function(c) {
+        const b = el("button", "chip", money(c));
+        b.type = "button";
+        b.addEventListener("click", function() { givenInput.value = moneyInputValue(c); renderChange(); });
+        quick.appendChild(b);
+      });
+      renderBasket();
+    }
+    const freeInput = document.getElementById("free-amount");
+    const givenInput = document.getElementById("given");
+    function basketCents() {
+      return Object.keys(basket).reduce(function(sum, id) { const prod = productById(id); return prod ? sum + amountFor(prod, basket[id]) : sum; }, 0);
+    }
+    function dueCents() { return basketCents() + (parseMoney(freeInput.value) || 0); }
+    function renderBasket() {
+      const ul = document.getElementById("basket");
+      ul.replaceChildren();
+      const ids = Object.keys(basket).filter(function(id) { return basket[id] > 0 && productById(id); });
+      if (!ids.length) ul.appendChild(el("li", "empty", "Touche un article pour l’ajouter."));
+      ids.forEach(function(id) {
+        const prod = productById(id);
+        const pack = prod.packSize || 1;
+        const li = el("li");
+        li.appendChild(el("span", "b-name", (pack > 1 ? basket[id] + " pièces " : basket[id] + " × ") + prod.name));
+        const right = el("span", "b-right");
+        right.appendChild(el("span", "", money(amountFor(prod, basket[id]))));
+        const minus = el("button", "icon-button");
+        minus.type = "button";
+        minus.setAttribute("aria-label", "Retirer " + prod.name);
+        minus.textContent = "−";
+        minus.addEventListener("click", function() { basket[id] = Math.max(0, basket[id] - pack); if (!basket[id]) delete basket[id]; renderBasket(); });
+        right.appendChild(minus);
+        li.appendChild(right);
+        ul.appendChild(li);
+      });
+      document.getElementById("due-total").textContent = money(dueCents());
+      const rec = document.getElementById("basket-record");
+      rec.disabled = !ids.length;
+      document.getElementById("basket-record-label").textContent = "Enregistrer la vente · " + SHIFT_LABEL[activeShift];
+      renderChange();
+    }
+    function renderChange() {
+      const due = dueCents();
+      const given = parseMoney(givenInput.value);
+      const box = document.getElementById("change-box");
+      const label = document.getElementById("change-label");
+      const value = document.getElementById("change-value");
+      const bd = document.getElementById("change-breakdown");
+      bd.replaceChildren();
+      if (given === null || due === 0) {
+        box.className = "change-box change-wait"; label.textContent = "À rendre"; value.textContent = "—";
+        return;
+      }
+      const diff = given - due;
+      if (diff < 0) {
+        box.className = "change-box change-missing"; label.textContent = "Il manque"; value.textContent = money(-diff);
+        return;
+      }
+      box.className = "change-box change-ok"; label.textContent = "À rendre"; value.textContent = money(diff);
+      let rest = diff;
+      DENOMS.forEach(function(d) {
+        const n = Math.floor(rest / d);
+        if (n > 0) { bd.appendChild(el("span", "", n + " × " + denomLabel(d))); rest -= n * d; }
+      });
+      if (diff === 0) bd.appendChild(el("span", "", "Rien à rendre"));
+    }
+    freeInput.addEventListener("input", renderBasket);
+    givenInput.addEventListener("input", renderChange);
+    document.getElementById("basket-clear").addEventListener("click", function() {
+      basket = {}; freeInput.value = ""; givenInput.value = ""; renderBasket();
+    });
+    document.getElementById("basket-record").addEventListener("click", function() {
+      const date = dateInput.value;
+      const ids = Object.keys(basket);
+      if (!ids.length) return;
+      ids.forEach(function(id) { applySale(date, activeShift, id, basket[id]); });
+      basket = {}; freeInput.value = ""; givenInput.value = "";
+      renderBasket();
+      toast("Vente enregistrée (" + SHIFT_LABEL[activeShift].toLowerCase() + ")");
+    });
+
+    /* ------------------------------------------------------------------
+       Vue COMPTE : connexion admin
+    ------------------------------------------------------------------ */
+    function isAdmin() { try { return sessionStorage.getItem(ADMIN_KEY) === "1"; } catch (_) { return false; } }
+    function setAdmin(on) { try { on ? sessionStorage.setItem(ADMIN_KEY, "1") : sessionStorage.removeItem(ADMIN_KEY); } catch (_) {} }
+
+    // SHA-256 (fonctionne aussi hors https)
+    function sha256(str) {
+      const s = unescape(encodeURIComponent(str));
+      const K = [], H = [];
+      let n = 2, c = 0;
+      function prime(x) { for (let f = 2; f * f <= x; f++) if (x % f === 0) return false; return true; }
+      while (c < 64) { if (prime(n)) { if (c < 8) H[c] = (Math.pow(n, 1 / 2) * 4294967296) | 0; K[c] = (Math.pow(n, 1 / 3) * 4294967296) | 0; c++; } n++; }
+      const words = [];
+      for (let i = 0; i < s.length; i++) words[i >> 2] |= s.charCodeAt(i) << ((3 - i % 4) * 8);
+      words[s.length >> 2] |= 0x80 << ((3 - s.length % 4) * 8);
+      const total = ((s.length + 8) >> 6) * 16 + 16;
+      words[total - 1] = s.length * 8;
+      function r(v, x) { return (v >>> x) | (v << (32 - x)); }
+      let hash = H.slice();
+      for (let j = 0; j < total; j += 16) {
+        const w = [];
+        for (let i = 0; i < 16; i++) w[i] = words[j + i] | 0;
+        let a = hash[0], b = hash[1], cc = hash[2], d = hash[3], e = hash[4], f = hash[5], g = hash[6], h = hash[7];
+        for (let i = 0; i < 64; i++) {
+          if (i >= 16) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            w[i] = (w[i - 16] + (r(w15, 7) ^ r(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (r(w2, 17) ^ r(w2, 19) ^ (w2 >>> 10))) | 0;
+          }
+          const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+          const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & cc) ^ (b & cc))) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+        }
+        hash = [a, b, cc, d, e, f, g, h].map(function(v, i) { return (v + hash[i]) | 0; });
+      }
+      return hash.map(function(v) { return (v >>> 0).toString(16).padStart(8, "0"); }).join("");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("login-user").value.trim();
+      const pass = document.getElementById("login-pass").value;
+      const err = document.getElementById("login-error");
+      if (user === ADMIN_USER && sha256(pass) === ADMIN_PASS_SHA256) {
+        setAdmin(true);
+        err.textContent = "";
+        document.getElementById("login-pass").value = "";
+        renderCompte();
+        toast("Connecté en admin");
+      } else {
+        err.textContent = "Utilisateur ou mot de passe incorrect.";
       }
     });
-    render();
+    document.getElementById("logout").addEventListener("click", function() { setAdmin(false); renderCompte(); toast("Déconnecté"); });
+
+    function renderCompte() {
+      const admin = isAdmin();
+      document.getElementById("lock-icon").className = "ti " + (admin ? "ti-lock-open" : "ti-lock") + " lock-dot";
+      document.getElementById("login-card").hidden = admin;
+      document.getElementById("admin-area").hidden = !admin;
+      if (!admin) return;
+      document.querySelectorAll("[data-sub]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.sub === activeSub)); });
+      ["rapports", "produits", "stocks"].forEach(function(s) { document.getElementById("sub-" + s).hidden = s !== activeSub; });
+      if (activeSub === "rapports") renderReports();
+      if (activeSub === "produits") renderProductEditor();
+      if (activeSub === "stocks") renderStocks();
+    }
+    document.querySelectorAll("[data-sub]").forEach(function(b) {
+      b.addEventListener("click", function() { activeSub = b.dataset.sub; renderCompte(); });
+    });
+
+    /* ---------- Rapports Excel ---------- */
+    const periodSelect = document.getElementById("report-period");
+    const fromInput = document.getElementById("report-from");
+    const toInput = document.getElementById("report-to");
+    function addDays(dateStr, n) {
+      const parts = dateStr.split("-").map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + n);
+      return localDateValue(d);
+    }
+    function applyPeriod() {
+      const today = localDateValue();
+      const v = periodSelect.value;
+      const dates = allDates();
+      if (v === "7") { fromInput.value = addDays(today, -6); toInput.value = today; }
+      if (v === "30") { fromInput.value = addDays(today, -29); toInput.value = today; }
+      if (v === "all") { fromInput.value = dates[0] || today; toInput.value = dates[dates.length - 1] > today ? dates[dates.length - 1] : today; }
+      const custom = v === "custom";
+      fromInput.disabled = !custom; toInput.disabled = !custom;
+    }
+    function reportDates() {
+      const from = fromInput.value || "0000-00-00", to = toInput.value || "9999-99-99";
+      return allDates().filter(function(d) {
+        if (d < from || d > to) return false;
+        const day = loadDay(d);
+        return shiftItems(day, "matin").length || shiftItems(day, "apres-midi").length ||
+          Object.keys(day.cash.matin).length || Object.keys(day.cash["apres-midi"]).length;
+      });
+    }
+    function dayRow(d) {
+      const day = loadDay(d);
+      const m = summarize(day, "matin"), a = summarize(day, "apres-midi");
+      const cm = cashCheck(day, "matin"), ca = cashCheck(day, "apres-midi");
+      const gaps = [cm.gap, ca.gap].filter(function(g) { return g !== null; });
+      return { date: d, m: m, a: a, cm: cm, ca: ca, gap: gaps.length ? gaps.reduce(function(x, y) { return x + y; }, 0) : null };
+    }
+    function renderReports() {
+      const table = document.getElementById("report-table");
+      table.replaceChildren();
+      const dates = reportDates().slice().reverse();
+      const thead = el("thead"); const hr = el("tr");
+      [["Date", ""], ["Matin", "num"], ["Après-midi", "num"], ["Total", "num"], ["Articles", "num"], ["Écart caisse", "num"]].forEach(function(h) { hr.appendChild(el("th", h[1], h[0])); });
+      thead.appendChild(hr); table.appendChild(thead);
+      const tbody = el("tbody");
+      let tm = 0, ta = 0, tu = 0;
+      if (!dates.length) {
+        const tr = el("tr"); const td = el("td", "", "Aucun compte sur cette période.");
+        td.colSpan = 6; td.style.color = "var(--muted)"; tr.appendChild(td); tbody.appendChild(tr);
+      }
+      dates.forEach(function(d) {
+        const r = dayRow(d);
+        tm += r.m.cents; ta += r.a.cents; tu += r.m.units + r.a.units;
+        const tr = el("tr");
+        tr.appendChild(el("td", "", shortDate(d)));
+        tr.appendChild(el("td", "num", money(r.m.cents)));
+        tr.appendChild(el("td", "num", money(r.a.cents)));
+        tr.appendChild(el("td", "num", money(r.m.cents + r.a.cents)));
+        tr.appendChild(el("td", "num", String(r.m.units + r.a.units)));
+        const g = el("td", "num");
+        if (r.gap === null) g.textContent = "—";
+        else { const b = el("span", "badge " + (r.gap === 0 ? "ok" : r.gap < 0 ? "out" : "low"), (r.gap > 0 ? "+" : "") + money(r.gap)); g.appendChild(b); }
+        tr.appendChild(g);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      if (dates.length) {
+        const tf = el("tfoot"); const tr = el("tr");
+        tr.appendChild(el("td", "", "Total (" + plural(dates.length, "jour") + ")"));
+        tr.appendChild(el("td", "num", money(tm)));
+        tr.appendChild(el("td", "num", money(ta)));
+        tr.appendChild(el("td", "num", money(tm + ta)));
+        tr.appendChild(el("td", "num", String(tu)));
+        tr.appendChild(el("td", "num", ""));
+        tf.appendChild(tr); table.appendChild(tf);
+      }
+      document.getElementById("export-xlsx").disabled = !dates.length;
+      document.getElementById("export-csv").disabled = !dates.length;
+    }
+    periodSelect.addEventListener("change", function() { applyPeriod(); renderReports(); });
+    fromInput.addEventListener("change", renderReports);
+    toInput.addEventListener("change", renderReports);
+
+    function eur(cents) { return cents === null || cents === undefined ? "" : Math.round(cents) / 100; }
+    function buildSheets() {
+      const dates = reportDates();
+      const recap = [["Date", "Ventes matin (€)", "Ventes après-midi (€)", "Total journée (€)", "Articles",
+        "Fond matin (€)", "Compté matin (€)", "Écart matin (€)", "Fond après-midi (€)", "Compté après-midi (€)", "Écart après-midi (€)"]];
+      const detail = [["Date", "Service", "Catégorie", "Produit", "Prix (€)", "Lot", "Quantité", "Montant (€)"]];
+      dates.forEach(function(d) {
+        const r = dayRow(d);
+        recap.push([d, eur(r.m.cents), eur(r.a.cents), eur(r.m.cents + r.a.cents), r.m.units + r.a.units,
+          eur(r.cm.fond), eur(r.cm.counted), eur(r.cm.gap), eur(r.ca.fond), eur(r.ca.counted), eur(r.ca.gap)]);
+        const day = loadDay(d);
+        SHIFTS.forEach(function(s) {
+          shiftItems(day, s).forEach(function(it) {
+            const cat = CATEGORIES.find(function(c) { return c.id === it.info.categoryId; });
+            detail.push([d, SHIFT_LABEL[s], cat ? cat.title : "", it.info.name, eur(it.info.cents), it.info.packSize || 1, it.qty, eur(it.cents)]);
+          });
+        });
+      });
+      const stocks = [["Catégorie", "Produit", "Prix (€)", "Stock", "Seuil d’alerte", "Statut"]];
+      CATEGORIES.forEach(function(c) {
+        productsOf(c.id).forEach(function(prod) {
+          const st = stockStatus(prod);
+          stocks.push([c.title, prod.name, eur(prod.cents), st === "none" ? "" : prod.stock, prod.lowAt || 0,
+            { none: "Non suivi", ok: "OK", low: "Bas", out: "Rupture" }[st]]);
+        });
+      });
+      return { recap: recap, detail: detail, stocks: stocks };
+    }
+    function fileStamp() { return (fromInput.value || "debut") + "_au_" + (toInput.value || "fin"); }
+    function loadXLSX() {
+      return new Promise(function(resolve, reject) {
+        if (window.XLSX) return resolve(window.XLSX);
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+        s.onload = function() { window.XLSX ? resolve(window.XLSX) : reject(); };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    document.getElementById("export-xlsx").addEventListener("click", async function() {
+      const btn = this;
+      btn.disabled = true;
+      try {
+        const X = await loadXLSX();
+        const data = buildSheets();
+        const wb = X.utils.book_new();
+        [["Récap par jour", data.recap, 20], ["Détail des ventes", data.detail, 16], ["Stocks", data.stocks, 16]].forEach(function(sh) {
+          const ws = X.utils.aoa_to_sheet(sh[1]);
+          ws["!cols"] = sh[1][0].map(function(h, i) { return { wch: Math.max(i === 0 ? 12 : 10, String(h).length + 2) }; });
+          X.utils.book_append_sheet(wb, ws, sh[0]);
+        });
+        X.writeFile(wb, "compte-mdl_" + fileStamp() + ".xlsx");
+        toast("Fichier Excel créé ✓");
+      } catch (_) {
+        toast("Excel indisponible hors connexion — export CSV à la place");
+        exportCSV();
+      }
+      btn.disabled = false;
+    });
+    function exportCSV() {
+      const data = buildSheets();
+      const rows = data.recap.concat([[]], data.detail);
+      const csv = rows.map(function(r) {
+        return r.map(function(v) {
+          const t = typeof v === "number" ? String(v).replace(".", ",") : String(v === undefined ? "" : v);
+          return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+        }).join(";");
+      }).join("\r\n");
+      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "compte-mdl_" + fileStamp() + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+    }
+    document.getElementById("export-csv").addEventListener("click", function() { exportCSV(); toast("Fichier CSV créé ✓"); });
+
+    /* ---------- Produits ---------- */
+    function parseIntOrNull(v) {
+      const t = String(v).trim();
+      if (t === "") return null;
+      const n = Math.floor(Number(t));
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function renderProductEditor() {
+      const sel = document.getElementById("add-cat");
+      if (!sel.options.length) CATEGORIES.forEach(function(c) { const o = el("option", "", c.title); o.value = c.id; sel.appendChild(o); });
+      const root = document.getElementById("product-editor");
+      root.replaceChildren();
+      CATEGORIES.forEach(function(c) {
+        const panel = el("section", "panel");
+        panel.style.marginTop = "14px";
+        const head = el("div", "panel-head");
+        const h = el("h3"); h.appendChild(icon(c.icon)); h.appendChild(document.createTextNode(c.title + " (" + productsOf(c.id).length + ")"));
+        head.appendChild(h);
+        panel.appendChild(head);
+        const wrap = el("div", "table-wrap");
+        const t = el("table", "edit-table");
+        const hr = el("tr");
+        ["Nom", "Prix (€)", "Lot de", "Stock", "Alerte ≤", ""].forEach(function(x, i) { hr.appendChild(el("th", i > 0 && i < 5 ? "num" : "", x)); });
+        const th = el("thead"); th.appendChild(hr); t.appendChild(th);
+        const tb = el("tbody");
+        productsOf(c.id).forEach(function(prod) {
+          const tr = el("tr");
+          function cell(value, cls, onSave, mode) {
+            const td = el("td");
+            const inp = el("input", "input " + cls);
+            inp.value = value;
+            if (mode) inp.inputMode = mode;
+            inp.addEventListener("change", function() { onSave(inp); });
+            td.appendChild(inp);
+            tr.appendChild(td);
+            return inp;
+          }
+          cell(prod.name, "w-name", function(inp) {
+            const v = inp.value.trim();
+            if (!v) { inp.value = prod.name; return toast("Le nom ne peut pas être vide"); }
+            prod.name = v; saveCatalog(); toast("Enregistré");
+          });
+          cell(moneyInputValue(prod.cents), "w-num", function(inp) {
+            const v = parseMoney(inp.value);
+            if (v === null) { inp.value = moneyInputValue(prod.cents); return toast("Prix invalide"); }
+            prod.cents = v; inp.value = moneyInputValue(v); saveCatalog(); toast("Enregistré");
+          }, "decimal");
+          cell(String(prod.packSize || 1), "w-num", function(inp) {
+            const v = parseIntOrNull(inp.value);
+            if (!(v >= 1)) { inp.value = prod.packSize || 1; return toast("Le lot doit être au moins 1"); }
+            prod.packSize = v; saveCatalog(); toast("Enregistré");
+          }, "numeric");
+          cell(prod.stock === null || prod.stock === undefined ? "" : String(prod.stock), "w-num", function(inp) {
+            const v = parseIntOrNull(inp.value);
+            if (Number.isNaN(v)) { inp.value = prod.stock === null ? "" : prod.stock; return toast("Stock invalide"); }
+            prod.stock = v; saveCatalog(); toast(v === null ? "Stock non suivi" : "Enregistré");
+          }, "numeric").placeholder = "—";
+          cell(String(prod.lowAt || 0), "w-num", function(inp) {
+            const v = parseIntOrNull(inp.value);
+            if (!(v >= 0)) { inp.value = prod.lowAt || 0; return toast("Seuil invalide"); }
+            prod.lowAt = v; saveCatalog(); toast("Enregistré");
+          }, "numeric");
+          const td = el("td");
+          const del = el("button", "icon-button danger");
+          del.type = "button";
+          del.setAttribute("aria-label", "Supprimer " + prod.name);
+          del.appendChild(icon("trash"));
+          del.addEventListener("click", function() {
+            if (!confirm("Supprimer « " + prod.name + " » ? Les ventes passées restent dans l’historique.")) return;
+            catalog.products = catalog.products.filter(function(x) { return x.id !== prod.id; });
+            saveCatalog(); renderProductEditor(); toast("Produit supprimé");
+          });
+          td.appendChild(del);
+          tr.appendChild(td);
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb);
+        wrap.appendChild(t);
+        panel.appendChild(wrap);
+        root.appendChild(panel);
+      });
+    }
+    document.getElementById("add-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("add-name").value.trim();
+      const cents = parseMoney(document.getElementById("add-price").value);
+      const pack = parseIntOrNull(document.getElementById("add-pack").value);
+      const stock = parseIntOrNull(document.getElementById("add-stock").value);
+      if (!name) return toast("Indique un nom");
+      if (cents === null) return toast("Prix invalide");
+      if (pack !== null && !(pack >= 1)) return toast("Le lot doit être au moins 1");
+      if (Number.isNaN(stock)) return toast("Stock invalide");
+      const prod = {
+        id: "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        categoryId: document.getElementById("add-cat").value,
+        name: name, cents: cents, packSize: pack || 1, stock: stock, lowAt: 5
+      };
+      catalog.products.push(prod);
+      saveCatalog();
+      this.reset();
+      document.getElementById("add-cat").value = prod.categoryId;
+      renderProductEditor();
+      toast("« " + name + " » ajouté");
+    });
+    document.getElementById("reset-catalog").addEventListener("click", function() {
+      if (!confirm("Remettre la liste de produits d’origine ? Les produits ajoutés et les stocks seront effacés (les ventes restent).")) return;
+      catalog = { products: clone(DEFAULT_PRODUCTS) };
+      saveCatalog(); renderProductEditor(); toast("Produits par défaut remis");
+    });
+
+    /* ---------- Stocks ---------- */
+    function renderStocks() {
+      document.querySelectorAll("[data-stockfilter]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.stockfilter === stockFilter)); });
+      const table = document.getElementById("stock-table");
+      table.replaceChildren();
+      const hr = el("tr");
+      [["Produit", ""], ["Catégorie", ""], ["Vendu aujourd’hui", "num"], ["Stock", "num"], ["Statut", ""], ["Réappro", ""]].forEach(function(h) { hr.appendChild(el("th", h[1], h[0])); });
+      const th = el("thead"); th.appendChild(hr); table.appendChild(th);
+      const tb = el("tbody");
+      const today = loadDay(localDateValue());
+      let shown = 0;
+      CATEGORIES.forEach(function(c) {
+        productsOf(c.id).forEach(function(prod) {
+          const st = stockStatus(prod);
+          if (stockFilter === "alert" && st !== "low" && st !== "out") return;
+          shown++;
+          const tr = el("tr");
+          const nameTd = el("td"); nameTd.appendChild(el("strong", "", prod.name)); tr.appendChild(nameTd);
+          tr.appendChild(el("td", "", c.title));
+          tr.appendChild(el("td", "num", String(qtyOf(today, "matin", prod.id) + qtyOf(today, "apres-midi", prod.id))));
+          tr.appendChild(el("td", "num", st === "none" ? "—" : String(prod.stock)));
+          const stTd = el("td");
+          stTd.appendChild(el("span", "badge " + st, { none: "Non suivi", ok: "OK", low: "Bas", out: "Rupture" }[st]));
+          tr.appendChild(stTd);
+          const rTd = el("td");
+          const box = el("div", "restock");
+          const inp = el("input", "input");
+          inp.inputMode = "numeric";
+          inp.placeholder = "+0";
+          inp.setAttribute("aria-label", "Quantité à ajouter pour " + prod.name);
+          const ok = el("button", "icon-button");
+          ok.type = "button";
+          ok.setAttribute("aria-label", "Ajouter au stock de " + prod.name);
+          ok.appendChild(icon("plus"));
+          function restock() {
+            const v = parseIntOrNull(inp.value);
+            if (!(v > 0)) return toast("Indique une quantité");
+            prod.stock = (st === "none" ? 0 : prod.stock) + v;
+            saveCatalog(); renderStocks(); toast("+" + v + " " + prod.name);
+          }
+          ok.addEventListener("click", restock);
+          inp.addEventListener("keydown", function(e) { if (e.key === "Enter") restock(); });
+          box.appendChild(inp); box.appendChild(ok);
+          rTd.appendChild(box);
+          tr.appendChild(rTd);
+          tb.appendChild(tr);
+        });
+      });
+      if (!shown) {
+        const tr = el("tr"); const td = el("td", "", stockFilter === "alert" ? "Rien à recommander pour l’instant ✓" : "Aucun produit.");
+        td.colSpan = 6; td.style.color = "var(--muted)"; tr.appendChild(td); tb.appendChild(tr);
+      }
+      table.appendChild(tb);
+    }
+    document.querySelectorAll("[data-stockfilter]").forEach(function(b) {
+      b.addEventListener("click", function() { stockFilter = b.dataset.stockfilter; renderStocks(); });
+    });
+
+    /* ------------------------------------------------------------------
+       Navigation
+    ------------------------------------------------------------------ */
+    function showView(view) {
+      activeView = view;
+      document.querySelectorAll("[data-view]").forEach(function(b) {
+        if (b.dataset.view === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+      ["caisse", "outils", "compte"].forEach(function(v) { document.getElementById("view-" + v).hidden = v !== view; });
+      document.getElementById("category-nav").hidden = view !== "caisse";
+      document.getElementById("nav-spacer").hidden = view === "caisse";
+      if (view === "caisse") renderCaisse();
+      if (view === "outils") renderTools();
+      if (view === "compte") renderCompte();
+      window.scrollTo({ top: 0 });
+    }
+    document.querySelectorAll("[data-view]").forEach(function(b) {
+      b.addEventListener("click", function() { showView(b.dataset.view); });
+    });
+    let manualShift = false;
+    document.querySelectorAll("[data-shift]").forEach(function(b) {
+      b.addEventListener("click", function() { activeShift = b.dataset.shift; manualShift = true; renderCaisse(); });
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState !== "visible" || manualShift) return;
+      const auto = shiftForNow();
+      if (auto !== activeShift) { activeShift = auto; if (activeView === "caisse") renderCaisse(); if (activeView === "outils") renderBasket(); }
+    });
+    document.querySelectorAll("[data-layout]").forEach(function(b) {
+      b.addEventListener("click", function() { prefs.layout = b.dataset.layout; writeJSON(PREFS_KEY, prefs); renderCaisse(); });
+    });
+    dateInput.value = localDateValue();
+    dateInput.addEventListener("change", renderCaisse);
+
+    renderNav();
+    applyPeriod();
+    renderCompte();
+    showView("caisse");
   </script>
 </body>
 </html>
