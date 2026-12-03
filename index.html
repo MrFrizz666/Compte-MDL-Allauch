@@ -597,27 +597,37 @@
       { id: "chips", title: "Chips", icon: "cookie", className: "chips" },
       { id: "bonbons", title: "Bonbons", icon: "candy", className: "candy" }
     ];
-    function p(id, categoryId, name, cents, packSize) {
-      return { id: id, categoryId: categoryId, name: name, cents: cents, packSize: packSize || 1, stock: null, lowAt: 5 };
+    function p(id, categoryId, name, cents, packSize, stock, lowAt) {
+      return { id: id, categoryId: categoryId, name: name, cents: cents, packSize: packSize || 1, stock: stock === undefined ? null : stock, lowAt: lowAt === undefined ? 5 : lowAt };
     }
+    // Stocks et seuils relevés dans l'espace admin le 03/12/2026.
     const DEFAULT_PRODUCTS = [
-      p("bo-oasis", "boissons", "Oasis", 100), p("bo-oasis-cassis", "boissons", "Oasis cassis", 100),
-      p("bo-lipton", "boissons", "Lipton", 100), p("bo-schweppes", "boissons", "Schweppes", 100),
-      p("bo-coca", "boissons", "Coca", 100), p("bo-orangina", "boissons", "Orangina", 100),
-      p("bo-coca-cherry", "boissons", "Coca-cherry", 100), p("bo-fanta-citron", "boissons", "Fanta citron", 100),
-      p("bo-fanta-dragon", "boissons", "Fanta fruit du dragon", 100), p("bo-7up", "boissons", "7up", 100),
-      p("bo-fanta-cassis", "boissons", "Fanta cassis", 100), p("bo-fanta", "boissons", "Fanta", 100),
-      p("bo-capri-sun", "boissons", "Capri-sun", 100),
-      p("ch-bueno", "chocolat", "Bueno", 100), p("ch-bueno-white", "chocolat", "Bueno white", 100),
-      p("ch-lion", "chocolat", "Lion", 100), p("ch-mars", "chocolat", "Mars", 100),
-      p("ch-kitkat", "chocolat", "Kitkat", 100), p("ch-mms", "chocolat", "M&m’s", 100),
-      p("ch-bounty", "chocolat", "Bounty", 100), p("ch-twix", "chocolat", "Twix", 100),
-      p("cp-nature", "chips", "Chips", 150), p("cp-poulet", "chips", "Chips poulet", 150),
-      p("cp-bbq", "chips", "Chips bbq", 150),
-      p("bon-chupa", "bonbons", "Chuppa chups", 50), p("bon-tetes-brulees", "bonbons", "Tête Brûlées", 50, 3),
-      p("bon-dragibus", "bonbons", "Dragibus", 100), p("bon-orangina", "bonbons", "Orangina", 100),
-      p("bon-coca", "bonbons", "Coca", 100)
+      p("bo-oasis", "boissons", "Oasis", 100, 1, 48), p("bo-oasis-cassis", "boissons", "Oasis cassis", 100, 1, 48),
+      p("bo-lipton", "boissons", "Lipton", 100, 1, 96, 10), p("bo-schweppes", "boissons", "Schweppes", 100, 1, 24),
+      p("bo-coca", "boissons", "Coca", 100, 1, 96, 10), p("bo-orangina", "boissons", "Orangina", 100, 1, 24),
+      p("bo-coca-cherry", "boissons", "Coca-cherry", 100, 1, 72), p("bo-fanta-citron", "boissons", "Fanta citron", 100, 1, 24),
+      p("bo-fanta-dragon", "boissons", "Fanta fruit du dragon", 100, 1, 72, 8), p("bo-7up", "boissons", "7up", 100, 1, 72, 8),
+      p("bo-fanta-cassis", "boissons", "Fanta cassis", 100, 1, 12, 3), p("bo-fanta", "boissons", "Fanta", 100, 1, 24),
+      p("bo-capri-sun", "boissons", "Capri-sun", 100, 1, 40), p("bo-capri-sun-drag", "boissons", "capri-sun drag", 100, 1, 40),
+      p("bo-capri-sun-multi", "boissons", "capri sun multi", 100, 1, 80), p("bo-cristalline", "boissons", "cristalline", 100, 1, 24),
+      p("bo-choco", "boissons", "choco", 100, 1, 100),
+      p("ch-bueno", "chocolat", "Bueno", 100, 1, 360, 30), p("ch-bueno-white", "chocolat", "Bueno white", 100),
+      p("ch-lion", "chocolat", "Lion", 100, 1, 48, 6), p("ch-mars", "chocolat", "Mars", 100, 1, 40),
+      p("ch-kitkat", "chocolat", "Kitkat", 100, 1, 144, 10), p("ch-mms", "chocolat", "M&m’s", 100, 1, 144),
+      p("ch-bounty", "chocolat", "Bounty", 100, 1, 48), p("ch-twix", "chocolat", "Twix", 100, 1, 64),
+      p("ch-snickers", "chocolat", "snickers", 100, 1, 48), p("ch-lion-white", "chocolat", "lion white", 100, 1, 24, 4),
+      p("cp-nature", "chips", "Chips", 150, 1, 24, 4), p("cp-poulet", "chips", "Chips poulet", 150),
+      p("cp-bbq", "chips", "Chips bbq", 150, 1, 24), p("cp-creme-onion", "chips", "creme onion", 150, 1, 24),
+      p("bon-chupa", "bonbons", "Chuppa chups", 50, 1, 100), p("bon-tetes-brulees", "bonbons", "Tête Brûlées", 50, 3),
+      p("bon-dragibus", "bonbons", "Dragibus", 100, 1, 90), p("bon-orangina", "bonbons", "Orangina", 100, 1, 90),
+      p("bon-coca", "bonbons", "Coca", 100, 1, 30), p("bon-freedent-menthe", "bonbons", "freedent menth vert", 100, 1, 90),
+      p("bon-freedent-white", "bonbons", "freedent white doux", 100, 1, 90), p("bon-holywood-fraise", "bonbons", "holywood fraise", 100, 1, 40),
+      p("bon-stroumpf", "bonbons", "stroumpf", 100, 1, 30)
     ];
+    // Produits ajoutés au code après coup : proposés une seule fois aux appareils qui ont déjà un catalogue.
+    const CATALOG_SEED = 2;
+    const SEED_2_IDS = ["bo-capri-sun-drag", "bo-capri-sun-multi", "bo-cristalline", "bo-choco", "ch-snickers", "ch-lion-white",
+      "cp-creme-onion", "bon-freedent-menthe", "bon-freedent-white", "bon-holywood-fraise", "bon-stroumpf"];
 
     /* ------------------------------------------------------------------
        Stockage
@@ -638,25 +648,50 @@
       try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (_) { return fallback; }
     }
     function writeJSON(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { toast("Impossible d’enregistrer sur cet appareil"); }
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+      catch (_) { toast("Impossible d’enregistrer sur cet appareil"); return false; }
     }
     function clone(x) { return JSON.parse(JSON.stringify(x)); }
 
     let catalog = loadCatalog();
-    function loadCatalog() {
+    function readSavedCatalog() {
       const saved = readJSON(CATALOG_KEY, null);
-      if (saved && Array.isArray(saved.products)) {
-        saved.products = saved.products.filter(function(x) { return x && x.id && x.name && CATEGORIES.some(function(c) { return c.id === x.categoryId; }); });
-        return saved;
-      }
-      return { products: clone(DEFAULT_PRODUCTS) };
+      if (!saved || !Array.isArray(saved.products)) return null;
+      saved.products = saved.products.filter(function(x) { return x && x.id && x.name && CATEGORIES.some(function(c) { return c.id === x.categoryId; }); });
+      return saved;
     }
-    function saveCatalog() { writeJSON(CATALOG_KEY, catalog); }
+    function loadCatalog() {
+      return readSavedCatalog() || { seed: CATALOG_SEED, products: clone(DEFAULT_PRODUCTS) };
+    }
+    function saveCatalog() { return writeJSON(CATALOG_KEY, catalog); }
+    // Reprend ce qu'un autre onglet a pu enregistrer entre-temps.
+    function refreshCatalog() { const saved = readSavedCatalog(); if (saved) catalog = saved; }
+    // Toute modification passe par ici : on repart du catalogue enregistré, et on annule si l'écriture échoue.
+    function changeCatalog(fn) {
+      refreshCatalog();
+      const before = clone(catalog);
+      if (fn() === false) { toast("Ce produit n’existe plus"); return false; }
+      if (saveCatalog()) return true;
+      catalog = before;
+      return false;
+    }
+    function nameKey(x) { return x.categoryId + "|" + x.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    (function mergeNewProducts() {
+      if ((catalog.seed || 1) >= CATALOG_SEED) return;
+      const have = {};
+      catalog.products.forEach(function(x) { have[x.id] = true; have[nameKey(x)] = true; });
+      SEED_2_IDS.forEach(function(id) {
+        const prod = DEFAULT_PRODUCTS.find(function(x) { return x.id === id; });
+        if (!have[id] && !have[nameKey(prod)]) catalog.products.push(clone(prod));
+      });
+      catalog.seed = CATALOG_SEED;
+      try { localStorage.setItem(CATALOG_KEY, JSON.stringify(catalog)); } catch (_) {}
+    })();
     function productById(id) { return catalog.products.find(function(x) { return x.id === id; }) || null; }
     function productsOf(categoryId) { return catalog.products.filter(function(x) { return x.categoryId === categoryId; }); }
 
     function emptyDay() {
-      return { matin: {}, "apres-midi": {}, snap: {}, cash: { matin: {}, "apres-midi": {} } };
+      return { matin: {}, "apres-midi": {}, snap: {}, old: { matin: {}, "apres-midi": {} }, cash: { matin: {}, "apres-midi": {} } };
     }
     function loadDay(date) {
       const d = readJSON(DAY_PREFIX + date, null);
@@ -664,12 +699,13 @@
       if (!d || typeof d !== "object") return day;
       SHIFTS.forEach(function(s) {
         if (d[s] && typeof d[s] === "object") day[s] = d[s];
+        if (d.old && d.old[s] && typeof d.old[s] === "object") day.old[s] = d.old[s];
         if (d.cash && d.cash[s] && typeof d.cash[s] === "object") day.cash[s] = d.cash[s];
       });
       if (d.snap && typeof d.snap === "object") day.snap = d.snap;
       return day;
     }
-    function saveDay(date, day) { writeJSON(DAY_PREFIX + date, day); }
+    function saveDay(date, day) { return writeJSON(DAY_PREFIX + date, day); }
     function allDates() {
       const dates = [];
       try {
@@ -745,12 +781,28 @@
       const v = Number(day[shift][id]);
       return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
     }
+    // Ventes d'un produit, séparées par prix : day.old garde celles faites avant un changement de prix dans la journée.
+    function saleParts(day, shift, id) {
+      const info = infoFor(day, id);
+      let rest = qtyOf(day, shift, id);
+      const parts = [];
+      if (!info) return parts;
+      (day.old[shift][id] || []).forEach(function(o) {
+        const q = Math.min(rest, o.qty);
+        if (q > 0) { parts.push({ info: Object.assign({}, info, { cents: o.cents, packSize: o.packSize }), qty: q }); rest -= q; }
+      });
+      if (rest > 0) parts.push({ info: info, qty: rest });
+      return parts;
+    }
+    function saleAmount(day, shift, id) {
+      return saleParts(day, shift, id).reduce(function(sum, x) { return sum + amountFor(x.info, x.qty); }, 0);
+    }
     function shiftItems(day, shift) {
-      return Object.keys(day[shift]).map(function(id) {
-        const info = infoFor(day, id);
-        const q = qtyOf(day, shift, id);
-        return info && q > 0 ? { id: id, info: info, qty: q, cents: amountFor(info, q) } : null;
-      }).filter(Boolean);
+      const items = [];
+      Object.keys(day[shift]).forEach(function(id) {
+        saleParts(day, shift, id).forEach(function(x) { items.push({ id: id, info: x.info, qty: x.qty, cents: amountFor(x.info, x.qty) }); });
+      });
+      return items;
     }
     function summarize(day, shift) {
       return shiftItems(day, shift).reduce(function(acc, it) { acc.units += it.qty; acc.cents += it.cents; return acc; }, { units: 0, cents: 0 });
@@ -814,23 +866,43 @@
     /* ------------------------------------------------------------------
        Ventes
     ------------------------------------------------------------------ */
+    // Renvoie false si la vente n'a pas pu être enregistrée.
     function applySale(date, shift, id, deltaPieces) {
+      refreshCatalog();
       const prod = productById(id);
-      if (!prod || !date) return;
+      if (!prod || !date) return false;
       const day = loadDay(date);
       const current = qtyOf(day, shift, id);
       const next = Math.max(0, current + deltaPieces);
       const real = next - current;
-      if (real === 0) return;
-      day[shift][id] = next;
-      day.snap[id] = snapshot(prod);
-      saveDay(date, day);
-      if (stockStatus(prod) !== "none") {
-        prod.stock = prod.stock - real;
-        saveCatalog();
+      if (real === 0) return true;
+      const snap = day.snap[id];
+      if (real > 0) {
+        // Prix ou lot changé depuis la dernière vente : on fige les ventes déjà faites à l'ancien prix.
+        if (snap && (snap.cents !== prod.cents || (snap.packSize || 1) !== (prod.packSize || 1))) {
+          SHIFTS.forEach(function(s) {
+            const frozen = saleParts(day, s, id).map(function(x) { return { qty: x.qty, cents: x.info.cents, packSize: x.info.packSize || 1 }; });
+            if (frozen.length) day.old[s][id] = frozen; else delete day.old[s][id];
+          });
+        }
+        day.snap[id] = snapshot(prod);
+      } else {
+        // Annulation : on retire d'abord les ventes les plus récentes.
+        let rest = next;
+        const kept = [];
+        (day.old[shift][id] || []).forEach(function(o) {
+          const q = Math.min(rest, o.qty);
+          if (q > 0) { kept.push({ qty: q, cents: o.cents, packSize: o.packSize }); rest -= q; }
+        });
+        if (kept.length) day.old[shift][id] = kept; else delete day.old[shift][id];
       }
+      day[shift][id] = next;
+      if (!saveDay(date, day)) return false;
+      if (stockStatus(prod) !== "none") changeCatalog(function() { productById(id).stock -= real; });
+      return true;
     }
     function updateCount(id, direction) {
+      refreshCatalog();
       const prod = productById(id);
       if (!prod) return;
       applySale(dateInput.value, activeShift, id, direction * (prod.packSize || 1));
@@ -882,9 +954,8 @@
         let cUnits = 0, cCents = 0, dUnits = 0, dCents = 0;
         products.forEach(function(prod) {
           const q = qtyOf(day, activeShift, prod.id);
-          const info = infoFor(day, prod.id);
-          cUnits += q; cCents += amountFor(info, q);
-          SHIFTS.forEach(function(s) { const qq = qtyOf(day, s, prod.id); dUnits += qq; dCents += amountFor(info, qq); });
+          cUnits += q; cCents += saleAmount(day, activeShift, prod.id);
+          SHIFTS.forEach(function(s) { dUnits += qtyOf(day, s, prod.id); dCents += saleAmount(day, s, prod.id); });
         });
 
         const section = el("section");
@@ -909,12 +980,12 @@
         const container = prefs.layout === "tableau" ? el("div", "tile-grid") : card;
         products.forEach(function(prod) {
           const q = qtyOf(day, activeShift, prod.id);
-          const info = infoFor(day, prod.id);
+          const amount = saleAmount(day, activeShift, prod.id);
           const pack = prod.packSize || 1;
           const priceText = pack > 1 ? money(prod.cents) + " le lot de " + pack : money(prod.cents) + " l’unité";
           container.appendChild(prefs.layout === "tableau"
-            ? buildTile(prod, q, amountFor(info, q), priceText)
-            : buildRow(prod, q, amountFor(info, q), priceText));
+            ? buildTile(prod, q, amount, priceText)
+            : buildRow(prod, q, amount, priceText));
         });
         if (prefs.layout === "tableau") card.appendChild(container);
 
@@ -1049,10 +1120,11 @@
           const info = infoFor(day, id);
           const mq = qtyOf(day, "matin", id), aq = qtyOf(day, "apres-midi", id);
           if (!mq && !aq) return;
-          const mc = amountFor(info, mq), ac = amountFor(info, aq);
+          const mc = saleAmount(day, "matin", id), ac = saleAmount(day, "apres-midi", id);
           tm += mc; ta += ac; um += mq; ua += aq;
           const pack = info.packSize || 1;
-          const price = pack > 1 ? money(info.cents) + " les " + pack : money(info.cents) + " l’unité";
+          const changed = SHIFTS.some(function(s) { return (day.old[s][id] || []).length > 0; });
+          const price = changed ? "prix modifié dans la journée" : pack > 1 ? money(info.cents) + " les " + pack : money(info.cents) + " l’unité";
           lines.push(info.name + " (" + price + ") — matin : " + mq + " / " + money(mc) + " ; après-midi : " + aq + " / " + money(ac) + " ; journée : " + (mq + aq) + " / " + money(mc + ac));
         });
         lines.push("Total " + category.title.toLowerCase() + " — matin : " + um + " / " + money(tm) + " ; après-midi : " + ua + " / " + money(ta) + " ; journée : " + money(tm + ta));
@@ -1181,9 +1253,14 @@
     });
     document.getElementById("basket-record").addEventListener("click", function() {
       const date = dateInput.value;
-      const ids = Object.keys(basket);
-      if (!ids.length) return;
-      ids.forEach(function(id) { applySale(date, activeShift, id, basket[id]); });
+      refreshCatalog();
+      const ids = Object.keys(basket).filter(function(id) { return productById(id); });
+      if (!ids.length) return renderBasket();
+      let failed = false;
+      ids.forEach(function(id) {
+        if (applySale(date, activeShift, id, basket[id])) delete basket[id]; else failed = true;
+      });
+      if (failed) { renderBasket(); toast("Vente non enregistrée : réessaie"); return; }
       basket = {}; freeInput.value = ""; givenInput.value = "";
       renderBasket();
       toast("Vente enregistrée (" + SHIFT_LABEL[activeShift].toLowerCase() + ")");
@@ -1456,30 +1533,38 @@
             tr.appendChild(td);
             return inp;
           }
+          function edit(apply, message) {
+            const ok = changeCatalog(function() {
+              const x = productById(prod.id);
+              if (!x) return false;
+              apply(x);
+            });
+            if (ok) { prod = productById(prod.id); toast(message || "Enregistré"); } else renderProductEditor();
+          }
           cell(prod.name, "w-name", function(inp) {
             const v = inp.value.trim();
             if (!v) { inp.value = prod.name; return toast("Le nom ne peut pas être vide"); }
-            prod.name = v; saveCatalog(); toast("Enregistré");
+            edit(function(x) { x.name = v; });
           });
           cell(moneyInputValue(prod.cents), "w-num", function(inp) {
             const v = parseMoney(inp.value);
             if (v === null) { inp.value = moneyInputValue(prod.cents); return toast("Prix invalide"); }
-            prod.cents = v; inp.value = moneyInputValue(v); saveCatalog(); toast("Enregistré");
+            inp.value = moneyInputValue(v); edit(function(x) { x.cents = v; });
           }, "decimal");
           cell(String(prod.packSize || 1), "w-num", function(inp) {
             const v = parseIntOrNull(inp.value);
             if (!(v >= 1)) { inp.value = prod.packSize || 1; return toast("Le lot doit être au moins 1"); }
-            prod.packSize = v; saveCatalog(); toast("Enregistré");
+            edit(function(x) { x.packSize = v; });
           }, "numeric");
           cell(prod.stock === null || prod.stock === undefined ? "" : String(prod.stock), "w-num", function(inp) {
             const v = parseIntOrNull(inp.value);
             if (Number.isNaN(v)) { inp.value = prod.stock === null ? "" : prod.stock; return toast("Stock invalide"); }
-            prod.stock = v; saveCatalog(); toast(v === null ? "Stock non suivi" : "Enregistré");
+            edit(function(x) { x.stock = v; }, v === null ? "Stock non suivi" : "Enregistré");
           }, "numeric").placeholder = "—";
           cell(String(prod.lowAt || 0), "w-num", function(inp) {
             const v = parseIntOrNull(inp.value);
             if (!(v >= 0)) { inp.value = prod.lowAt || 0; return toast("Seuil invalide"); }
-            prod.lowAt = v; saveCatalog(); toast("Enregistré");
+            edit(function(x) { x.lowAt = v; });
           }, "numeric");
           const td = el("td");
           const del = el("button", "icon-button danger");
@@ -1488,8 +1573,9 @@
           del.appendChild(icon("trash"));
           del.addEventListener("click", function() {
             if (!confirm("Supprimer « " + prod.name + " » ? Les ventes passées restent dans l’historique.")) return;
-            catalog.products = catalog.products.filter(function(x) { return x.id !== prod.id; });
-            saveCatalog(); renderProductEditor(); toast("Produit supprimé");
+            const ok = changeCatalog(function() { catalog.products = catalog.products.filter(function(x) { return x.id !== prod.id; }); });
+            renderProductEditor();
+            if (ok) toast("Produit supprimé");
           });
           td.appendChild(del);
           tr.appendChild(td);
@@ -1516,17 +1602,17 @@
         categoryId: document.getElementById("add-cat").value,
         name: name, cents: cents, packSize: pack || 1, stock: stock, lowAt: 5
       };
-      catalog.products.push(prod);
-      saveCatalog();
+      if (!changeCatalog(function() { catalog.products.push(prod); })) return;
       this.reset();
       document.getElementById("add-cat").value = prod.categoryId;
       renderProductEditor();
       toast("« " + name + " » ajouté");
     });
     document.getElementById("reset-catalog").addEventListener("click", function() {
-      if (!confirm("Remettre la liste de produits d’origine ? Les produits ajoutés et les stocks seront effacés (les ventes restent).")) return;
-      catalog = { products: clone(DEFAULT_PRODUCTS) };
-      saveCatalog(); renderProductEditor(); toast("Produits par défaut remis");
+      if (!confirm("Remettre la liste de produits d’origine ? Les produits ajoutés depuis seront effacés et les stocks remis à leur valeur de départ (les ventes restent).")) return;
+      const ok = changeCatalog(function() { catalog = { seed: CATALOG_SEED, products: clone(DEFAULT_PRODUCTS) }; });
+      renderProductEditor();
+      if (ok) toast("Produits par défaut remis");
     });
 
     /* ---------- Stocks ---------- */
@@ -1566,8 +1652,13 @@
           function restock() {
             const v = parseIntOrNull(inp.value);
             if (!(v > 0)) return toast("Indique une quantité");
-            prod.stock = (st === "none" ? 0 : prod.stock) + v;
-            saveCatalog(); renderStocks(); toast("+" + v + " " + prod.name);
+            const ok = changeCatalog(function() {
+              const x = productById(prod.id);
+              if (!x) return false;
+              x.stock = (stockStatus(x) === "none" ? 0 : x.stock) + v;
+            });
+            renderStocks();
+            if (ok) toast("+" + v + " " + prod.name);
           }
           ok.addEventListener("click", restock);
           inp.addEventListener("keydown", function(e) { if (e.key === "Enter") restock(); });
@@ -1605,6 +1696,16 @@
     }
     document.querySelectorAll("[data-view]").forEach(function(b) {
       b.addEventListener("click", function() { showView(b.dataset.view); });
+    });
+    // Un autre onglet a modifié les données : on se remet à jour (sans couper une saisie en cours).
+    window.addEventListener("storage", function(e) {
+      if (e.key !== null && e.key !== CATALOG_KEY && e.key.indexOf(DAY_PREFIX) !== 0) return;
+      refreshCatalog();
+      const a = document.activeElement;
+      if (a && a.matches("input, select")) return;
+      if (activeView === "caisse") renderCaisse();
+      if (activeView === "outils") renderTools();
+      if (activeView === "compte") renderCompte();
     });
     let manualShift = false;
     document.querySelectorAll("[data-shift]").forEach(function(b) {
