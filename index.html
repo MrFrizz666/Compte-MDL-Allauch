@@ -20,8 +20,38 @@
       --orange-soft: #fff0e7;
       --red: #b9443d;
       --red-soft: #fbe9e7;
+      --on-green: #fff;
+      --green-text: #285943;
+      --soft-line: #d4e1d3;
+      --active-line: #b9d2bd;
+      --tint: #f7fbf6;
+      --disabled: #a7b5aa;
+      --field: #fff;
+      --menu: #ebe8df;
+      --pill: #eeece4;
+      --sunk: #f0eee7;
+      --row-line: #efede6;
+      --head: #faf8f2;
+      --text-2: #505a50;
+      --off: #c4c7c0;
+      --topbar: rgba(246, 243, 235, .96);
+      --topbar-line: rgba(224, 220, 208, .9);
+      --ok: #285943;
+      --ok-soft: #eaf1e8;
+      --orange-text: #b5571f;
+      --danger-line: #efcfcb;
+      --toast: #252c25;
+      --round: 1;
       --shadow: 0 12px 30px rgba(47, 55, 42, .07);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    html[data-mode="sombre"] {
+      color-scheme: dark;
+      --ink: #eceee9; --muted: #a3aaa0; --text-2: #c3c9c0; --off: #6b726a;
+      --orange: #f0935f; --orange-soft: #43301f; --orange-text: #f5b183;
+      --red: #f08c85; --red-soft: #472421; --danger-line: #6b3a36;
+      --ok: #8fd0ab; --ok-soft: #21382b; --toast: #3b433b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .25);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 178px; }
@@ -31,40 +61,40 @@
     [hidden] { display: none !important; }
     .topbar {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(246, 243, 235, .96); backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(224, 220, 208, .9);
+      background: var(--topbar); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--topbar-line);
     }
     .top-inner { max-width: 1100px; margin: auto; padding: 13px 24px 0; }
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
     .brand-mark {
-      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 13px;
-      background: var(--green); color: white; font-size: 13px; letter-spacing: .04em;
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: calc(13px * var(--round));
+      background: var(--green); color: var(--on-green); font-size: 13px; letter-spacing: .04em;
     }
     .brand small { display: block; color: var(--muted); font-weight: 600; letter-spacing: .02em; font-size: 11px; margin-top: 1px; }
     .today-label { color: var(--muted); font-size: 13px; font-weight: 600; }
 
     /* Menu principal */
-    .menu { display: flex; gap: 4px; margin-top: 12px; padding: 3px; background: #ebe8df; border-radius: 13px; width: fit-content; }
+    .menu { display: flex; gap: 4px; margin-top: 12px; padding: 3px; background: var(--menu); border-radius: calc(13px * var(--round)); width: fit-content; }
     .menu button {
-      border: 0; background: transparent; color: #5d665d; border-radius: 10px;
+      border: 0; background: transparent; color: var(--text-2); border-radius: calc(10px * var(--round));
       padding: 8px 14px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px;
     }
     .menu button .ti { font-size: 17px; }
-    .menu button[aria-current="page"] { background: var(--card); color: var(--green); box-shadow: 0 2px 8px rgba(33, 65, 48, .12); }
+    .menu button[aria-current="page"] { background: var(--card); color: var(--green-text); box-shadow: 0 2px 8px rgba(33, 65, 48, .12); }
     .menu button:focus-visible { outline: 3px solid #f4b994; outline-offset: 1px; }
     .lock-dot { font-size: 13px !important; opacity: .7; }
 
     .nav { display: flex; gap: 8px; overflow-x: auto; padding: 11px 0 12px; scrollbar-width: none; }
     .nav::-webkit-scrollbar { display: none; }
     .nav-icon { font-size: 16px; margin-right: 4px; vertical-align: -2px; }
-    .category-icon { color: var(--green); font-size: 22px; margin-right: 8px; vertical-align: -3px; }
+    .category-icon { color: var(--green-text); font-size: 22px; margin-right: 8px; vertical-align: -3px; }
     .nav a {
-      flex: 0 0 auto; text-decoration: none; color: #465047; background: #eeece4;
+      flex: 0 0 auto; text-decoration: none; color: var(--text-2); background: var(--pill);
       border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 700;
       transition: background .15s, color .15s;
     }
-    .nav a:hover, .nav a:focus-visible { background: var(--green); color: white; outline: none; }
+    .nav a:hover, .nav a:focus-visible { background: var(--green); color: var(--on-green); outline: none; }
     .spacer { height: 12px; }
     main { max-width: 1100px; padding: 30px 24px 70px; margin: 0 auto; }
     .intro { display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: end; margin-bottom: 20px; }
@@ -73,21 +103,21 @@
     .intro-copy { max-width: 610px; color: var(--muted); margin: 10px 0 0; line-height: 1.55; font-size: 14px; }
     .settings {
       min-width: 330px; display: flex; align-items: end; gap: 14px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 17px; padding: 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: calc(17px * var(--round)); padding: 14px;
       box-shadow: var(--shadow);
     }
     .field { display: grid; gap: 6px; }
     .field label, .field-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
     input[type="date"], .input, select {
-      border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; color: var(--ink); background: white; min-height: 40px; width: 100%;
+      border: 1px solid var(--line); border-radius: calc(10px * var(--round)); padding: 9px 10px; color: var(--ink); background: var(--field); min-height: 40px; width: 100%;
     }
     .input:focus, select:focus, input[type="date"]:focus { outline: 3px solid #f4b99466; border-color: #e9a47f; }
-    .shift-toggle, .seg { display: flex; padding: 3px; background: #f0eee7; border-radius: 11px; }
-    .shift-toggle button, .seg button { border: 0; background: transparent; padding: 8px 11px; border-radius: 8px; color: #5d665d; font-size: 12px; font-weight: 750; display: flex; align-items: center; gap: 5px; }
-    .shift-toggle button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: white; background: var(--green); box-shadow: 0 2px 6px rgba(33, 65, 48, .18); }
+    .shift-toggle, .seg { display: flex; padding: 3px; background: var(--sunk); border-radius: calc(11px * var(--round)); }
+    .shift-toggle button, .seg button { border: 0; background: transparent; padding: 8px 11px; border-radius: calc(8px * var(--round)); color: var(--text-2); font-size: 12px; font-weight: 750; display: flex; align-items: center; gap: 5px; }
+    .shift-toggle button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: var(--on-green); background: var(--green); box-shadow: 0 2px 6px rgba(33, 65, 48, .18); }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     .stat {
-      background: var(--green); color: white; border-radius: 17px; padding: 17px 19px;
+      background: var(--green); color: var(--on-green); border-radius: calc(17px * var(--round)); padding: 17px 19px;
       display: flex; align-items: center; justify-content: space-between; gap: 15px;
     }
     .stat.secondary { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
@@ -98,11 +128,11 @@
     .stat-icon .ti { font-size: 25px; }
 
     /* Cartes génériques */
-    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); padding: 17px 19px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: calc(17px * var(--round)); box-shadow: var(--shadow); padding: 17px 19px; }
     .panel + .panel { margin-top: 14px; }
     .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 13px; flex-wrap: wrap; }
     .panel-head h2, .panel-head h3 { margin: 0; font-size: 17px; letter-spacing: -.02em; display: flex; align-items: center; gap: 7px; }
-    .panel-head h2 .ti, .panel-head h3 .ti { color: var(--green); font-size: 20px; }
+    .panel-head h2 .ti, .panel-head h3 .ti { color: var(--green-text); font-size: 20px; }
     .panel-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
 
     /* Contrôle de caisse */
@@ -111,42 +141,42 @@
     .money-input { position: relative; }
     .money-input .input { padding-right: 28px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
     .money-input::after { content: "€"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; font-size: 13px; }
-    .gap-badge { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 10px; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-    .gap-ok { background: var(--green-soft); color: var(--green); }
+    .gap-badge { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: calc(10px * var(--round)); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .gap-ok { background: var(--ok-soft); color: var(--ok); }
     .gap-bad { background: var(--red-soft); color: var(--red); }
-    .gap-plus { background: var(--orange-soft); color: #b5571f; }
-    .gap-none { background: #f0eee7; color: var(--muted); }
-    .link-button { border: 0; background: none; color: var(--green); font-weight: 750; font-size: 12px; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .gap-plus { background: var(--orange-soft); color: var(--orange-text); }
+    .gap-none { background: var(--sunk); color: var(--muted); }
+    .link-button { border: 0; background: none; color: var(--green-text); font-weight: 750; font-size: 12px; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 
     .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 26px 2px 0; flex-wrap: wrap; }
     .toolbar .field-label { margin-right: 8px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 26px 2px 12px; }
     .section-heading h2 { font-size: 22px; letter-spacing: -.035em; margin: 0; }
     .section-heading p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
-    .category-total { color: var(--green); font-size: 12px; font-weight: 800; text-align: right; }
-    .category-card { background: var(--card); border: 1px solid var(--line); border-radius: 17px; overflow: hidden; box-shadow: var(--shadow); }
-    .category-top { height: 5px; background: var(--green); }
-    .category-card.chocolate .category-top { background: #925d3d; }
-    .category-card.chips .category-top { background: #d49638; }
-    .category-card.candy .category-top { background: #cf6c74; }
+    .category-total { color: var(--green-text); font-size: 12px; font-weight: 800; text-align: right; }
+    .category-card { background: var(--card); border: 1px solid var(--line); border-radius: calc(17px * var(--round)); overflow: hidden; box-shadow: var(--shadow); }
+    .category-top { height: 5px; background: var(--cat-boissons, var(--green)); }
+    .category-card.chocolate .category-top { background: var(--cat-chocolat, #925d3d); }
+    .category-card.chips .category-top { background: var(--cat-chips, #d49638); }
+    .category-card.candy .category-top { background: var(--cat-bonbons, #cf6c74); }
     .product {
       display: grid; grid-template-columns: minmax(170px, 1.5fr) minmax(190px, 1fr) minmax(115px, .8fr);
-      align-items: center; gap: 18px; padding: 13px 18px; border-bottom: 1px solid #efede6;
+      align-items: center; gap: 18px; padding: 13px 18px; border-bottom: 1px solid var(--row-line);
     }
     .product:last-child { border-bottom: 0; }
     .product-name { font-size: 14px; font-weight: 750; }
     .unit-price { color: var(--muted); font-size: 11px; margin-top: 3px; }
-    .stock-low { color: #b5571f; font-weight: 700; }
+    .stock-low { color: var(--orange-text); font-weight: 700; }
     .stock-out { color: var(--red); font-weight: 800; }
     .counter { display: flex; align-items: center; gap: 10px; }
     .counter button, .icon-button {
-      width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--line);
-      color: var(--green); background: white; font-size: 20px; line-height: 1;
+      width: 36px; height: 36px; border-radius: calc(11px * var(--round)); border: 1px solid var(--line);
+      color: var(--green-text); background: var(--field); font-size: 20px; line-height: 1;
       display: grid; place-items: center; font-weight: 600; flex: 0 0 auto;
     }
     .counter button:hover:not(:disabled), .icon-button:hover:not(:disabled) { border-color: var(--green); background: var(--green-soft); }
     .counter button:focus-visible, .send-button:focus-visible, .copy-button:focus-visible, .icon-button:focus-visible, .tile-add:focus-visible, .chip:focus-visible { outline: 3px solid #f4b994; outline-offset: 2px; }
-    .counter button:disabled { color: #c4c7c0; cursor: default; }
+    .counter button:disabled { color: var(--off); cursor: default; }
     .icon-button.danger { color: var(--red); }
     .icon-button.danger:hover { border-color: var(--red); background: var(--red-soft); }
     .quantity { min-width: 26px; text-align: center; font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -158,10 +188,10 @@
     /* Affichage en tableau (grille de tuiles) */
     .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; padding: 14px; }
     .tile {
-      border: 1px solid var(--line); border-radius: 14px; background: white; overflow: hidden;
+      border: 1px solid var(--line); border-radius: calc(14px * var(--round)); background: var(--field); overflow: hidden;
       display: flex; flex-direction: column; transition: border-color .15s, background .15s;
     }
-    .tile.active { border-color: #b9d2bd; background: #f7fbf6; }
+    .tile.active { border-color: var(--active-line); background: var(--tint); }
     .tile-add {
       border: 0; background: transparent; text-align: left; padding: 12px 12px 8px; color: var(--ink);
       display: flex; flex-direction: column; gap: 3px; flex: 1;
@@ -170,28 +200,28 @@
     .tile-name { font-weight: 750; font-size: 14px; line-height: 1.2; }
     .tile-qty { font-size: 28px; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; margin-top: 6px; }
     .tile-qty small { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0; margin-left: 4px; }
-    .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 10px 12px; border-top: 1px solid #efede6; }
+    .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 10px 12px; border-top: 1px solid var(--row-line); }
     .tile-foot strong { font-size: 13px; font-variant-numeric: tabular-nums; }
     .tile-foot .counter { gap: 6px; }
-    .tile-foot .counter button { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
+    .tile-foot .counter button { width: 32px; height: 32px; font-size: 17px; border-radius: calc(10px * var(--round)); }
 
     .send-card {
-      margin-top: 34px; padding: 21px; background: #eaf1e8; border: 1px solid #dce8db;
-      border-radius: 18px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      margin-top: 34px; padding: 21px; background: var(--green-soft); border: 1px solid var(--soft-line);
+      border-radius: calc(18px * var(--round)); display: flex; justify-content: space-between; align-items: center; gap: 20px;
     }
     .send-card h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
-    .send-card p { margin: 6px 0 0; color: #5d6b5e; font-size: 12px; line-height: 1.5; max-width: 560px; }
+    .send-card p { margin: 6px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.5; max-width: 560px; }
     .send-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
     .send-button, .copy-button {
-      border: 0; border-radius: 11px; padding: 12px 16px; font-size: 13px; font-weight: 800;
+      border: 0; border-radius: calc(11px * var(--round)); padding: 12px 16px; font-size: 13px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .send-button { background: var(--green); color: white; }
+    .send-button { background: var(--green); color: var(--on-green); }
     .send-button:hover { background: var(--green-dark); }
-    .send-button:disabled { background: #a7b5aa; cursor: default; }
-    .copy-button { color: var(--green); background: white; border: 1px solid #d4e1d3; }
-    .copy-button:hover { background: #f7fbf6; }
-    .copy-button.danger { color: var(--red); border-color: #efcfcb; }
+    .send-button:disabled { background: var(--disabled); cursor: default; }
+    .copy-button { color: var(--green-text); background: var(--field); border: 1px solid var(--soft-line); }
+    .copy-button:hover { background: var(--tint); }
+    .copy-button.danger { color: var(--red); border-color: var(--danger-line); }
     .copy-button.danger:hover { background: var(--red-soft); }
     .footnote { color: var(--muted); text-align: center; font-size: 11px; margin: 20px 0 0; }
 
@@ -201,29 +231,29 @@
     .chip-group h4 { margin: 0 0 7px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      border: 1px solid var(--line); background: white; border-radius: 999px; padding: 7px 12px;
+      border: 1px solid var(--line); background: var(--field); border-radius: 999px; padding: 7px 12px;
       font-size: 13px; font-weight: 700; color: var(--ink);
     }
     .chip span { color: var(--muted); font-weight: 600; margin-left: 4px; font-size: 11px; }
     .chip:hover { border-color: var(--green); background: var(--green-soft); }
-    .chip.solid { background: var(--green-soft); border-color: #cfe0cf; color: var(--green); }
+    .chip.solid { background: var(--green-soft); border-color: var(--soft-line); color: var(--green-text); }
     .basket { list-style: none; margin: 0; padding: 0; }
-    .basket li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #efede6; font-size: 14px; }
+    .basket li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--row-line); font-size: 14px; }
     .basket li:last-child { border-bottom: 0; }
     .basket .b-name { font-weight: 700; }
     .basket .b-right { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
-    .basket .icon-button { width: 30px; height: 30px; font-size: 15px; border-radius: 9px; }
+    .basket .icon-button { width: 30px; height: 30px; font-size: 15px; border-radius: calc(9px * var(--round)); }
     .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
     .due-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0 2px; border-top: 1px dashed var(--line); margin-top: 6px; }
     .due-row strong { font-size: 24px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-    .change-box { border-radius: 15px; padding: 16px; margin-top: 14px; text-align: center; }
+    .change-box { border-radius: calc(15px * var(--round)); padding: 16px; margin-top: 14px; text-align: center; }
     .change-box .label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
     .change-box .value { font-size: 38px; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .change-ok { background: var(--green); color: white; }
+    .change-ok { background: #285943; color: #fff; }
     .change-missing { background: var(--red-soft); color: var(--red); }
-    .change-wait { background: #f0eee7; color: var(--muted); }
+    .change-wait { background: var(--sunk); color: var(--muted); }
     .breakdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-    .breakdown span { background: rgba(255,255,255,.18); border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 700; }
+    .breakdown span { background: rgba(255,255,255,.18); border-radius: calc(8px * var(--round)); padding: 4px 8px; font-size: 12px; font-weight: 700; }
     .stack { display: grid; gap: 12px; }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
     .row-actions > * { flex: 1; }
@@ -234,22 +264,22 @@
     .error { color: var(--red); font-size: 13px; font-weight: 700; min-height: 18px; }
     .subnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
     .subnav button {
-      border: 1px solid var(--line); background: white; color: #465047; border-radius: 999px; padding: 9px 14px;
+      border: 1px solid var(--line); background: var(--field); color: var(--text-2); border-radius: 999px; padding: 9px 14px;
       font-size: 13px; font-weight: 750; display: flex; align-items: center; gap: 6px;
     }
-    .subnav button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .subnav button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: calc(13px * var(--round)); background: var(--field); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #efede6; white-space: nowrap; }
-    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #faf8f2; font-weight: 800; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--row-line); white-space: nowrap; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--head); font-weight: 800; }
     tr:last-child td { border-bottom: 0; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-    tfoot td { font-weight: 800; background: #faf8f2; }
+    tfoot td { font-weight: 800; background: var(--head); }
     .badge { display: inline-block; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; }
-    .badge.ok { background: var(--green-soft); color: var(--green); }
-    .badge.low { background: var(--orange-soft); color: #b5571f; }
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.low { background: var(--orange-soft); color: var(--orange-text); }
     .badge.out { background: var(--red-soft); color: var(--red); }
-    .badge.none { background: #f0eee7; color: var(--muted); }
+    .badge.none { background: var(--sunk); color: var(--muted); }
     .edit-table .input { min-height: 34px; padding: 6px 8px; font-size: 13px; }
     .edit-table td { padding: 6px 8px; }
     .w-name { min-width: 150px; }
@@ -257,15 +287,79 @@
     .restock { display: flex; gap: 6px; align-items: center; }
     .restock .input { width: 70px; min-height: 32px; padding: 5px 7px; text-align: right; }
     .restock .icon-button { width: 32px; height: 32px; font-size: 16px; }
-    .add-grid { display: grid; grid-template-columns: 1.2fr 1.6fr .8fr .7fr .8fr auto; gap: 10px; align-items: end; }
+    .add-grid { display: grid; grid-template-columns: 1.2fr 1.5fr .8fr .8fr .6fr .7fr auto; gap: 10px; align-items: end; }
     .filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 10px 0 0; }
     .admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .admin-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; }
+    .admin-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft); color: var(--green-text); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; }
+
+    /* Personnalisation */
+    html[data-mode="sombre"] .menu button[aria-current="page"] { background: var(--line); color: var(--ink); }
+    main { zoom: var(--zoom, 1); }
+    html[data-stock="non"] .stock-line, html[data-cash="non"] #cash-panel { display: none; }
+    html[data-density="compact"] .product { padding-top: 6px; padding-bottom: 6px; }
+    html[data-density="compact"] .tile-grid { gap: 6px; padding: 8px; }
+    html[data-density="compact"] .tile-add { padding-top: 8px; }
+    html[data-density="compact"] .tile-qty { margin-top: 2px; font-size: 22px; }
+    html[data-density="compact"] .section-heading { margin-top: 16px; margin-bottom: 8px; }
+    html[data-density="compact"] .panel { padding: 12px 14px; }
+    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .style-grid .panel + .panel { margin-top: 0; }
+    .style-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; padding: 9px 0; border-bottom: 1px solid var(--row-line); }
+    .style-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .style-row > span { font-size: 13px; font-weight: 750; }
+    .seg { flex-wrap: wrap; }
+    .seg button:focus-visible, .swatch:focus-visible, .color-input:focus-visible, .subnav button:focus-visible { outline: 3px solid #f4b994; outline-offset: 2px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-bottom: 8px; }
+    .swatch { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--field); box-shadow: 0 0 0 1px var(--line); padding: 0; }
+    .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+    .color-input { width: 46px; height: 38px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); cursor: pointer; }
+    .style-fields { display: grid; gap: 12px; }
+
+    /* Barre de vente, recherche */
+    .sale-bar { position: sticky; bottom: 10px; z-index: 9; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap;
+      margin-top: 18px; padding: 9px 12px; background: var(--card); border: 1px solid var(--line); border-radius: calc(15px * var(--round)); box-shadow: 0 8px 26px rgba(0, 0, 0, .16); }
+    html[data-pay="carte"] .sale-bar { background: var(--orange-soft); border-color: var(--orange); }
+    .sale-bar .field-label { margin-right: 8px; }
+    .sale-bar .pay { display: flex; align-items: center; flex-wrap: wrap; }
+    .undo-button { max-width: 100%; padding: 9px 13px; }
+    .undo-button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
+    .undo-button:disabled { color: var(--off); cursor: default; }
+    .search { position: relative; flex: 0 1 260px; min-width: 170px; }
+    .search .ti { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search .input { padding-left: 33px; }
+    .cash-card { color: var(--muted); font-size: 12px; font-weight: 650; }
+    /* Statistiques */
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: calc(15px * var(--round)); padding: 14px 16px; }
+    .kpi span { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .kpi strong { display: block; font-size: 24px; letter-spacing: -.03em; margin: 3px 0 2px; }
+    .kpi small { color: var(--muted); font-size: 12px; }
+    .viz { position: relative; }
+    .viz svg { display: block; width: 100%; overflow: visible; }
+    .viz .grid { stroke: var(--line); stroke-width: 1; }
+    .viz text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+    .viz text.cap { fill: var(--ink); font-weight: 750; paint-order: stroke; stroke: var(--card); stroke-width: 5px; }
+    .viz .bar { fill: var(--green-text); }
+    .viz g.mark:hover .bar, .viz g.mark:focus .bar { opacity: .72; }
+    .viz g.mark { outline: none; }
+    .viz g.mark:focus-visible .hit { stroke: #f4b994; stroke-width: 2; }
+    .viz .hit { fill: transparent; }
+    .viz-tip { position: absolute; pointer-events: none; transform: translate(-50%, -100%); background: var(--toast); color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 12px; white-space: nowrap; z-index: 3; }
+    .viz-tip strong { display: block; font-size: 14px; }
+    .rank { display: grid; grid-template-columns: minmax(90px, 150px) 1fr; gap: 7px 12px; align-items: center; font-size: 13px; }
+    .rank .r-name { font-weight: 700; overflow-wrap: anywhere; }
+    .rank .r-bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rank .r-fill { height: 16px; background: var(--green-text); border-radius: 0 4px 4px 0; min-width: 2px; flex: 0 1 auto; }
+    .rank .r-val { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 650; }
+    details.numbers { margin-top: 10px; font-size: 13px; }
+    details.numbers summary { cursor: pointer; color: var(--green-text); font-weight: 750; margin-bottom: 8px; }
+    .shop-off td { opacity: .5; }
+    .w-qty { width: 78px; text-align: right; min-height: 34px; padding: 6px 8px; }
 
     .toast {
-      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-      background: var(--ink); color: white; border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 700;
+      position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: var(--toast); color: #fff; border-radius: calc(12px * var(--round)); padding: 11px 16px; font-size: 13px; font-weight: 700;
       transition: opacity .2s, transform .2s; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.2);
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -273,7 +367,7 @@
     @media (max-width: 860px) {
       .cash-grid { grid-template-columns: 1fr 1fr; }
       .cash-grid .wide { grid-column: 1 / -1; }
-      .tool-layout { grid-template-columns: 1fr; }
+      .tool-layout, .style-grid { grid-template-columns: 1fr; }
       .add-grid { grid-template-columns: 1fr 1fr; }
       .add-grid .wide { grid-column: 1 / -1; }
     }
@@ -286,7 +380,7 @@
       .intro { grid-template-columns: 1fr; align-items: start; gap: 17px; }
       .settings { min-width: 0; width: 100%; justify-content: space-between; }
       .stats { gap: 9px; }
-      .stat { padding: 14px; border-radius: 14px; }
+      .stat { padding: 14px; border-radius: calc(14px * var(--round)); }
       .stat strong { font-size: 23px; }
       .product { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px 14px; }
       .product-name-wrap { grid-column: 1 / -1; }
@@ -297,6 +391,11 @@
       .send-actions { width: 100%; justify-content: stretch; }
       .send-actions button { flex: 1; }
       .filters { grid-template-columns: 1fr; }
+      .sale-bar { flex-wrap: nowrap; padding: 8px; }
+      .sale-bar .field-label { display: none; }
+      .sale-bar .pay { flex: 0 0 auto; }
+      .sale-bar .undo-button { min-width: 0; padding: 9px 10px; }
+      .sale-bar .undo-button span { min-width: 0; }
     }
     @media (max-width: 420px) {
       .today-label { display: none; }
@@ -311,12 +410,107 @@
       .add-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <script>
+    /* Apparence : lue et appliquée avant l'affichage de la page. Réglages propres à chaque appareil. */
+    const THEME_KEY = "mdl-theme-v1";
+    const MDLTheme = (function() {
+      const DEFAULT = { color: "#285943", mode: "clair", fond: "creme", text: "normal", round: "arrondi", density: "normal", stock: "oui", cash: "oui", name: "Café MDL", logo: "MDL", tagline: "Comptes des ventes", cats: {} };
+      const CHOICES = { mode: ["clair", "sombre", "auto"], fond: ["creme", "blanc", "gris", "teinte"], text: ["normal", "grand", "tres-grand"], round: ["arrondi", "doux", "carre"], density: ["normal", "compact"], stock: ["oui", "non"], cash: ["oui", "non"] };
+      const LIMITS = { name: 24, logo: 4, tagline: 32 };
+      const VARS = ["--green", "--green-dark", "--green-soft", "--green-text", "--on-green", "--soft-line", "--active-line", "--tint", "--disabled", "--paper", "--card", "--field", "--line", "--menu", "--pill", "--sunk", "--row-line", "--head", "--topbar", "--topbar-line"];
+      const isHex = function(v) { return typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v); };
+      function clean(t) {
+        const out = Object.assign({}, DEFAULT, { cats: {} });
+        if (!t || typeof t !== "object") return out;
+        if (isHex(t.color)) out.color = t.color.toLowerCase();
+        Object.keys(CHOICES).forEach(function(k) { if (CHOICES[k].indexOf(t[k]) >= 0) out[k] = t[k]; });
+        Object.keys(LIMITS).forEach(function(k) { if (typeof t[k] === "string" && t[k].trim()) out[k] = t[k].trim().slice(0, LIMITS[k]); });
+        ["boissons", "chocolat", "chips", "bonbons"].forEach(function(id) { if (t.cats && isHex(t.cats[id])) out.cats[id] = t.cats[id].toLowerCase(); });
+        return out;
+      }
+      function read() { try { return clean(JSON.parse(localStorage.getItem(THEME_KEY))); } catch (_) { return clean(null); } }
+      function rgb(h) { return [1, 3, 5].map(function(i) { return parseInt(h.slice(i, i + 2), 16); }); }
+      function mix(x, y, part) { // part = proportion de y
+        const p = rgb(x), q = rgb(y);
+        return "#" + p.map(function(v, i) { return Math.round(v + (q[i] - v) * part).toString(16).padStart(2, "0"); }).join("");
+      }
+      function lum(h) {
+        const v = rgb(h).map(function(x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+      }
+      function contrast(x, y) { const p = lum(x), q = lum(y); return (Math.max(p, q) + .05) / (Math.min(p, q) + .05); }
+      // Éclaircit ou assombrit une couleur jusqu'à ce qu'elle soit lisible sur tous les fonds donnés.
+      function until(color, grounds, min, toward) {
+        for (let i = 0; i <= 20; i++) {
+          const x = mix(color, toward, i / 20);
+          if (grounds.every(function(g) { return contrast(x, g) >= min; })) return x;
+        }
+        return toward;
+      }
+      function compute(t, dark) {
+        const black = "#000000", white = "#ffffff", v = {};
+        const paper = dark
+          ? { creme: "#171915", blanc: "#121212", gris: "#14171c", teinte: mix("#121212", t.color, .16) }[t.fond]
+          : { creme: "#f6f3eb", blanc: "#fbfbfb", gris: "#eff1f4", teinte: mix(white, t.color, .08) }[t.fond];
+        const step = function(part) { return mix(paper, dark ? white : black, part); };
+        v["--paper"] = paper;
+        if (dark) {
+          v["--card"] = step(.05); v["--field"] = step(.08); v["--line"] = step(.17); v["--menu"] = step(.09); v["--pill"] = step(.09);
+          v["--sunk"] = step(.11); v["--row-line"] = step(.11); v["--head"] = step(.07);
+        } else if (t.fond === "creme") {
+          Object.assign(v, { "--card": "#fffefa", "--field": white, "--line": "#e8e4d9", "--menu": "#ebe8df", "--pill": "#eeece4", "--sunk": "#f0eee7", "--row-line": "#efede6", "--head": "#faf8f2" });
+        } else {
+          v["--card"] = white; v["--field"] = white; v["--line"] = step(.09); v["--menu"] = step(.06); v["--pill"] = step(.05);
+          v["--sunk"] = step(.04); v["--row-line"] = step(.05); v["--head"] = mix(paper, white, .5);
+        }
+        const card = v["--card"], toward = dark ? white : black;
+        const fill = until(t.color, [card, paper], 1.5, toward);
+        v["--green"] = fill;
+        v["--green-dark"] = mix(fill, dark ? white : black, .18);
+        v["--green-soft"] = mix(card, fill, dark ? .2 : .11);
+        v["--tint"] = mix(card, fill, dark ? .12 : .05);
+        v["--soft-line"] = mix(card, fill, dark ? .45 : .22);
+        v["--active-line"] = mix(card, fill, dark ? .6 : .35);
+        v["--disabled"] = mix(fill, card, .55);
+        v["--green-text"] = until(fill, [card, paper, v["--field"], v["--green-soft"], v["--sunk"]], 4.5, toward);
+        v["--on-green"] = contrast(fill, white) >= contrast(fill, "#1a1a1a") ? white : "#1a1a1a";
+        v["--topbar"] = "rgba(" + rgb(paper).join(",") + ",.96)";
+        v["--topbar-line"] = v["--line"];
+        return v;
+      }
+      const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function apply(t) {
+        const root = document.documentElement;
+        const dark = t.mode === "sombre" || (t.mode === "auto" && !!media && media.matches);
+        root.dataset.mode = dark ? "sombre" : "clair";
+        ["density", "stock", "cash"].forEach(function(k) { root.dataset[k] = t[k]; });
+        // Réglages d'origine : on garde exactement les couleurs du CSS.
+        const vars = !dark && t.color === DEFAULT.color && t.fond === DEFAULT.fond ? {} : compute(t, dark);
+        VARS.forEach(function(k) { if (vars[k]) root.style.setProperty(k, vars[k]); else root.style.removeProperty(k); });
+        ["boissons", "chocolat", "chips", "bonbons"].forEach(function(id) { if (t.cats[id]) root.style.setProperty("--cat-" + id, t.cats[id]); else root.style.removeProperty("--cat-" + id); });
+        root.style.setProperty("--zoom", { normal: 1, grand: 1.1, "tres-grand": 1.2 }[t.text]);
+        root.style.setProperty("--round", { arrondi: 1, doux: .5, carre: 0 }[t.round]);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = vars["--paper"] || "#f6f3eb";
+        document.title = t.name + " — Compte des ventes";
+        const mark = document.getElementById("brand-mark");
+        if (mark) {
+          mark.textContent = t.logo;
+          document.getElementById("brand-name").textContent = t.name;
+          document.getElementById("brand-tagline").textContent = t.tagline.toLocaleUpperCase("fr-FR");
+        }
+      }
+      if (media && media.addEventListener) media.addEventListener("change", function() { apply(read()); });
+      apply(read());
+      return { DEFAULT: DEFAULT, LIMITS: LIMITS, clean: clean, read: read, apply: apply, compute: compute, contrast: contrast };
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
     <div class="top-inner">
       <div class="brand-row">
-        <div class="brand"><span class="brand-mark">MDL</span><span>Café MDL<small>COMPTES DES VENTES</small></span></div>
+        <div class="brand"><span class="brand-mark" id="brand-mark">MDL</span><span><span id="brand-name">Café MDL</span><small id="brand-tagline">COMPTES DES VENTES</small></span></div>
         <div class="today-label" id="header-date"></div>
       </div>
       <div class="menu" role="tablist" aria-label="Menu principal">
@@ -358,7 +552,7 @@
         <div class="stat secondary"><div><div class="stat-label">Articles du service sélectionné</div><strong id="shift-total">0 article</strong></div><span class="stat-icon" aria-hidden="true"><i class="ti ti-package"></i></span></div>
       </section>
 
-      <section class="panel" aria-labelledby="cash-title">
+      <section class="panel" id="cash-panel" aria-labelledby="cash-title">
         <div class="panel-head">
           <div>
             <h2 id="cash-title"><i class="ti ti-coins" aria-hidden="true"></i>Contrôle de caisse · <span id="cash-shift-name">Matin</span></h2>
@@ -372,7 +566,7 @@
             <div class="money-input"><input class="input" id="cash-fond" inputmode="decimal" placeholder="0,00"></div>
           </div>
           <div class="field">
-            <span class="field-label">Ventes du service</span>
+            <span class="field-label">Ventes en espèces</span>
             <div class="cash-value" id="cash-sales">0,00 €</div>
           </div>
           <div class="field">
@@ -388,6 +582,7 @@
             <div><span class="gap-badge gap-none" id="cash-gap">—</span></div>
           </div>
         </div>
+        <p class="hint cash-card" id="cash-card" hidden></p>
       </section>
 
       <div class="toolbar">
@@ -398,9 +593,11 @@
             <button type="button" data-layout="tableau" aria-pressed="false"><i class="ti ti-layout-grid" aria-hidden="true"></i>Tableau</button>
           </div>
         </div>
+        <div class="search"><i class="ti ti-search" aria-hidden="true"></i><input type="search" class="input" id="search-caisse" placeholder="Rechercher un produit" aria-label="Rechercher un produit dans la caisse" autocomplete="off"></div>
       </div>
 
       <div id="categories"></div>
+      <p class="empty" id="search-none" hidden>Aucun produit trouvé.</p>
 
       <section class="send-card" aria-labelledby="send-title">
         <div>
@@ -411,11 +608,20 @@
           <button type="button" class="copy-button" id="copy-summary"><i class="ti ti-copy" aria-hidden="true"></i>Copier le récapitulatif</button>
         </div>
       </section>
-      <p class="footnote">Les comptes sont conservés dans le navigateur de cet appareil. Copie le récapitulatif ou exporte vers Excel avant de changer d’appareil.</p>
+      <p class="footnote">Les comptes sont conservés dans le navigateur de cet appareil. Demande une sauvegarde à l’admin avant de changer d’appareil.</p>
+      <div class="sale-bar">
+        <div class="pay"><span class="field-label">Paiement</span><div class="seg" role="group" aria-label="Moyen de paiement"><button type="button" data-pay="especes" aria-pressed="true"><i class="ti ti-coins" aria-hidden="true"></i>Espèces</button><button type="button" data-pay="carte" aria-pressed="false"><i class="ti ti-credit-card" aria-hidden="true"></i>Carte</button></div></div>
+        <button type="button" class="copy-button undo-button" data-undo disabled><i class="ti ti-arrow-back-up" aria-hidden="true"></i><span>Rien à annuler</span></button>
+      </div>
     </div>
 
     <!-- ================= OUTILS ================= -->
     <div id="view-outils" hidden>
+      <div class="subnav" role="group" aria-label="Outils">
+        <button type="button" data-tool="monnaie" aria-pressed="true"><i class="ti ti-coins" aria-hidden="true"></i>Rendu de monnaie</button>
+        <button type="button" data-tool="style" aria-pressed="false"><i class="ti ti-palette" aria-hidden="true"></i>Personnalisation</button>
+      </div>
+      <div id="tool-monnaie">
       <section class="intro">
         <div>
           <p class="eyebrow">Outils</p>
@@ -425,7 +631,7 @@
       </section>
       <div class="tool-layout">
         <section class="panel">
-          <div class="panel-head"><h2><i class="ti ti-shopping-bag" aria-hidden="true"></i>Articles</h2></div>
+          <div class="panel-head"><h2><i class="ti ti-shopping-bag" aria-hidden="true"></i>Articles</h2><div class="search"><i class="ti ti-search" aria-hidden="true"></i><input type="search" class="input" id="search-tools" placeholder="Rechercher un produit" aria-label="Rechercher un article" autocomplete="off"></div></div>
           <div id="tool-products"></div>
         </section>
         <div>
@@ -440,6 +646,7 @@
               <div class="money-input"><input class="input" id="free-amount" inputmode="decimal" placeholder="0,00"></div>
             </div>
             <div class="due-row"><span class="field-label">Total à payer</span><strong id="due-total">0,00 €</strong></div>
+            <div class="style-row"><span>Paiement</span><div class="seg" role="group" aria-label="Moyen de paiement"><button type="button" data-pay="especes" aria-pressed="true"><i class="ti ti-coins" aria-hidden="true"></i>Espèces</button><button type="button" data-pay="carte" aria-pressed="false"><i class="ti ti-credit-card" aria-hidden="true"></i>Carte</button></div></div>
           </section>
           <section class="panel">
             <div class="field">
@@ -454,9 +661,54 @@
             </div>
             <div class="row-actions">
               <button type="button" class="send-button" id="basket-record"><i class="ti ti-check" aria-hidden="true"></i><span id="basket-record-label">Enregistrer la vente</span></button>
+              <button type="button" class="copy-button undo-button" data-undo disabled><i class="ti ti-arrow-back-up" aria-hidden="true"></i><span>Rien à annuler</span></button>
             </div>
-            <p class="hint">« Enregistrer la vente » ajoute les articles au compte du jour, dans le service sélectionné.</p>
+            <p class="hint">« Enregistrer » ajoute les articles et le montant libre au compte du jour, dans le service et avec le paiement sélectionnés.</p>
           </section>
+        </div>
+      </div>
+      </div>
+
+      <div id="tool-style" hidden>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">Outils</p>
+            <h1>Personnalisation</h1>
+            <p class="intro-copy">Change l’apparence du site. Tout s’applique tout de suite et reste enregistré sur cet appareil uniquement.</p>
+          </div>
+        </section>
+        <div class="style-grid">
+          <section class="panel">
+            <div class="panel-head"><h2><i class="ti ti-palette" aria-hidden="true"></i>Couleurs</h2></div>
+            <div class="swatches" role="group" aria-label="Couleur principale"><button type="button" class="swatch" data-color="#285943" style="background:#285943" title="Vert MDL" aria-label="Vert MDL" aria-pressed="false"></button><button type="button" class="swatch" data-color="#1f5fa8" style="background:#1f5fa8" title="Bleu" aria-label="Bleu" aria-pressed="false"></button><button type="button" class="swatch" data-color="#0f766e" style="background:#0f766e" title="Turquoise" aria-label="Turquoise" aria-pressed="false"></button><button type="button" class="swatch" data-color="#6d3fb0" style="background:#6d3fb0" title="Violet" aria-label="Violet" aria-pressed="false"></button><button type="button" class="swatch" data-color="#b0306a" style="background:#b0306a" title="Rose" aria-label="Rose" aria-pressed="false"></button><button type="button" class="swatch" data-color="#a8322d" style="background:#a8322d" title="Rouge" aria-label="Rouge" aria-pressed="false"></button><button type="button" class="swatch" data-color="#c2571a" style="background:#c2571a" title="Orange" aria-label="Orange" aria-pressed="false"></button><button type="button" class="swatch" data-color="#7a4a2b" style="background:#7a4a2b" title="Chocolat" aria-label="Chocolat" aria-pressed="false"></button><button type="button" class="swatch" data-color="#37414d" style="background:#37414d" title="Ardoise" aria-label="Ardoise" aria-pressed="false"></button></div>
+            <div class="style-row"><span>Autre couleur</span><input type="color" class="color-input" id="style-color" aria-label="Choisir une autre couleur principale"></div>
+            <div class="style-row"><span>Mode</span><div class="seg" role="group" aria-label="Mode"><button type="button" data-style="mode" data-value="clair" aria-pressed="false">Clair</button><button type="button" data-style="mode" data-value="sombre" aria-pressed="false">Sombre</button><button type="button" data-style="mode" data-value="auto" aria-pressed="false">Auto</button></div></div>
+            <div class="style-row"><span>Fond</span><div class="seg" role="group" aria-label="Fond"><button type="button" data-style="fond" data-value="creme" aria-pressed="false">Crème</button><button type="button" data-style="fond" data-value="blanc" aria-pressed="false">Neutre</button><button type="button" data-style="fond" data-value="gris" aria-pressed="false">Gris</button><button type="button" data-style="fond" data-value="teinte" aria-pressed="false">Assorti</button></div></div>
+            <p class="hint">Une couleur trop claire ou trop foncée est légèrement ajustée pour que le texte reste lisible. « Auto » suit le réglage de l’appareil.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2><i class="ti ti-adjustments" aria-hidden="true"></i>Affichage</h2></div>
+            <div class="style-row"><span>Taille</span><div class="seg" role="group" aria-label="Taille"><button type="button" data-style="text" data-value="normal" aria-pressed="false">Normale</button><button type="button" data-style="text" data-value="grand" aria-pressed="false">Grande</button><button type="button" data-style="text" data-value="tres-grand" aria-pressed="false">Très grande</button></div></div>
+            <div class="style-row"><span>Coins</span><div class="seg" role="group" aria-label="Coins"><button type="button" data-style="round" data-value="arrondi" aria-pressed="false">Arrondis</button><button type="button" data-style="round" data-value="doux" aria-pressed="false">Doux</button><button type="button" data-style="round" data-value="carre" aria-pressed="false">Carrés</button></div></div>
+            <div class="style-row"><span>Espacement</span><div class="seg" role="group" aria-label="Espacement"><button type="button" data-style="density" data-value="normal" aria-pressed="false">Normal</button><button type="button" data-style="density" data-value="compact" aria-pressed="false">Compact</button></div></div>
+            <div class="style-row"><span>Stock sur la caisse</span><div class="seg" role="group" aria-label="Stock sur la caisse"><button type="button" data-style="stock" data-value="oui" aria-pressed="false">Affiché</button><button type="button" data-style="stock" data-value="non" aria-pressed="false">Masqué</button></div></div>
+            <div class="style-row"><span>Contrôle de caisse</span><div class="seg" role="group" aria-label="Contrôle de caisse"><button type="button" data-style="cash" data-value="oui" aria-pressed="false">Affiché</button><button type="button" data-style="cash" data-value="non" aria-pressed="false">Masqué</button></div></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2><i class="ti ti-typography" aria-hidden="true"></i>Nom et logo</h2></div>
+            <div class="style-fields">
+              <div class="field"><label for="style-name">Nom du site</label><input class="input" id="style-name" data-text="name" maxlength="24"></div>
+              <div class="field"><label for="style-tagline">Sous-titre</label><input class="input" id="style-tagline" data-text="tagline" maxlength="32"></div>
+              <div class="field"><label for="style-logo">Logo (4 lettres maximum)</label><input class="input" id="style-logo" data-text="logo" maxlength="4"></div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2><i class="ti ti-category" aria-hidden="true"></i>Couleur des catégories</h2></div>
+            <div id="style-cats"></div>
+          </section>
+        </div>
+        <div class="row-actions" style="justify-content:flex-start">
+          <button type="button" class="copy-button danger" id="style-reset" style="flex:0 0 auto"><i class="ti ti-restore" aria-hidden="true"></i>Remettre l’apparence d’origine</button>
         </div>
       </div>
     </div>
@@ -467,7 +719,7 @@
         <div>
           <p class="eyebrow">Compte</p>
           <h1>Espace administrateur</h1>
-          <p class="intro-copy">Rapports Excel, gestion des produits et des stocks.</p>
+          <p class="intro-copy">Rapports, produits, stocks, statistiques, courses et sauvegarde.</p>
         </div>
       </section>
 
@@ -496,6 +748,9 @@
           <button type="button" data-sub="rapports" aria-pressed="true"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i>Rapports Excel</button>
           <button type="button" data-sub="produits" aria-pressed="false"><i class="ti ti-tags" aria-hidden="true"></i>Produits</button>
           <button type="button" data-sub="stocks" aria-pressed="false"><i class="ti ti-building-warehouse" aria-hidden="true"></i>Affichage des stocks</button>
+          <button type="button" data-sub="stats" aria-pressed="false"><i class="ti ti-chart-bar" aria-hidden="true"></i>Statistiques</button>
+          <button type="button" data-sub="courses" aria-pressed="false"><i class="ti ti-shopping-cart" aria-hidden="true"></i>Liste de courses</button>
+          <button type="button" data-sub="sauvegarde" aria-pressed="false"><i class="ti ti-database-export" aria-hidden="true"></i>Sauvegarde</button>
         </div>
 
         <!-- Rapports -->
@@ -550,6 +805,10 @@
                 <div class="money-input"><input class="input" id="add-price" inputmode="decimal" required placeholder="1,00"></div>
               </div>
               <div class="field">
+                <label for="add-cost">Prix d’achat</label>
+                <div class="money-input"><input class="input" id="add-cost" inputmode="decimal" placeholder="—"></div>
+              </div>
+              <div class="field">
                 <label for="add-pack">Lot de</label>
                 <input class="input" id="add-pack" inputmode="numeric" placeholder="1">
               </div>
@@ -560,11 +819,12 @@
               <button type="submit" class="send-button"><i class="ti ti-plus" aria-hidden="true"></i>Ajouter</button>
             </form>
           </section>
+          <div class="toolbar" style="margin-top:16px"><div class="search"><i class="ti ti-search" aria-hidden="true"></i><input type="search" class="input" id="search-products" placeholder="Rechercher un produit" aria-label="Rechercher un produit à modifier" autocomplete="off"></div></div>
           <div id="product-editor"></div>
           <div class="row-actions" style="justify-content:flex-start">
             <button type="button" class="copy-button danger" id="reset-catalog" style="flex:0 0 auto"><i class="ti ti-restore" aria-hidden="true"></i>Remettre les produits par défaut</button>
           </div>
-          <p class="hint">Les modifications sont enregistrées automatiquement. Les ventes déjà faites gardent le nom et le prix du moment de la vente.</p>
+          <p class="hint">Les modifications sont enregistrées automatiquement. Les ventes déjà faites gardent leur prix de vente et leur prix d’achat. Le prix d’achat est celui du lot (ou de la pièce si « Lot de » = 1), avec 4 décimales maximum.</p>
         </section>
 
         <!-- Stocks -->
@@ -579,7 +839,58 @@
               <button type="button" data-stockfilter="alert" aria-pressed="false">À recommander</button>
             </div>
           </div>
+          <div style="margin-bottom:12px"><div class="search"><i class="ti ti-search" aria-hidden="true"></i><input type="search" class="input" id="search-stocks" placeholder="Rechercher un produit" aria-label="Rechercher un produit dans les stocks" autocomplete="off"></div></div>
           <div class="table-wrap"><table id="stock-table"></table></div>
+        </section>
+
+        <!-- Statistiques -->
+        <section id="sub-stats" hidden>
+          <div class="toolbar" style="margin:0 0 14px"><div class="seg" role="group" aria-label="Période des statistiques">
+            <button type="button" data-statperiod="7" aria-pressed="false">7 jours</button><button type="button" data-statperiod="30" aria-pressed="true">30 jours</button><button type="button" data-statperiod="90" aria-pressed="false">90 jours</button><button type="button" data-statperiod="all" aria-pressed="false">Tout</button>
+          </div></div>
+          <div class="kpis" id="stat-kpis"></div>
+          <section class="panel">
+            <div class="panel-head"><h2 id="stat-chart-title">Chiffre d’affaires par jour</h2></div>
+            <div class="viz" id="stat-chart"></div>
+            <details class="numbers"><summary>Voir les chiffres</summary><div class="table-wrap"><table id="stat-chart-table"></table></div></details>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Meilleures ventes</h2><div class="seg" role="group" aria-label="Classer par">
+              <button type="button" data-statrank="qty" aria-pressed="true">Quantité</button><button type="button" data-statrank="cents" aria-pressed="false">Montant</button><button type="button" data-statrank="profit" aria-pressed="false">Bénéfice</button>
+            </div></div>
+            <div class="rank" id="stat-rank"></div>
+            <p class="hint" id="stat-unsold"></p>
+            <details class="numbers"><summary>Voir tous les produits</summary><div class="table-wrap"><table id="stat-products"></table></div></details>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h2>Les 8 dernières semaines</h2><p>Indépendant de la période choisie. La semaine en cours est comparée aux mêmes jours de la semaine d’avant.</p></div></div>
+            <div class="table-wrap"><table id="stat-weeks"></table></div>
+          </section>
+        </section>
+
+        <!-- Liste de courses -->
+        <section class="panel" id="sub-courses" hidden>
+          <div class="panel-head">
+            <div><h2><i class="ti ti-shopping-cart" aria-hidden="true"></i>Liste de courses</h2><p>Produits en rupture, bas, ou qui vont manquer. Quantités calculées sur les ventes des 4 dernières semaines.</p></div>
+            <div class="field"><label for="shop-days">Prévoir pour</label><select id="shop-days"><option value="7">1 semaine</option><option value="14" selected>2 semaines</option><option value="30">1 mois</option></select></div>
+          </div>
+          <div class="table-wrap"><table id="shop-table"></table></div>
+          <p class="hint" id="shop-info"></p>
+          <div class="row-actions" style="justify-content:flex-start"><button type="button" class="send-button" id="shop-copy" style="flex:0 0 auto"><i class="ti ti-copy" aria-hidden="true"></i>Copier la liste</button></div>
+        </section>
+
+        <!-- Sauvegarde -->
+        <section id="sub-sauvegarde" hidden>
+          <section class="panel">
+            <div class="panel-head"><div><h2><i class="ti ti-database-export" aria-hidden="true"></i>Sauvegarder</h2><p>Un seul fichier avec les ventes, la caisse, les produits, les stocks, les prix d’achat et l’apparence.</p></div></div>
+            <button type="button" class="send-button" id="backup-save"><i class="ti ti-download" aria-hidden="true"></i>Télécharger la sauvegarde</button>
+            <p class="hint" id="backup-last"></p>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><h2><i class="ti ti-database-import" aria-hidden="true"></i>Restaurer</h2><p>Remplace toutes les données de cet appareil par celles du fichier. Une sauvegarde de l’état actuel est téléchargée juste avant.</p></div></div>
+            <input type="file" class="input" id="backup-file" accept=".json,application/json" aria-label="Fichier de sauvegarde">
+            <div class="error" id="backup-error" role="alert"></div>
+          </section>
         </section>
       </div>
     </div>
@@ -636,6 +947,9 @@
     const DAY_PREFIX = "mdl-cafeteria-sales-v2-";
     const OLD_PREFIX = "mdl-cafeteria-sales-v1-";
     const PREFS_KEY = "mdl-prefs-v2";
+    const UNDO_KEY = "mdl-undo-v1";
+    const BACKUP_KEY = "mdl-last-backup";
+    const PAY_LABEL = { especes: "Espèces", carte: "Carte" };
     const ADMIN_KEY = "mdl-admin-session";
     const SHIFTS = ["matin", "apres-midi"];
     const SHIFT_LABEL = { matin: "Matin", "apres-midi": "Après-midi" };
@@ -675,7 +989,10 @@
       catalog = before;
       return false;
     }
-    function nameKey(x) { return x.categoryId + "|" + x.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function fold(text) { return String(text).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function nameKey(x) { return x.categoryId + "|" + fold(x.name); }
+    function searchText(inputId) { return fold(document.getElementById(inputId).value); }
+    function found(prod, q) { return !q || fold(prod.name).indexOf(q) >= 0; }
     (function mergeNewProducts() {
       if ((catalog.seed || 1) >= CATALOG_SEED) return;
       const have = {};
@@ -691,7 +1008,7 @@
     function productsOf(categoryId) { return catalog.products.filter(function(x) { return x.categoryId === categoryId; }); }
 
     function emptyDay() {
-      return { matin: {}, "apres-midi": {}, snap: {}, old: { matin: {}, "apres-midi": {} }, cash: { matin: {}, "apres-midi": {} } };
+      return { matin: {}, "apres-midi": {}, snap: {}, old: { matin: {}, "apres-midi": {} }, lines: { matin: {}, "apres-midi": {} }, free: { matin: [], "apres-midi": [] }, cash: { matin: {}, "apres-midi": {} } };
     }
     function loadDay(date) {
       const d = readJSON(DAY_PREFIX + date, null);
@@ -700,6 +1017,8 @@
       SHIFTS.forEach(function(s) {
         if (d[s] && typeof d[s] === "object") day[s] = d[s];
         if (d.old && d.old[s] && typeof d.old[s] === "object") day.old[s] = d.old[s];
+        if (d.lines && d.lines[s] && typeof d.lines[s] === "object") day.lines[s] = d.lines[s];
+        if (d.free && Array.isArray(d.free[s])) day.free[s] = d.free[s].filter(function(x) { return x && Number.isFinite(x.cents) && x.cents > 0; });
         if (d.cash && d.cash[s] && typeof d.cash[s] === "object") day.cash[s] = d.cash[s];
       });
       if (d.snap && typeof d.snap === "object") day.snap = d.snap;
@@ -757,6 +1076,14 @@
       const n = Number(t);
       return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : null;
     }
+    // Prix d'achat en centimes, avec 2 décimales de centime (achats en gros)
+    function hasCost(cost) { return typeof cost === "number" && Number.isFinite(cost) && cost >= 0; }
+    function parseCost(text) {
+      const t = String(text).replace(/\s|€/g, "").replace(",", ".");
+      const n = Number(t);
+      return t !== "" && Number.isFinite(n) && n >= 0 ? Math.round(n * 10000) / 100 : null;
+    }
+    function costValue(cost) { return hasCost(cost) ? (cost / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 4, useGrouping: false }) : ""; }
     function moneyInputValue(cents) { return cents === null || cents === undefined ? "" : (cents / 100).toFixed(2).replace(".", ","); }
     function localDateValue(d) {
       d = d || new Date();
@@ -781,18 +1108,40 @@
       const v = Number(day[shift][id]);
       return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
     }
-    // Ventes d'un produit, séparées par prix : day.old garde celles faites avant un changement de prix dans la journée.
-    function saleParts(day, shift, id) {
+    // Ventes d'un produit, ligne par ligne : chaque ligne garde son prix, son prix d'achat et son paiement.
+    // day.old : ancien format (changement de prix), encore lu.
+    function rawLines(day, shift, id) {
       const info = infoFor(day, id);
       let rest = qtyOf(day, shift, id);
-      const parts = [];
-      if (!info) return parts;
-      (day.old[shift][id] || []).forEach(function(o) {
-        const q = Math.min(rest, o.qty);
-        if (q > 0) { parts.push({ info: Object.assign({}, info, { cents: o.cents, packSize: o.packSize }), qty: q }); rest -= q; }
+      const out = [];
+      if (!info) return out;
+      const src = Array.isArray(day.lines[shift][id]) ? day.lines[shift][id] : (day.old[shift][id] || []);
+      src.forEach(function(o) {
+        const q = Math.min(rest, Math.floor(o.qty) || 0);
+        if (q <= 0) return;
+        out.push({ qty: q, cents: o.cents, packSize: o.packSize || 1, pay: o.pay === "carte" ? "carte" : "especes", cost: hasCost(o.cost) ? o.cost : null });
+        rest -= q;
       });
-      if (rest > 0) parts.push({ info: info, qty: rest });
-      return parts;
+      if (rest > 0) out.push({ qty: rest, cents: info.cents, packSize: info.packSize || 1, pay: "especes", cost: null });
+      return out;
+    }
+    function setLines(day, shift, id, lines) {
+      day[shift][id] = lines.reduce(function(sum, x) { return sum + x.qty; }, 0);
+      if (lines.length) day.lines[shift][id] = lines; else delete day.lines[shift][id];
+      delete day.old[shift][id];
+    }
+    function saleParts(day, shift, id) {
+      const info = infoFor(day, id);
+      return rawLines(day, shift, id).map(function(x) {
+        return { info: Object.assign({}, info, { cents: x.cents, packSize: x.packSize }), qty: x.qty, pay: x.pay, cost: x.cost };
+      });
+    }
+    function cardQty(day, shift, id) { return rawLines(day, shift, id).reduce(function(n, x) { return n + (x.pay === "carte" ? x.qty : 0); }, 0); }
+    // Coût d'une ligne : prix d'achat du jour de la vente, sinon le prix d'achat actuel, sinon inconnu (null).
+    function lineCost(it) {
+      const prod = productById(it.id);
+      const cost = hasCost(it.cost) ? it.cost : prod && hasCost(prod.cost) ? prod.cost : null;
+      return cost === null ? null : it.qty * cost / (it.info.packSize || 1);
     }
     function saleAmount(day, shift, id) {
       return saleParts(day, shift, id).reduce(function(sum, x) { return sum + amountFor(x.info, x.qty); }, 0);
@@ -800,20 +1149,25 @@
     function shiftItems(day, shift) {
       const items = [];
       Object.keys(day[shift]).forEach(function(id) {
-        saleParts(day, shift, id).forEach(function(x) { items.push({ id: id, info: x.info, qty: x.qty, cents: amountFor(x.info, x.qty) }); });
+        saleParts(day, shift, id).forEach(function(x) { items.push({ id: id, info: x.info, qty: x.qty, cents: amountFor(x.info, x.qty), pay: x.pay, cost: x.cost }); });
+      });
+      // Montants libres : comptés dans l'argent, pas dans les articles.
+      day.free[shift].forEach(function(x) {
+        items.push({ id: "libre", free: true, info: { name: "Montant libre", cents: x.cents, packSize: 1, categoryId: "" }, qty: 1, cents: x.cents, pay: x.pay === "carte" ? "carte" : "especes", cost: null });
       });
       return items;
     }
     function summarize(day, shift) {
-      return shiftItems(day, shift).reduce(function(acc, it) { acc.units += it.qty; acc.cents += it.cents; return acc; }, { units: 0, cents: 0 });
+      return shiftItems(day, shift).reduce(function(acc, it) { if (!it.free) acc.units += it.qty; acc.cents += it.cents; if (it.pay === "carte") acc.card += it.cents; return acc; }, { units: 0, cents: 0, card: 0 });
     }
     function cashCheck(day, shift) {
       const c = day.cash[shift] || {};
       const fond = Number.isFinite(c.fond) ? c.fond : null;
       const counted = Number.isFinite(c.counted) ? c.counted : null;
-      const sales = summarize(day, shift).cents;
+      const total = summarize(day, shift);
+      const sales = total.cents - total.card; // seules les espèces passent dans la caisse
       const expected = (fond || 0) + sales;
-      return { fond: fond, counted: counted, sales: sales, expected: expected, gap: counted === null ? null : counted - expected };
+      return { fond: fond, counted: counted, sales: sales, card: total.card, expected: expected, gap: counted === null ? null : counted - expected };
     }
     function stockStatus(prod) {
       if (prod.stock === null || prod.stock === undefined || prod.stock === "") return "none";
@@ -862,52 +1216,175 @@
     let activeSub = "rapports";
     let stockFilter = "all";
     let basket = {}; // id -> pièces
+    let payMode = "especes";
+    let payTimer;
+    let lastCashInput = 0;
+    let followToday = true; // faux quand on consulte une autre date
+    let clockKey = localDateValue() + shiftForNow();
+    const outOk = {}; // id -> stock au moment où la vente en rupture a été acceptée
 
     /* ------------------------------------------------------------------
        Ventes
     ------------------------------------------------------------------ */
-    // Renvoie false si la vente n'a pas pu être enregistrée.
-    function applySale(date, shift, id, deltaPieces) {
+    // Renvoie null si rien n'a pu être enregistré.
+    // opts.stock === false : ne pas toucher au stock ; opts.strict : ne retirer que dans ce moyen de paiement.
+    function applySale(date, shift, id, deltaPieces, pay, opts) {
+      opts = opts || {};
+      pay = pay || "especes";
       refreshCatalog();
       const prod = productById(id);
-      if (!prod || !date) return false;
+      if (!date || (!prod && deltaPieces > 0)) return null;
       const day = loadDay(date);
+      if (!infoFor(day, id)) return null;
       const current = qtyOf(day, shift, id);
-      const next = Math.max(0, current + deltaPieces);
-      const real = next - current;
-      if (real === 0) return true;
-      const snap = day.snap[id];
-      if (real > 0) {
-        // Prix ou lot changé depuis la dernière vente : on fige les ventes déjà faites à l'ancien prix.
-        if (snap && (snap.cents !== prod.cents || (snap.packSize || 1) !== (prod.packSize || 1))) {
-          SHIFTS.forEach(function(s) {
-            const frozen = saleParts(day, s, id).map(function(x) { return { qty: x.qty, cents: x.info.cents, packSize: x.info.packSize || 1 }; });
-            if (frozen.length) day.old[s][id] = frozen; else delete day.old[s][id];
-          });
-        }
+      // On fige d'abord les ventes déjà faites, avant de mettre à jour le prix de référence.
+      SHIFTS.forEach(function(s) { if (qtyOf(day, s, id)) setLines(day, s, id, rawLines(day, s, id)); });
+      let lines = rawLines(day, shift, id);
+      const removed = { especes: 0, carte: 0 };
+      if (deltaPieces > 0) {
         day.snap[id] = snapshot(prod);
+        const cost = hasCost(prod.cost) ? prod.cost : null;
+        const same = lines.filter(function(x) { return x.pay === pay; }).pop();
+        if (same && same.cents === prod.cents && same.packSize === (prod.packSize || 1) && same.cost === cost) same.qty += deltaPieces;
+        else lines.push({ qty: deltaPieces, cents: prod.cents, packSize: prod.packSize || 1, pay: pay, cost: cost });
       } else {
-        // Annulation : on retire d'abord les ventes les plus récentes.
-        let rest = next;
-        const kept = [];
-        (day.old[shift][id] || []).forEach(function(o) {
-          const q = Math.min(rest, o.qty);
-          if (q > 0) { kept.push({ qty: q, cents: o.cents, packSize: o.packSize }); rest -= q; }
+        // On retire les ventes les plus récentes, d'abord dans le moyen de paiement choisi.
+        let rest = -deltaPieces;
+        (opts.strict ? [pay] : [pay, pay === "carte" ? "especes" : "carte"]).forEach(function(mode) {
+          for (let i = lines.length - 1; i >= 0 && rest > 0; i--) {
+            if (lines[i].pay !== mode) continue;
+            const q = Math.min(rest, lines[i].qty);
+            lines[i].qty -= q; rest -= q; removed[mode] += q;
+          }
         });
-        if (kept.length) day.old[shift][id] = kept; else delete day.old[shift][id];
+        lines = lines.filter(function(x) { return x.qty > 0; });
       }
-      day[shift][id] = next;
-      if (!saveDay(date, day)) return false;
-      if (stockStatus(prod) !== "none") changeCatalog(function() { productById(id).stock -= real; });
+      setLines(day, shift, id, lines);
+      const real = day[shift][id] - current;
+      const res = { real: real, removed: removed, stock: false };
+      if (real === 0) return res;
+      if (!saveDay(date, day)) return null;
+      if (opts.stock !== false && prod && stockStatus(prod) !== "none") res.stock = changeCatalog(function() { productById(id).stock -= real; });
+      return res;
+    }
+    // Rupture : on demande une fois par produit, jusqu'à ce que le stock soit remis.
+    function confirmStock(items) {
+      refreshCatalog();
+      const ask = [];
+      items.forEach(function(it) {
+        const prod = productById(it.id);
+        if (!prod || stockStatus(prod) === "none" || prod.stock - it.qty >= 0) { delete outOk[it.id]; return; }
+        if (outOk[it.id] === undefined || prod.stock > outOk[it.id]) ask.push(prod); // stock remonté : on redemande
+      });
+      if (!ask.length) return true;
+      const list = ask.map(function(x) { return "• " + x.name + " (reste " + x.stock + ")"; }).join("\n");
+      if (!confirm("Plus assez de stock :\n" + list + "\n\nVendre quand même ?")) return false;
+      ask.forEach(function(x) { outOk[x.id] = x.stock; });
       return true;
     }
     function updateCount(id, direction) {
+      const switched = syncClock();
       refreshCatalog();
       const prod = productById(id);
-      if (!prod) return;
-      applySale(dateInput.value, activeShift, id, direction * (prod.packSize || 1));
+      const date = dateInput.value;
+      if (prod && direction > 0) {
+        const qty = prod.packSize || 1;
+        if (!confirmStock([{ id: id, qty: qty }])) return;
+        const res = applySale(date, activeShift, id, qty, payMode);
+        if (res) {
+          pushUndo({ date: date, shift: activeShift, pay: payMode, items: [{ id: id, qty: qty, stock: res.stock }] });
+          const now = productById(id);
+          if (now && stockStatus(now) !== "none" && now.stock < 0) toast(now.name + " : stock à " + now.stock);
+        }
+      } else if (prod && !switched) {
+        const res = applySale(date, activeShift, id, -(prod.packSize || 1), payMode);
+        if (res) {
+          forgetUndo(date, activeShift, id, res.removed);
+          const other = payMode === "carte" ? "especes" : "carte";
+          if (res.removed[other]) toast("Retiré d’une vente en " + PAY_LABEL[other].toLowerCase());
+        }
+      }
+      setPay(payMode);
       renderCaisse();
     }
+
+    /* ---------- Paiement ---------- */
+    // La carte revient sur « Espèces » après une minute sans vente, pour éviter les oublis.
+    function setPay(mode) {
+      payMode = mode;
+      clearTimeout(payTimer);
+      if (mode === "carte") payTimer = setTimeout(function() {
+        if (activeView === "outils" && Object.keys(basket).length) return setPay("carte");
+        setPay("especes"); toast("Paiement remis sur Espèces");
+      }, 60000);
+      document.documentElement.dataset.pay = mode;
+      document.querySelectorAll("button[data-pay]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.pay === mode)); });
+      if (activeView === "outils") renderBasket();
+    }
+    document.querySelectorAll("button[data-pay]").forEach(function(b) { b.addEventListener("click", function() { setPay(b.dataset.pay); }); });
+
+    /* ---------- Annuler la dernière vente ---------- */
+    function readUndo() {
+      const list = readJSON(UNDO_KEY, []);
+      return Array.isArray(list) ? list.filter(function(x) { return x && SHIFTS.indexOf(x.shift) >= 0 && Array.isArray(x.items) && (x.items.length || x.free); }) : [];
+    }
+    function writeUndo(list) { try { localStorage.setItem(UNDO_KEY, JSON.stringify(list.slice(-30))); } catch (_) {} }
+    function pushUndo(entry) { writeUndo(readUndo().concat([entry])); renderUndo(); }
+    function forgetUndo(date, shift, id, removed) {
+      const list = readUndo();
+      Object.keys(removed).forEach(function(pay) {
+        let rest = removed[pay];
+        for (let i = list.length - 1; i >= 0 && rest > 0; i--) {
+          const e = list[i];
+          if (e.date !== date || e.shift !== shift || e.pay !== pay) continue;
+          e.items.forEach(function(it) { if (it.id === id) { const q = Math.min(rest, it.qty); it.qty -= q; rest -= q; } });
+          e.items = e.items.filter(function(it) { return it.qty > 0; });
+        }
+      });
+      writeUndo(list.filter(function(e) { return e.items.length || e.free; }));
+      renderUndo();
+    }
+    function lastUndoIndex(list) {
+      for (let i = list.length - 1; i >= 0; i--) if (list[i].date === dateInput.value) return i;
+      return -1;
+    }
+    function undoLabel(e) {
+      const day = loadDay(e.date);
+      const names = e.items.map(function(it) { const info = infoFor(day, it.id); return (info ? info.name : "article") + (it.qty > 1 ? " ×" + it.qty : ""); });
+      if (e.free) names.push("montant libre " + money(e.freeCents));
+      return names[0] + (names.length > 1 ? " + " + (names.length - 1) : "") + (e.pay === "carte" ? " · carte" : "") + (e.shift !== activeShift ? " · " + SHIFT_LABEL[e.shift].toLowerCase() : "");
+    }
+    function renderUndo() {
+      const list = readUndo();
+      const i = lastUndoIndex(list);
+      document.querySelectorAll("[data-undo]").forEach(function(b) {
+        b.disabled = i < 0;
+        b.querySelector("span").textContent = i < 0 ? "Rien à annuler" : "Annuler : " + undoLabel(list[i]);
+      });
+    }
+    function removeFree(date, shift, tag) {
+      const day = loadDay(date);
+      const i = day.free[shift].findIndex(function(x) { return x.tag === tag; });
+      if (i < 0) return true; // déjà retiré
+      day.free[shift].splice(i, 1);
+      return saveDay(date, day);
+    }
+    function undoLast() {
+      if (syncClock()) return;
+      const list = readUndo();
+      const i = lastUndoIndex(list);
+      if (i < 0) return;
+      const e = list[i], label = undoLabel(e), left = [];
+      e.items.forEach(function(it) {
+        if (!applySale(e.date, e.shift, it.id, -it.qty, e.pay, { stock: it.stock, strict: true })) left.push(it);
+      });
+      const freeLeft = !!e.free && !removeFree(e.date, e.shift, e.free);
+      if (left.length || freeLeft) { e.items = left; if (!freeLeft) delete e.free; } else list.splice(i, 1);
+      writeUndo(list);
+      renderCurrent();
+      toast(left.length ? "Vente non annulée : réessaie" : "Annulé : " + label);
+    }
+    document.querySelectorAll("[data-undo]").forEach(function(b) { b.addEventListener("click", undoLast); });
 
     /* ------------------------------------------------------------------
        Vue CAISSE
@@ -928,7 +1405,7 @@
     function stockLine(prod) {
       const st = stockStatus(prod);
       if (st === "none") return null;
-      const span = el("span", st === "out" ? "stock-out" : st === "low" ? "stock-low" : "", " · Stock : " + prod.stock);
+      const span = el("span", "stock-line" + (st === "out" ? " stock-out" : st === "low" ? " stock-low" : ""), " · Stock : " + prod.stock);
       return span;
     }
 
@@ -946,6 +1423,9 @@
       document.querySelectorAll("[data-layout]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.layout === prefs.layout)); });
 
       renderCash(day, true);
+      renderUndo();
+      const query = searchText("search-caisse");
+      let shown = 0;
 
       const root = document.getElementById("categories");
       root.replaceChildren();
@@ -958,6 +1438,9 @@
           SHIFTS.forEach(function(s) { dUnits += qtyOf(day, s, prod.id); dCents += saleAmount(day, s, prod.id); });
         });
 
+        const visible = products.filter(function(x) { return found(x, query); });
+        shown += visible.length;
+        if (query && !visible.length) return;
         const section = el("section");
         section.id = category.id;
         section.setAttribute("aria-labelledby", category.id + "-title");
@@ -978,14 +1461,14 @@
         if (!products.length) card.appendChild(el("div", "empty", "  Aucun produit dans cette catégorie."));
 
         const container = prefs.layout === "tableau" ? el("div", "tile-grid") : card;
-        products.forEach(function(prod) {
+        visible.forEach(function(prod) {
           const q = qtyOf(day, activeShift, prod.id);
           const amount = saleAmount(day, activeShift, prod.id);
           const pack = prod.packSize || 1;
           const priceText = pack > 1 ? money(prod.cents) + " le lot de " + pack : money(prod.cents) + " l’unité";
           container.appendChild(prefs.layout === "tableau"
             ? buildTile(prod, q, amount, priceText)
-            : buildRow(prod, q, amount, priceText));
+            : buildRow(prod, q, amount, priceText, cardQty(day, activeShift, prod.id)));
         });
         if (prefs.layout === "tableau") card.appendChild(container);
 
@@ -993,6 +1476,7 @@
         section.appendChild(card);
         root.appendChild(section);
       });
+      document.getElementById("search-none").hidden = !query || shown > 0;
     }
 
     function buildCounter(prod, q, compact) {
@@ -1018,7 +1502,7 @@
       return counter;
     }
 
-    function buildRow(prod, q, cents, priceText) {
+    function buildRow(prod, q, cents, priceText, byCard) {
       const pack = prod.packSize || 1;
       const row = el("div", "product");
       const nw = el("div", "product-name-wrap");
@@ -1029,7 +1513,7 @@
       row.appendChild(nw);
       row.appendChild(buildCounter(prod, q, false));
       const total = el("div", "product-total");
-      total.appendChild(el("span", "amount-label", "Montant du service"));
+      total.appendChild(el("span", "amount-label", byCard ? "dont " + byCard + " par carte" : "Montant du service"));
       total.appendChild(el("strong", "", money(cents)));
       row.appendChild(total);
       return row;
@@ -1070,6 +1554,9 @@
       }
       document.getElementById("cash-sales").textContent = money(c.sales);
       document.getElementById("cash-expected").textContent = money(c.expected);
+      const cardInfo = document.getElementById("cash-card");
+      cardInfo.hidden = !c.card;
+      cardInfo.textContent = "Ventes par carte : " + money(c.card) + " (pas dans la caisse). Total du service : " + money(c.sales + c.card) + ".";
       const gap = document.getElementById("cash-gap");
       if (c.gap === null) { gap.className = "gap-badge gap-none"; gap.textContent = "—"; }
       else if (c.gap === 0) { gap.className = "gap-badge gap-ok"; gap.textContent = "✓ Caisse juste"; }
@@ -1082,6 +1569,7 @@
     function onCashInput(field, input) {
       const date = dateInput.value;
       if (!date) return;
+      lastCashInput = Date.now();
       const day = loadDay(date);
       const v = parseMoney(input.value);
       day.cash[activeShift] = day.cash[activeShift] || {};
@@ -1129,11 +1617,14 @@
         });
         lines.push("Total " + category.title.toLowerCase() + " — matin : " + um + " / " + money(tm) + " ; après-midi : " + ua + " / " + money(ta) + " ; journée : " + money(tm + ta));
       });
+      const freeOf = function(s) { return day.free[s].reduce(function(n, x) { return n + x.cents; }, 0); };
+      if (freeOf("matin") || freeOf("apres-midi")) lines.push("", "MONTANTS LIBRES — matin : " + money(freeOf("matin")) + " ; après-midi : " + money(freeOf("apres-midi")) + " ; journée : " + money(freeOf("matin") + freeOf("apres-midi")));
       const m = summarize(day, "matin"), a = summarize(day, "apres-midi");
       lines.push("", "TOTAL MATIN : " + m.units + " article(s) — " + money(m.cents));
       lines.push("TOTAL APRÈS-MIDI : " + a.units + " article(s) — " + money(a.cents));
       lines.push("TOTAL JOURNÉE : " + (m.units + a.units) + " article(s) — " + money(m.cents + a.cents));
-      lines.push("", "CONTRÔLE DE CAISSE");
+      lines.push("", "PAIEMENTS — espèces : " + money(m.cents + a.cents - m.card - a.card) + " ; carte : " + money(m.card + a.card));
+      lines.push("", "CONTRÔLE DE CAISSE (espèces uniquement)");
       SHIFTS.forEach(function(s) {
         const c = cashCheck(day, s);
         lines.push(SHIFT_LABEL[s] + " — fond : " + (c.fond === null ? "non saisi" : money(c.fond)) +
@@ -1158,7 +1649,7 @@
       const root = document.getElementById("tool-products");
       root.replaceChildren();
       CATEGORIES.forEach(function(c) {
-        const list = productsOf(c.id);
+        const list = productsOf(c.id).filter(function(x) { return found(x, searchText("search-tools")); });
         if (!list.length) return;
         const g = el("div", "chip-group");
         g.appendChild(el("h4", "", c.title));
@@ -1217,8 +1708,9 @@
       });
       document.getElementById("due-total").textContent = money(dueCents());
       const rec = document.getElementById("basket-record");
-      rec.disabled = !ids.length;
-      document.getElementById("basket-record-label").textContent = "Enregistrer la vente · " + SHIFT_LABEL[activeShift];
+      rec.disabled = !ids.length && !(parseMoney(freeInput.value) > 0);
+      document.getElementById("basket-record-label").textContent = "Enregistrer · " + SHIFT_LABEL[activeShift] + " · " + PAY_LABEL[payMode];
+      renderUndo();
       renderChange();
     }
     function renderChange() {
@@ -1229,6 +1721,11 @@
       const value = document.getElementById("change-value");
       const bd = document.getElementById("change-breakdown");
       bd.replaceChildren();
+      if (payMode === "carte" && due > 0) {
+        box.className = "change-box change-ok"; label.textContent = "À payer par carte"; value.textContent = money(due);
+        bd.appendChild(el("span", "", "Rien à rendre"));
+        return;
+      }
       if (given === null || due === 0) {
         box.className = "change-box change-wait"; label.textContent = "À rendre"; value.textContent = "—";
         return;
@@ -1252,18 +1749,90 @@
       basket = {}; freeInput.value = ""; givenInput.value = ""; renderBasket();
     });
     document.getElementById("basket-record").addEventListener("click", function() {
+      syncClock();
       const date = dateInput.value;
       refreshCatalog();
       const ids = Object.keys(basket).filter(function(id) { return productById(id); });
-      if (!ids.length) return renderBasket();
+      const free = parseMoney(freeInput.value) || 0;
+      if (!ids.length && !free) return renderBasket();
+      if (!confirmStock(ids.map(function(id) { return { id: id, qty: basket[id] }; }))) return;
+      const done = [];
       let failed = false;
       ids.forEach(function(id) {
-        if (applySale(date, activeShift, id, basket[id])) delete basket[id]; else failed = true;
+        const res = applySale(date, activeShift, id, basket[id], payMode);
+        if (!res) { failed = true; return; }
+        done.push({ id: id, qty: basket[id], stock: res.stock });
+        delete basket[id];
       });
+      let freeTag = null;
+      if (free) {
+        const day = loadDay(date), tag = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        day.free[activeShift].push({ cents: free, pay: payMode, tag: tag });
+        if (saveDay(date, day)) { freeTag = tag; freeInput.value = ""; } else failed = true;
+      }
+      if (done.length || freeTag) pushUndo({ date: date, shift: activeShift, pay: payMode, items: done, free: freeTag, freeCents: free });
       if (failed) { renderBasket(); toast("Vente non enregistrée : réessaie"); return; }
       basket = {}; freeInput.value = ""; givenInput.value = "";
+      toast("Vente enregistrée (" + SHIFT_LABEL[activeShift].toLowerCase() + ", " + PAY_LABEL[payMode].toLowerCase() + ")");
+      setPay("especes");
       renderBasket();
-      toast("Vente enregistrée (" + SHIFT_LABEL[activeShift].toLowerCase() + ")");
+    });
+
+    /* ------------------------------------------------------------------
+       Vue OUTILS : personnalisation
+    ------------------------------------------------------------------ */
+    let activeTool = "monnaie";
+    const CAT_COLORS = { boissons: null, chocolat: "#925d3d", chips: "#d49638", bonbons: "#cf6c74" };
+    // On repart toujours du réglage enregistré, pour ne pas écraser celui d'un autre onglet.
+    function setTheme(change) {
+      const t = MDLTheme.read();
+      change(t);
+      writeJSON(THEME_KEY, MDLTheme.clean(t));
+      MDLTheme.apply(MDLTheme.read());
+      renderStyle();
+    }
+    function previewTheme(change) { const t = MDLTheme.read(); change(t); MDLTheme.apply(MDLTheme.clean(t)); }
+    function renderStyle() {
+      const t = MDLTheme.read();
+      document.querySelectorAll("[data-style]").forEach(function(b) { b.setAttribute("aria-pressed", String(t[b.dataset.style] === b.dataset.value)); });
+      document.querySelectorAll("[data-color]").forEach(function(b) { b.setAttribute("aria-pressed", String(t.color === b.dataset.color)); });
+      document.getElementById("style-color").value = t.color;
+      document.querySelectorAll("[data-text]").forEach(function(i) { i.value = t[i.dataset.text]; });
+      const root = document.getElementById("style-cats");
+      if (!root.children.length) CATEGORIES.forEach(function(c) {
+        const row = el("div", "style-row");
+        row.appendChild(el("span", "", c.title));
+        const inp = el("input", "color-input");
+        inp.type = "color";
+        inp.dataset.cat = c.id;
+        inp.setAttribute("aria-label", "Couleur de la catégorie " + c.title);
+        inp.addEventListener("input", function() { previewTheme(function(x) { x.cats[c.id] = inp.value; }); });
+        inp.addEventListener("change", function() { setTheme(function(x) { x.cats[c.id] = inp.value; }); });
+        row.appendChild(inp);
+        root.appendChild(row);
+      });
+      root.querySelectorAll("[data-cat]").forEach(function(i) { i.value = t.cats[i.dataset.cat] || CAT_COLORS[i.dataset.cat] || t.color; });
+    }
+    function renderTool() {
+      document.querySelectorAll("[data-tool]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.tool === activeTool)); });
+      document.getElementById("tool-monnaie").hidden = activeTool !== "monnaie";
+      document.getElementById("tool-style").hidden = activeTool !== "style";
+      if (activeTool === "monnaie") renderTools(); else renderStyle();
+    }
+    document.querySelectorAll("[data-tool]").forEach(function(b) { b.addEventListener("click", function() { activeTool = b.dataset.tool; renderTool(); }); });
+    document.querySelectorAll("[data-style]").forEach(function(b) { b.addEventListener("click", function() { setTheme(function(t) { t[b.dataset.style] = b.dataset.value; }); }); });
+    document.querySelectorAll("[data-color]").forEach(function(b) { b.addEventListener("click", function() { setTheme(function(t) { t.color = b.dataset.color; }); }); });
+    document.getElementById("style-color").addEventListener("input", function() { const v = this.value; previewTheme(function(t) { t.color = v; }); });
+    document.getElementById("style-color").addEventListener("change", function() { const v = this.value; setTheme(function(t) { t.color = v; }); });
+    document.querySelectorAll("[data-text]").forEach(function(i) {
+      i.addEventListener("input", function() { previewTheme(function(t) { t[i.dataset.text] = i.value; }); });
+      i.addEventListener("change", function() { setTheme(function(t) { t[i.dataset.text] = i.value; }); });
+    });
+    document.getElementById("style-reset").addEventListener("click", function() {
+      if (!confirm("Remettre l’apparence d’origine ? Les produits et les ventes ne changent pas.")) return;
+      if (writeJSON(THEME_KEY, MDLTheme.DEFAULT)) toast("Apparence d’origine remise");
+      MDLTheme.apply(MDLTheme.read());
+      renderStyle();
     });
 
     /* ------------------------------------------------------------------
@@ -1328,10 +1897,13 @@
       document.getElementById("admin-area").hidden = !admin;
       if (!admin) return;
       document.querySelectorAll("[data-sub]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.sub === activeSub)); });
-      ["rapports", "produits", "stocks"].forEach(function(s) { document.getElementById("sub-" + s).hidden = s !== activeSub; });
+      ["rapports", "produits", "stocks", "stats", "courses", "sauvegarde"].forEach(function(s) { document.getElementById("sub-" + s).hidden = s !== activeSub; });
       if (activeSub === "rapports") renderReports();
       if (activeSub === "produits") renderProductEditor();
       if (activeSub === "stocks") renderStocks();
+      if (activeSub === "stats") renderStats();
+      if (activeSub === "courses") renderShopping();
+      if (activeSub === "sauvegarde") renderBackup();
     }
     document.querySelectorAll("[data-sub]").forEach(function(b) {
       b.addEventListener("click", function() { activeSub = b.dataset.sub; renderCompte(); });
@@ -1378,22 +1950,23 @@
       table.replaceChildren();
       const dates = reportDates().slice().reverse();
       const thead = el("thead"); const hr = el("tr");
-      [["Date", ""], ["Matin", "num"], ["Après-midi", "num"], ["Total", "num"], ["Articles", "num"], ["Écart caisse", "num"]].forEach(function(h) { hr.appendChild(el("th", h[1], h[0])); });
+      [["Date", ""], ["Matin", "num"], ["Après-midi", "num"], ["Total", "num"], ["dont carte", "num"], ["Articles", "num"], ["Écart caisse", "num"]].forEach(function(h) { hr.appendChild(el("th", h[1], h[0])); });
       thead.appendChild(hr); table.appendChild(thead);
       const tbody = el("tbody");
-      let tm = 0, ta = 0, tu = 0;
+      let tm = 0, ta = 0, tu = 0, tc = 0;
       if (!dates.length) {
         const tr = el("tr"); const td = el("td", "", "Aucun compte sur cette période.");
-        td.colSpan = 6; td.style.color = "var(--muted)"; tr.appendChild(td); tbody.appendChild(tr);
+        td.colSpan = 7; td.style.color = "var(--muted)"; tr.appendChild(td); tbody.appendChild(tr);
       }
       dates.forEach(function(d) {
         const r = dayRow(d);
-        tm += r.m.cents; ta += r.a.cents; tu += r.m.units + r.a.units;
+        tm += r.m.cents; ta += r.a.cents; tu += r.m.units + r.a.units; tc += r.m.card + r.a.card;
         const tr = el("tr");
         tr.appendChild(el("td", "", shortDate(d)));
         tr.appendChild(el("td", "num", money(r.m.cents)));
         tr.appendChild(el("td", "num", money(r.a.cents)));
         tr.appendChild(el("td", "num", money(r.m.cents + r.a.cents)));
+        tr.appendChild(el("td", "num", money(r.m.card + r.a.card)));
         tr.appendChild(el("td", "num", String(r.m.units + r.a.units)));
         const g = el("td", "num");
         if (r.gap === null) g.textContent = "—";
@@ -1408,6 +1981,7 @@
         tr.appendChild(el("td", "num", money(tm)));
         tr.appendChild(el("td", "num", money(ta)));
         tr.appendChild(el("td", "num", money(tm + ta)));
+        tr.appendChild(el("td", "num", money(tc)));
         tr.appendChild(el("td", "num", String(tu)));
         tr.appendChild(el("td", "num", ""));
         tf.appendChild(tr); table.appendChild(tf);
@@ -1423,26 +1997,27 @@
     function buildSheets() {
       const dates = reportDates();
       const recap = [["Date", "Ventes matin (€)", "Ventes après-midi (€)", "Total journée (€)", "Articles",
-        "Fond matin (€)", "Compté matin (€)", "Écart matin (€)", "Fond après-midi (€)", "Compté après-midi (€)", "Écart après-midi (€)"]];
-      const detail = [["Date", "Service", "Catégorie", "Produit", "Prix (€)", "Lot", "Quantité", "Montant (€)"]];
+        "Fond matin (€)", "Compté matin (€)", "Écart matin (€)", "Fond après-midi (€)", "Compté après-midi (€)", "Écart après-midi (€)", "dont espèces (€)", "dont carte (€)"]];
+      const detail = [["Date", "Service", "Catégorie", "Produit", "Prix (€)", "Lot", "Quantité", "Montant (€)", "Paiement", "Coût d’achat (€)", "Bénéfice (€)"]];
       dates.forEach(function(d) {
         const r = dayRow(d);
         recap.push([d, eur(r.m.cents), eur(r.a.cents), eur(r.m.cents + r.a.cents), r.m.units + r.a.units,
-          eur(r.cm.fond), eur(r.cm.counted), eur(r.cm.gap), eur(r.ca.fond), eur(r.ca.counted), eur(r.ca.gap)]);
+          eur(r.cm.fond), eur(r.cm.counted), eur(r.cm.gap), eur(r.ca.fond), eur(r.ca.counted), eur(r.ca.gap), eur(r.m.cents + r.a.cents - r.m.card - r.a.card), eur(r.m.card + r.a.card)]);
         const day = loadDay(d);
         SHIFTS.forEach(function(s) {
           shiftItems(day, s).forEach(function(it) {
             const cat = CATEGORIES.find(function(c) { return c.id === it.info.categoryId; });
-            detail.push([d, SHIFT_LABEL[s], cat ? cat.title : "", it.info.name, eur(it.info.cents), it.info.packSize || 1, it.qty, eur(it.cents)]);
+            const cost = lineCost(it);
+            detail.push([d, SHIFT_LABEL[s], cat ? cat.title : "", it.info.name, eur(it.info.cents), it.info.packSize || 1, it.qty, eur(it.cents), PAY_LABEL[it.pay], eur(cost), cost === null ? "" : eur(it.cents - cost)]);
           });
         });
       });
-      const stocks = [["Catégorie", "Produit", "Prix (€)", "Stock", "Seuil d’alerte", "Statut"]];
+      const stocks = [["Catégorie", "Produit", "Prix (€)", "Stock", "Seuil d’alerte", "Statut", "Prix d’achat (€)"]];
       CATEGORIES.forEach(function(c) {
         productsOf(c.id).forEach(function(prod) {
           const st = stockStatus(prod);
           stocks.push([c.title, prod.name, eur(prod.cents), st === "none" ? "" : prod.stock, prod.lowAt || 0,
-            { none: "Non suivi", ok: "OK", low: "Bas", out: "Rupture" }[st]]);
+            { none: "Non suivi", ok: "OK", low: "Bas", out: "Rupture" }[st], hasCost(prod.cost) ? prod.cost / 100 : ""]);
         });
       });
       return { recap: recap, detail: detail, stocks: stocks };
@@ -1508,7 +2083,10 @@
       if (!sel.options.length) CATEGORIES.forEach(function(c) { const o = el("option", "", c.title); o.value = c.id; sel.appendChild(o); });
       const root = document.getElementById("product-editor");
       root.replaceChildren();
+      const query = searchText("search-products");
       CATEGORIES.forEach(function(c) {
+        const visible = productsOf(c.id).filter(function(x) { return found(x, query); });
+        if (query && !visible.length) return;
         const panel = el("section", "panel");
         panel.style.marginTop = "14px";
         const head = el("div", "panel-head");
@@ -1518,11 +2096,17 @@
         const wrap = el("div", "table-wrap");
         const t = el("table", "edit-table");
         const hr = el("tr");
-        ["Nom", "Prix (€)", "Lot de", "Stock", "Alerte ≤", ""].forEach(function(x, i) { hr.appendChild(el("th", i > 0 && i < 5 ? "num" : "", x)); });
+        ["Nom", "Prix (€)", "Achat (€)", "Marge", "Lot de", "Stock", "Alerte ≤", ""].forEach(function(x, i) { hr.appendChild(el("th", i > 0 && i < 7 ? "num" : "", x)); });
         const th = el("thead"); th.appendChild(hr); t.appendChild(th);
         const tb = el("tbody");
-        productsOf(c.id).forEach(function(prod) {
+        visible.forEach(function(prod) {
           const tr = el("tr");
+          const marginTd = el("td", "num");
+          function showMargin() {
+            const m = prod.cents - prod.cost;
+            marginTd.textContent = hasCost(prod.cost) ? money(m) + (prod.cents ? " (" + Math.round(m / prod.cents * 100) + " %)" : "") : "—";
+            marginTd.style.color = hasCost(prod.cost) && m < 0 ? "var(--red)" : "";
+          }
           function cell(value, cls, onSave, mode) {
             const td = el("td");
             const inp = el("input", "input " + cls);
@@ -1539,7 +2123,7 @@
               if (!x) return false;
               apply(x);
             });
-            if (ok) { prod = productById(prod.id); toast(message || "Enregistré"); } else renderProductEditor();
+            if (ok) { prod = productById(prod.id); showMargin(); toast(message || "Enregistré"); } else renderProductEditor();
           }
           cell(prod.name, "w-name", function(inp) {
             const v = inp.value.trim();
@@ -1551,6 +2135,13 @@
             if (v === null) { inp.value = moneyInputValue(prod.cents); return toast("Prix invalide"); }
             inp.value = moneyInputValue(v); edit(function(x) { x.cents = v; });
           }, "decimal");
+          cell(costValue(prod.cost), "w-num", function(inp) {
+            const v = parseCost(inp.value);
+            if (v === null && inp.value.trim() !== "") { inp.value = costValue(prod.cost); return toast("Prix d’achat invalide"); }
+            inp.value = costValue(v); edit(function(x) { x.cost = v; }, v === null ? "Prix d’achat effacé" : "Enregistré");
+          }, "decimal").placeholder = "—";
+          showMargin();
+          tr.appendChild(marginTd);
           cell(String(prod.packSize || 1), "w-num", function(inp) {
             const v = parseIntOrNull(inp.value);
             if (!(v >= 1)) { inp.value = prod.packSize || 1; return toast("Le lot doit être au moins 1"); }
@@ -1593,17 +2184,21 @@
       const cents = parseMoney(document.getElementById("add-price").value);
       const pack = parseIntOrNull(document.getElementById("add-pack").value);
       const stock = parseIntOrNull(document.getElementById("add-stock").value);
+      const costText = document.getElementById("add-cost").value.trim();
+      const cost = parseCost(costText);
       if (!name) return toast("Indique un nom");
       if (cents === null) return toast("Prix invalide");
+      if (costText && cost === null) return toast("Prix d’achat invalide");
       if (pack !== null && !(pack >= 1)) return toast("Le lot doit être au moins 1");
       if (Number.isNaN(stock)) return toast("Stock invalide");
       const prod = {
         id: "p-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         categoryId: document.getElementById("add-cat").value,
-        name: name, cents: cents, packSize: pack || 1, stock: stock, lowAt: 5
+        name: name, cents: cents, packSize: pack || 1, stock: stock, lowAt: 5, cost: cost
       };
       if (!changeCatalog(function() { catalog.products.push(prod); })) return;
       this.reset();
+      document.getElementById("search-products").value = "";
       document.getElementById("add-cat").value = prod.categoryId;
       renderProductEditor();
       toast("« " + name + " » ajouté");
@@ -1624,11 +2219,13 @@
       [["Produit", ""], ["Catégorie", ""], ["Vendu aujourd’hui", "num"], ["Stock", "num"], ["Statut", ""], ["Réappro", ""]].forEach(function(h) { hr.appendChild(el("th", h[1], h[0])); });
       const th = el("thead"); th.appendChild(hr); table.appendChild(th);
       const tb = el("tbody");
+      const query = searchText("search-stocks");
       const today = loadDay(localDateValue());
       let shown = 0;
       CATEGORIES.forEach(function(c) {
         productsOf(c.id).forEach(function(prod) {
           const st = stockStatus(prod);
+          if (!found(prod, query)) return;
           if (stockFilter === "alert" && st !== "low" && st !== "out") return;
           shown++;
           const tr = el("tr");
@@ -1669,13 +2266,370 @@
         });
       });
       if (!shown) {
-        const tr = el("tr"); const td = el("td", "", stockFilter === "alert" ? "Rien à recommander pour l’instant ✓" : "Aucun produit.");
+        const tr = el("tr"); const td = el("td", "", query ? "Aucun produit trouvé." : stockFilter === "alert" ? "Rien à recommander pour l’instant ✓" : "Aucun produit.");
         td.colSpan = 6; td.style.color = "var(--muted)"; tr.appendChild(td); tb.appendChild(tr);
       }
       table.appendChild(tb);
     }
     document.querySelectorAll("[data-stockfilter]").forEach(function(b) {
       b.addEventListener("click", function() { stockFilter = b.dataset.stockfilter; renderStocks(); });
+    });
+
+    /* ---------- Statistiques (admin) ---------- */
+    let statPeriod = "30", statRank = "qty";
+    function dayNumber(d) { const x = d.split("-").map(Number); return Math.round(Date.UTC(x[0], x[1] - 1, x[2]) / 86400000); }
+    function mondayOf(d) { const x = d.split("-").map(Number); return addDays(d, -((new Date(x[0], x[1] - 1, x[2]).getDay() + 6) % 7)); }
+    function dayMonth(d) { return d.slice(8) + "/" + d.slice(5, 7); }
+    function statsBetween(from, to) {
+      const out = { cents: 0, units: 0, card: 0, profit: 0, known: 0, days: 0, byDay: {}, byProduct: {} };
+      allDates().forEach(function(d) {
+        if (d < from || d > to) return;
+        const day = loadDay(d);
+        const items = shiftItems(day, "matin").concat(shiftItems(day, "apres-midi"));
+        if (!items.length) return;
+        out.days++;
+        const bd = out.byDay[d] = { cents: 0, units: 0 };
+        items.forEach(function(it) {
+          out.cents += it.cents; bd.cents += it.cents;
+          if (it.pay === "carte") out.card += it.cents;
+          if (it.free) return;
+          out.units += it.qty; bd.units += it.qty;
+          const bp = out.byProduct[it.id] = out.byProduct[it.id] || { id: it.id, qty: 0, cents: 0, profit: 0, known: 0 };
+          bp.name = it.info.name; bp.qty += it.qty; bp.cents += it.cents;
+          const cost = lineCost(it);
+          if (cost !== null) { out.profit += it.cents - cost; out.known += it.cents; bp.profit += it.cents - cost; bp.known += it.cents; }
+        });
+      });
+      return out;
+    }
+    function evolution(now, old) {
+      if (!old) return "";
+      const p = Math.round((now - old) / old * 100);
+      return (p > 0 ? "▲ +" : p < 0 ? "▼ " : "= ") + p + " %";
+    }
+    function fillTable(table, head, rows, emptyText) {
+      table.replaceChildren();
+      const hr = el("tr");
+      head.forEach(function(h, i) { hr.appendChild(el("th", i ? "num" : "", h)); });
+      const th = el("thead"); th.appendChild(hr); table.appendChild(th);
+      const tb = el("tbody");
+      rows.forEach(function(r) { const tr = el("tr"); r.forEach(function(v, i) { tr.appendChild(el("td", i ? "num" : "", v)); }); tb.appendChild(tr); });
+      if (!rows.length) { const tr = el("tr"), td = el("td", "", emptyText); td.colSpan = head.length; td.style.color = "var(--muted)"; tr.appendChild(td); tb.appendChild(tr); }
+      table.appendChild(tb);
+    }
+    function renderStats() {
+      document.querySelectorAll("[data-statperiod]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.statperiod === statPeriod)); });
+      document.querySelectorAll("[data-statrank]").forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.statrank === statRank)); });
+      const today = localDateValue(), dates = allDates();
+      const all = statPeriod === "all";
+      const n = all ? 0 : Number(statPeriod);
+      const from = all ? (dates[0] && dates[0] < today ? dates[0] : today) : addDays(today, 1 - n);
+      const to = all && dates[dates.length - 1] > today ? dates[dates.length - 1] : today;
+      const st = statsBetween(from, to);
+      const prev = all ? null : statsBetween(addDays(from, -n), addDays(from, -1));
+      const versus = function(a, b) { const t = prev ? evolution(a, b) : ""; return t ? t + " vs " + n + " jours d’avant" : ""; };
+      const kpis = document.getElementById("stat-kpis");
+      kpis.replaceChildren();
+      [["Chiffre d’affaires", money(st.cents), versus(st.cents, prev && prev.cents)],
+        ["Articles vendus", String(st.units), versus(st.units, prev && prev.units)],
+        ["Moyenne par jour de vente", money(st.days ? st.cents / st.days : 0), plural(st.days, "jour") + " avec des ventes"],
+        ["Payé par carte", (st.cents ? Math.round(st.card / st.cents * 100) : 0) + " %", money(st.card)],
+        ["Bénéfice", st.known ? money(st.profit) : "—", st.known ? "calculé sur " + Math.round(st.known / st.cents * 100) + " % des ventes" : "Saisis les prix d’achat dans Produits"]
+      ].forEach(function(k) {
+        const d = el("div", "kpi");
+        d.appendChild(el("span", "", k[0])); d.appendChild(el("strong", "", k[1])); d.appendChild(el("small", "", k[2]));
+        kpis.appendChild(d);
+      });
+      // Graphique : par jour, par semaine ou par mois selon la durée
+      const span = dayNumber(to) - dayNumber(from) + 1;
+      const unit = span <= 31 ? "jour" : span <= 200 ? "semaine" : "mois";
+      const keyOf = function(d) { return unit === "jour" ? d : unit === "semaine" ? mondayOf(d) : d.slice(0, 7); };
+      const buckets = [], index = {};
+      for (let d = from; d <= to; d = addDays(d, 1)) {
+        const k = keyOf(d);
+        if (!(k in index)) { index[k] = buckets.length; buckets.push({ key: k, cents: 0, units: 0 }); }
+        const v = st.byDay[d];
+        if (v) { buckets[index[k]].cents += v.cents; buckets[index[k]].units += v.units; }
+      }
+      buckets.forEach(function(b) {
+        b.short = unit === "mois" ? b.key.slice(5) + "/" + b.key.slice(2, 4) : dayMonth(b.key);
+        b.label = unit === "jour" ? shortDate(b.key) : unit === "semaine" ? "Semaine du " + dayMonth(b.key) : "Mois " + b.short;
+      });
+      document.getElementById("stat-chart-title").textContent = "Chiffre d’affaires par " + unit;
+      drawColumns(document.getElementById("stat-chart"), buckets);
+      fillTable(document.getElementById("stat-chart-table"), [unit.charAt(0).toUpperCase() + unit.slice(1), "Chiffre d’affaires", "Articles"],
+        buckets.filter(function(b) { return b.units; }).map(function(b) { return [b.label, money(b.cents), String(b.units)]; }), "Aucune vente sur cette période.");
+      // Classement
+      const products = Object.keys(st.byProduct).map(function(id) { return st.byProduct[id]; });
+      const rows = products.filter(function(x) { return statRank !== "profit" || x.known; }).sort(function(a, b) { return b[statRank] - a[statRank]; });
+      const show = function(x) { return statRank === "qty" ? String(x.qty) : money(x[statRank]); };
+      const root = document.getElementById("stat-rank");
+      root.replaceChildren();
+      const top = rows.slice(0, 10).filter(function(x) { return x[statRank] > 0; });
+      const max = top.length ? top[0][statRank] : 1;
+      top.forEach(function(x) {
+        root.appendChild(el("div", "r-name", x.name));
+        const bar = el("div", "r-bar"), fill = el("div", "r-fill");
+        fill.style.width = Math.max(1, x[statRank] / max * 75) + "%";
+        bar.title = x.name + " : " + x.qty + " vendus, " + money(x.cents);
+        bar.appendChild(fill); bar.appendChild(el("span", "r-val", show(x)));
+        root.appendChild(bar);
+      });
+      if (!top.length) root.appendChild(el("div", "empty", statRank === "profit" ? "Aucun bénéfice calculable : saisis les prix d’achat dans Produits." : "Aucune vente sur cette période."));
+      const unsold = catalog.products.filter(function(x) { return !st.byProduct[x.id]; }).map(function(x) { return x.name; });
+      document.getElementById("stat-unsold").textContent = unsold.length && st.units ? "Pas vendus sur la période : " + unsold.join(", ") + "." : "";
+      fillTable(document.getElementById("stat-products"), ["Produit", "Quantité", "Montant", "Bénéfice"],
+        products.sort(function(a, b) { return b.qty - a.qty; }).map(function(x) { return [x.name, String(x.qty), money(x.cents), x.known ? money(x.profit) + (x.known < x.cents ? " (partiel)" : "") : "—"]; }), "Aucune vente sur cette période.");
+      // Semaines
+      const monday = mondayOf(today), weeks = [];
+      for (let i = 0; i < 8; i++) {
+        const start = addDays(monday, -7 * i);
+        const w = statsBetween(start, i === 0 ? today : addDays(start, 6));
+        const p = statsBetween(addDays(start, -7), i === 0 ? addDays(today, -7) : addDays(start, -1));
+        weeks.push(["Semaine du " + dayMonth(start) + (i === 0 ? " (en cours)" : ""), money(w.cents), String(w.units), w.known ? money(w.profit) + (w.known < w.cents ? " (partiel)" : "") : "—", evolution(w.cents, p.cents) || "—"]);
+      }
+      fillTable(document.getElementById("stat-weeks"), ["Semaine", "Chiffre d’affaires", "Articles", "Bénéfice", "Évolution"], weeks, "");
+    }
+    function drawColumns(root, data) {
+      root.replaceChildren();
+      const max = Math.max.apply(null, data.map(function(d) { return d.cents; }));
+      if (!(max > 0)) { root.appendChild(el("div", "empty", "Aucune vente sur cette période.")); return; }
+      const NS = "http://www.w3.org/2000/svg";
+      const W = Math.max(260, root.clientWidth), H = 220, L = 48, T = 20, B = 24;
+      const raw = max / 100 / 3, pow = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 5, 10].map(function(x) { return x * pow; }).find(function(x) { return x >= raw; }) * 100;
+      const topVal = Math.ceil(max / step) * step;
+      const y = function(v) { return T + (H - T - B) * (1 - v / topVal); };
+      function node(name, attrs, parent) { const e = document.createElementNS(NS, name); Object.keys(attrs).forEach(function(k) { e.setAttribute(k, attrs[k]); }); parent.appendChild(e); return e; }
+      const svg = node("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "group", "aria-label": document.getElementById("stat-chart-title").textContent }, root);
+      for (let v = 0; v <= topVal * 1.001; v += step) {
+        node("line", { class: "grid", x1: L, x2: W, y1: y(v), y2: y(v) }, svg);
+        node("text", { x: L - 7, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = (v / 100).toLocaleString("fr-FR") + " €";
+      }
+      const band = (W - L) / data.length, bw = Math.max(2, Math.min(24, band - 2, band * .7));
+      const every = Math.ceil(data.length / Math.max(1, Math.floor((W - L) / 46)));
+      const tip = el("div", "viz-tip"); tip.hidden = true;
+      const best = data.findIndex(function(d) { return d.cents === max; });
+      data.forEach(function(d, i) {
+        const cx = L + band * (i + .5), x = cx - bw / 2, top = y(d.cents), base = y(0), r = Math.min(4, bw / 2, base - top);
+        if (i % every === 0) node("text", { x: cx, y: H - 6, "text-anchor": "middle" }, svg).textContent = d.short;
+        if (d.cents <= 0) return;
+        const g = node("g", { class: "mark", tabindex: "0", role: "img", "aria-label": d.label + " : " + money(d.cents) + ", " + plural(d.units, "article") }, svg);
+        node("rect", { class: "hit", x: L + band * i, y: T, width: band, height: base - T }, g);
+        node("path", { class: "bar", d: "M" + x + " " + base + "V" + (top + r) + "Q" + x + " " + top + " " + (x + r) + " " + top + "H" + (x + bw - r) + "Q" + (x + bw) + " " + top + " " + (x + bw) + " " + (top + r) + "V" + base + "Z" }, g);
+        function show() {
+          tip.replaceChildren(el("strong", "", money(d.cents)), el("span", "", d.label + " · " + plural(d.units, "article")));
+          tip.hidden = false;
+          const half = tip.offsetWidth / 2;
+          tip.style.left = Math.max(half, Math.min(W - half, cx)) + "px";
+          tip.style.top = (top - 8) + "px";
+        }
+        g.addEventListener("pointerenter", show); g.addEventListener("focus", show); g.addEventListener("click", show);
+        g.addEventListener("pointerleave", function() { tip.hidden = true; }); g.addEventListener("blur", function() { tip.hidden = true; });
+      });
+      const bx = L + band * (best + .5);
+      node("text", { class: "cap", x: Math.max(L + 24, Math.min(W - 26, bx)), y: y(max) - 6, "text-anchor": "middle" }, svg).textContent = money(max);
+      root.appendChild(tip);
+    }
+    document.querySelectorAll("[data-statperiod]").forEach(function(b) { b.addEventListener("click", function() { statPeriod = b.dataset.statperiod; renderStats(); }); });
+    document.querySelectorAll("[data-statrank]").forEach(function(b) { b.addEventListener("click", function() { statRank = b.dataset.statrank; renderStats(); }); });
+    window.addEventListener("resize", function() { if (activeView === "compte" && activeSub === "stats" && isAdmin()) renderStats(); });
+
+    /* ---------- Liste de courses (admin) ---------- */
+    const shopQty = {}, shopOff = {}; // quantités corrigées à la main, produits décochés
+    function shoppingList() {
+      const days = Number(document.getElementById("shop-days").value);
+      const today = localDateValue(), dates = allDates();
+      const sold = statsBetween(addDays(today, -27), today).byProduct;
+      const first = dates.find(function(d) { return d <= today && statsBetween(d, d).units > 0; });
+      const span = first ? Math.max(7, Math.min(28, dayNumber(today) - dayNumber(first) + 1)) : 28;
+      const list = [];
+      CATEGORIES.forEach(function(c) {
+        productsOf(c.id).forEach(function(prod) {
+          const st = stockStatus(prod);
+          if (st === "none") return;
+          const perDay = (sold[prod.id] ? sold[prod.id].qty : 0) / span, stock = Math.max(0, prod.stock), need = perDay * days;
+          if (st === "ok" && stock >= need) return;
+          const advice = Math.max(1, Math.max(Math.ceil(need) + (prod.lowAt || 0), 2 * (prod.lowAt || 0)) - stock);
+          const qty = shopQty[prod.id] === undefined ? advice : shopQty[prod.id];
+          list.push({ prod: prod, cat: c.title, status: st === "ok" ? "soon" : st, perWeek: perDay * 7, qty: qty, off: !!shopOff[prod.id] || qty <= 0,
+            cost: hasCost(prod.cost) ? qty * prod.cost / (prod.packSize || 1) : null });
+        });
+      });
+      const rank = { out: 0, low: 1, soon: 2 };
+      return list.sort(function(a, b) { return rank[a.status] - rank[b.status]; });
+    }
+    function renderShopping() {
+      const list = shoppingList();
+      const table = document.getElementById("shop-table");
+      fillTable(table, ["Produit", "Stock", "Vendu / semaine", "Statut", "À acheter", "Coût estimé", "Garder"], [], "Rien à acheter pour l’instant ✓");
+      const tb = table.querySelector("tbody");
+      if (list.length) tb.replaceChildren();
+      list.forEach(function(x) {
+        const tr = el("tr", x.off ? "shop-off" : "");
+        const name = el("td"); name.appendChild(el("strong", "", x.prod.name)); name.appendChild(document.createTextNode(" · " + x.cat)); tr.appendChild(name);
+        tr.appendChild(el("td", "num", String(x.prod.stock)));
+        tr.appendChild(el("td", "num", x.perWeek.toLocaleString("fr-FR", { maximumFractionDigits: 1 })));
+        const s = el("td", "num"); s.appendChild(el("span", "badge " + { out: "out", low: "low", soon: "none" }[x.status], { out: "Rupture", low: "Bas", soon: "Bientôt" }[x.status])); tr.appendChild(s);
+        const q = el("td", "num"), inp = el("input", "input w-qty");
+        inp.value = x.qty; inp.inputMode = "numeric"; inp.setAttribute("aria-label", "Quantité à acheter pour " + x.prod.name);
+        inp.addEventListener("change", function() {
+          const v = parseIntOrNull(inp.value);
+          if (v === null) delete shopQty[x.prod.id]; else if (v >= 0) shopQty[x.prod.id] = v; else toast("Quantité invalide");
+          renderShopping();
+        });
+        q.appendChild(inp); tr.appendChild(q);
+        tr.appendChild(el("td", "num", x.cost === null ? "—" : money(x.cost)));
+        const k = el("td", "num"), box = el("input"); box.type = "checkbox"; box.checked = !x.off; box.setAttribute("aria-label", "Garder " + x.prod.name);
+        box.addEventListener("change", function() { if (box.checked) { delete shopOff[x.prod.id]; if (x.qty <= 0) delete shopQty[x.prod.id]; } else shopOff[x.prod.id] = true; renderShopping(); });
+        k.appendChild(box); tr.appendChild(k);
+        tb.appendChild(tr);
+      });
+      const kept = list.filter(function(x) { return !x.off; }), priced = kept.filter(function(x) { return x.cost !== null; });
+      const none = catalog.products.filter(function(x) { return stockStatus(x) === "none"; }).map(function(x) { return x.name; });
+      document.getElementById("shop-info").textContent = (priced.length ? "Coût estimé : " + money(priced.reduce(function(n, x) { return n + x.cost; }, 0)) + (priced.length < kept.length ? " (" + priced.length + " produits sur " + kept.length + ", il manque des prix d’achat)" : "") + ". " : "") +
+        (none.length ? "Sans stock suivi, donc jamais dans la liste : " + none.join(", ") + "." : "");
+      document.getElementById("shop-copy").disabled = !kept.length;
+    }
+    function shoppingText() {
+      const kept = shoppingList().filter(function(x) { return !x.off; });
+      const lines = ["LISTE DE COURSES MDL — " + longDate(localDateValue())];
+      CATEGORIES.forEach(function(c) {
+        const rows = kept.filter(function(x) { return x.prod.categoryId === c.id; });
+        if (rows.length) lines.push("", c.title.toUpperCase());
+        rows.forEach(function(x) { lines.push("- " + x.prod.name + " : " + x.qty); });
+      });
+      return lines.join("\n");
+    }
+    document.getElementById("shop-days").addEventListener("change", renderShopping);
+    document.getElementById("shop-copy").addEventListener("click", async function() {
+      const text = shoppingText();
+      try { await navigator.clipboard.writeText(text); toast("Liste copiée ✓"); }
+      catch (_) { window.prompt("Copie la liste ci-dessous :", text); }
+    });
+
+    /* ---------- Sauvegarde (admin) ---------- */
+    function buildBackup() {
+      refreshCatalog();
+      const days = {};
+      allDates().forEach(function(d) { days[d] = loadDay(d); });
+      return { app: "cafe-mdl", format: 1, createdAt: new Date().toISOString(), catalog: catalog, days: days, theme: MDLTheme.read(), prefs: { layout: prefs.layout } };
+    }
+    function downloadBackup(suffix) {
+      const now = new Date();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(buildBackup())], { type: "application/json" }));
+      a.download = "sauvegarde-mdl_" + localDateValue(now) + "_" + String(now.getHours()).padStart(2, "0") + "h" + String(now.getMinutes()).padStart(2, "0") + (suffix || "") + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function() { URL.revokeObjectURL(a.href); }, 5000);
+    }
+    function renderBackup() {
+      const last = readJSON(BACKUP_KEY, null);
+      document.getElementById("backup-last").textContent = typeof last === "string" && !isNaN(new Date(last)) ? "Dernière sauvegarde lancée sur cet appareil : " + new Date(last).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) + "." : "Aucune sauvegarde faite sur cet appareil.";
+      document.getElementById("backup-error").textContent = "";
+    }
+    document.getElementById("backup-save").addEventListener("click", function() {
+      if (!isAdmin()) return;
+      downloadBackup();
+      writeJSON(BACKUP_KEY, new Date().toISOString());
+      renderBackup();
+      toast("Sauvegarde téléchargée");
+    });
+    // On ne garde du fichier que ce qui a la bonne forme.
+    const okId = function(id) { return typeof id === "string" && /^[a-z0-9][\w-]{0,59}$/i.test(id) && !(id in {}); };
+    const okNum = function(v) { return typeof v === "number" && Number.isFinite(v) && v >= 0; };
+    const okInfo = function(x) { return x && typeof x === "object" && typeof x.name === "string" && x.name.trim() && okNum(x.cents) && CATEGORIES.some(function(c) { return c.id === x.categoryId; }); };
+    const packOf = function(v) { return Number.isInteger(v) && v >= 1 ? v : 1; };
+    function cleanProduct(x) {
+      return { id: x.id, categoryId: x.categoryId, name: x.name.trim().slice(0, 80), cents: Math.round(x.cents), packSize: packOf(x.packSize),
+        stock: Number.isInteger(x.stock) ? x.stock : null, lowAt: Number.isInteger(x.lowAt) && x.lowAt >= 0 ? x.lowAt : 5, cost: hasCost(x.cost) ? x.cost : null };
+    }
+    function cleanDay(d) {
+      const day = emptyDay();
+      if (!d || typeof d !== "object") return day;
+      const each = function(o, fn) { if (o && typeof o === "object") Object.keys(o).forEach(function(id) { if (okId(id)) fn(id, o[id]); }); };
+      each(d.snap, function(id, x) { if (okInfo(x)) day.snap[id] = { name: x.name.slice(0, 80), cents: x.cents, packSize: packOf(x.packSize), categoryId: x.categoryId }; });
+      SHIFTS.forEach(function(s) {
+        each(d[s], function(id, q) { if (Number.isInteger(q) && q >= 0) day[s][id] = q; });
+        ["lines", "old"].forEach(function(k) {
+          each(d[k] && d[k][s], function(id, list) {
+            if (!Array.isArray(list)) return;
+            const ok = list.filter(function(x) { return x && Number.isInteger(x.qty) && x.qty > 0 && okNum(x.cents); }).map(function(x) {
+              return { qty: x.qty, cents: x.cents, packSize: packOf(x.packSize), pay: x.pay === "carte" ? "carte" : "especes", cost: hasCost(x.cost) ? x.cost : null };
+            });
+            if (ok.length) day[k][s][id] = ok;
+          });
+        });
+        if (d.free && Array.isArray(d.free[s])) day.free[s] = d.free[s].filter(function(x) { return x && okNum(x.cents) && x.cents > 0; }).map(function(x) {
+          return { cents: x.cents, pay: x.pay === "carte" ? "carte" : "especes", tag: String(x.tag || "").slice(0, 40) };
+        });
+        const c = d.cash && d.cash[s];
+        if (c && okNum(c.fond)) day.cash[s].fond = c.fond;
+        if (c && okNum(c.counted)) day.cash[s].counted = c.counted;
+      });
+      return day;
+    }
+    function parseBackup(text) {
+      let b;
+      try { b = JSON.parse(text); } catch (_) { throw new Error("Ce fichier n’est pas une sauvegarde lisible."); }
+      if (!b || b.app !== "cafe-mdl" || !b.catalog || !Array.isArray(b.catalog.products) || !b.days || typeof b.days !== "object") throw new Error("Ce fichier n’est pas une sauvegarde du site.");
+      if (b.format !== 1) throw new Error("Cette sauvegarde vient d’une version plus récente du site.");
+      const seen = {};
+      const products = b.catalog.products.filter(function(x) { return okInfo(x) && okId(x.id) && !seen[x.id] && (seen[x.id] = true); }).map(cleanProduct);
+      if (!products.length && b.catalog.products.length) throw new Error("Aucun produit valide dans cette sauvegarde.");
+      const days = {};
+      Object.keys(b.days).forEach(function(d) { if (/^\d{4}-\d{2}-\d{2}$/.test(d)) days[d] = cleanDay(b.days[d]); });
+      return { createdAt: b.createdAt, skipped: b.catalog.products.length - products.length, days: days,
+        catalog: { seed: Number.isInteger(b.catalog.seed) ? b.catalog.seed : 1, products: products },
+        theme: MDLTheme.clean(b.theme), prefs: { layout: b.prefs && b.prefs.layout === "tableau" ? "tableau" : "lignes" } };
+    }
+    function dataKeys() {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k.indexOf(DAY_PREFIX) === 0 || k.indexOf(OLD_PREFIX) === 0 || [CATALOG_KEY, PREFS_KEY, THEME_KEY, UNDO_KEY].indexOf(k) >= 0) keys.push(k);
+      }
+      return keys;
+    }
+    // Tout ou rien : si une écriture échoue, on remet l'état d'avant.
+    function applyBackup(b) {
+      const saved = {};
+      dataKeys().forEach(function(k) { saved[k] = localStorage.getItem(k); });
+      const wipe = function() { dataKeys().forEach(function(k) { localStorage.removeItem(k); }); };
+      try {
+        wipe();
+        Object.keys(b.days).forEach(function(d) { localStorage.setItem(DAY_PREFIX + d, JSON.stringify(b.days[d])); });
+        localStorage.setItem(CATALOG_KEY, JSON.stringify(b.catalog));
+        localStorage.setItem(THEME_KEY, JSON.stringify(b.theme));
+        localStorage.setItem(PREFS_KEY, JSON.stringify(b.prefs));
+      } catch (_) {
+        wipe();
+        Object.keys(saved).forEach(function(k) { localStorage.setItem(k, saved[k]); });
+        throw new Error("Pas assez de place ou stockage refusé : rien n’a été changé.");
+      }
+      catalog = loadCatalog();
+      Object.assign(prefs, b.prefs);
+      basket = {};
+      MDLTheme.apply(MDLTheme.read());
+    }
+    document.getElementById("backup-file").addEventListener("change", async function() {
+      const file = this.files[0], err = document.getElementById("backup-error");
+      err.textContent = "";
+      if (!file || !isAdmin()) return;
+      try {
+        if (file.size > 20 * 1024 * 1024) throw new Error("Ce fichier est trop gros pour être une sauvegarde du site.");
+        const b = parseBackup(await file.text());
+        const made = new Date(b.createdAt);
+        if (!confirm("Restaurer cette sauvegarde" + (isNaN(made) ? "" : " du " + made.toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })) + " ?\n\n" +
+          plural(Object.keys(b.days).length, "jour") + " de comptes, " + plural(b.catalog.products.length, "produit") + (b.skipped ? " (" + b.skipped + " illisibles ignorés)" : "") +
+          ".\n\nToutes les données actuelles de cet appareil (" + plural(allDates().length, "jour") + ", " + plural(catalog.products.length, "produit") + ") seront remplacées.")) return;
+        downloadBackup("_avant-restauration");
+        applyBackup(b);
+        applyPeriod();
+        renderCompte();
+        toast("Sauvegarde restaurée ✓");
+      } catch (e) { err.textContent = e.message || "Restauration impossible."; }
+      finally { this.value = ""; }
     });
 
     /* ------------------------------------------------------------------
@@ -1690,7 +2644,7 @@
       document.getElementById("category-nav").hidden = view !== "caisse";
       document.getElementById("nav-spacer").hidden = view === "caisse";
       if (view === "caisse") renderCaisse();
-      if (view === "outils") renderTools();
+      if (view === "outils") renderTool();
       if (view === "compte") renderCompte();
       window.scrollTo({ top: 0 });
     }
@@ -1699,29 +2653,60 @@
     });
     // Un autre onglet a modifié les données : on se remet à jour (sans couper une saisie en cours).
     window.addEventListener("storage", function(e) {
+      if (e.key === null || e.key === THEME_KEY) {
+        MDLTheme.apply(MDLTheme.read());
+        if (e.key) { if (activeView === "outils" && activeTool === "style" && !(document.activeElement && document.activeElement.matches("input"))) renderStyle(); return; }
+      }
+      if (e.key === UNDO_KEY) return renderUndo();
       if (e.key !== null && e.key !== CATALOG_KEY && e.key.indexOf(DAY_PREFIX) !== 0) return;
       refreshCatalog();
       const a = document.activeElement;
-      if (a && a.matches("input, select")) return;
+      if (a && a.matches("input:not([type=search]), select")) return;
+      renderCurrent();
+    });
+    function renderCurrent() {
       if (activeView === "caisse") renderCaisse();
-      if (activeView === "outils") renderTools();
+      if (activeView === "outils") renderTool();
       if (activeView === "compte") renderCompte();
+    }
+    [["search-caisse", renderCaisse], ["search-tools", renderTools], ["search-products", renderProductEditor], ["search-stocks", renderStocks]].forEach(function(x) {
+      document.getElementById(x[0]).addEventListener("input", function() { x[1](); });
     });
-    let manualShift = false;
+    // Horloge : à minuit on passe au nouveau jour, à midi à l'après-midi. Un choix à la main tient jusqu'au prochain passage.
+    // Renvoie true si la date ou le service vient de changer.
+    function syncClock() {
+      const today = localDateValue(), shift = shiftForNow();
+      if (dateInput.value === today) followToday = true;
+      if (!followToday || today + shift === clockKey) return false;
+      const a = document.activeElement;
+      if ((a === fondInput || a === countedInput) && Date.now() - lastCashInput < 120000) return false; // saisie de caisse en cours
+      const newDay = dateInput.value !== today;
+      clockKey = today + shift;
+      dateInput.value = today;
+      activeShift = shift;
+      document.getElementById("header-date").textContent = longDate(today);
+      if (activeView !== "compte") renderCurrent();
+      toast(newDay ? "Nouvelle journée : " + longDate(today) : "Service : " + SHIFT_LABEL[shift]);
+      return true;
+    }
+    setInterval(syncClock, 20000);
+    window.addEventListener("focus", syncClock);
+    document.addEventListener("visibilitychange", function() { if (document.visibilityState === "visible") syncClock(); });
     document.querySelectorAll("[data-shift]").forEach(function(b) {
-      b.addEventListener("click", function() { activeShift = b.dataset.shift; manualShift = true; renderCaisse(); });
-    });
-    document.addEventListener("visibilitychange", function() {
-      if (document.visibilityState !== "visible" || manualShift) return;
-      const auto = shiftForNow();
-      if (auto !== activeShift) { activeShift = auto; if (activeView === "caisse") renderCaisse(); if (activeView === "outils") renderBasket(); }
+      b.addEventListener("click", function() { syncClock(); activeShift = b.dataset.shift; renderCaisse(); });
     });
     document.querySelectorAll("[data-layout]").forEach(function(b) {
       b.addEventListener("click", function() { prefs.layout = b.dataset.layout; writeJSON(PREFS_KEY, prefs); renderCaisse(); });
     });
     dateInput.value = localDateValue();
-    dateInput.addEventListener("change", renderCaisse);
+    dateInput.addEventListener("change", function() {
+      if (!dateInput.value) dateInput.value = localDateValue();
+      followToday = dateInput.value === localDateValue();
+      if (!syncClock()) renderCaisse();
+    });
+    setPay("especes");
 
+    MDLTheme.apply(MDLTheme.read());
     renderNav();
     applyPeriod();
     renderCompte();
