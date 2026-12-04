@@ -921,7 +921,7 @@
       p("bo-fanta-cassis", "boissons", "Fanta cassis", 100, 1, 12, 3), p("bo-fanta", "boissons", "Fanta", 100, 1, 24),
       p("bo-capri-sun", "boissons", "Capri-sun", 100, 1, 40), p("bo-capri-sun-drag", "boissons", "capri-sun drag", 100, 1, 40),
       p("bo-capri-sun-multi", "boissons", "capri sun multi", 100, 1, 80), p("bo-cristalline", "boissons", "cristalline", 100, 1, 24),
-      p("bo-choco", "boissons", "choco", 100, 1, 100),
+      p("bo-choco", "boissons", "Chocolat chaud", 100, 1, 100),
       p("ch-bueno", "chocolat", "Bueno", 100, 1, 360, 30), p("ch-bueno-white", "chocolat", "Bueno white", 100),
       p("ch-lion", "chocolat", "Lion", 100, 1, 48, 6), p("ch-mars", "chocolat", "Mars", 100, 1, 40),
       p("ch-kitkat", "chocolat", "Kitkat", 100, 1, 144, 10), p("ch-mms", "chocolat", "M&m’s", 100, 1, 144),
@@ -929,6 +929,8 @@
       p("ch-snickers", "chocolat", "snickers", 100, 1, 48), p("ch-lion-white", "chocolat", "lion white", 100, 1, 24, 4),
       p("cp-nature", "chips", "Chips", 150, 1, 24, 4), p("cp-poulet", "chips", "Chips poulet", 150),
       p("cp-bbq", "chips", "Chips bbq", 150, 1, 24), p("cp-creme-onion", "chips", "creme onion", 150, 1, 24),
+      p("cp-pringles-onion", "chips", "Pringles creamy onion", 150), p("cp-pringles-bbq", "chips", "Pringles BBQ", 150),
+      p("cp-pringles-original", "chips", "Pringles originale", 150),
       p("bon-chupa", "bonbons", "Chuppa chups", 50, 1, 100), p("bon-tetes-brulees", "bonbons", "Tête Brûlées", 50, 3),
       p("bon-dragibus", "bonbons", "Dragibus", 100, 1, 90), p("bon-orangina", "bonbons", "Orangina", 100, 1, 90),
       p("bon-coca", "bonbons", "Coca", 100, 1, 30), p("bon-freedent-menthe", "bonbons", "freedent menth vert", 100, 1, 90),
@@ -936,9 +938,14 @@
       p("bon-stroumpf", "bonbons", "stroumpf", 100, 1, 30)
     ];
     // Produits ajoutés au code après coup : proposés une seule fois aux appareils qui ont déjà un catalogue.
-    const CATALOG_SEED = 2;
-    const SEED_2_IDS = ["bo-capri-sun-drag", "bo-capri-sun-multi", "bo-cristalline", "bo-choco", "ch-snickers", "ch-lion-white",
-      "cp-creme-onion", "bon-freedent-menthe", "bon-freedent-white", "bon-holywood-fraise", "bon-stroumpf"];
+    const CATALOG_SEED = 3;
+    const SEED_IDS = {
+      2: ["bo-capri-sun-drag", "bo-capri-sun-multi", "bo-cristalline", "bo-choco", "ch-snickers", "ch-lion-white",
+        "cp-creme-onion", "bon-freedent-menthe", "bon-freedent-white", "bon-holywood-fraise", "bon-stroumpf"],
+      3: ["cp-pringles-onion", "cp-pringles-bbq", "cp-pringles-original"]
+    };
+    // Renommages [id, ancien nom, nouveau nom] : seulement si le nom n'a pas été changé à la main entre-temps.
+    const SEED_RENAMES = { 3: [["bo-choco", "choco", "Chocolat chaud"]] };
 
     /* ------------------------------------------------------------------
        Stockage
@@ -994,10 +1001,17 @@
     function searchText(inputId) { return fold(document.getElementById(inputId).value); }
     function found(prod, q) { return !q || fold(prod.name).indexOf(q) >= 0; }
     (function mergeNewProducts() {
-      if ((catalog.seed || 1) >= CATALOG_SEED) return;
+      const from = catalog.seed || 1;
+      if (from >= CATALOG_SEED) return;
+      const pending = function(map) { let out = []; for (let k = from + 1; k <= CATALOG_SEED; k++) out = out.concat(map[k] || []); return out; };
+      // D'abord les renommages (aussi sur un produit ajouté à la main avec l'ancien nom), puis les ajouts.
+      pending(SEED_RENAMES).forEach(function(r) {
+        const def = DEFAULT_PRODUCTS.find(function(x) { return x.id === r[0]; });
+        catalog.products.forEach(function(x) { if ((x.id === r[0] || x.categoryId === def.categoryId) && fold(x.name) === fold(r[1])) x.name = r[2]; });
+      });
       const have = {};
       catalog.products.forEach(function(x) { have[x.id] = true; have[nameKey(x)] = true; });
-      SEED_2_IDS.forEach(function(id) {
+      pending(SEED_IDS).forEach(function(id) {
         const prod = DEFAULT_PRODUCTS.find(function(x) { return x.id === id; });
         if (!have[id] && !have[nameKey(prod)]) catalog.products.push(clone(prod));
       });
